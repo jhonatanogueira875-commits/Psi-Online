@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Psi Online — Redefinir senha</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #1F2A24;
+  --bg: #FAF7F2;
+  --sage: #3F6659;
+  --sage-light: #E4ECE6;
+  --ochre: #C89B3C;
+  --cream: #FBF3E3;
+  --line: #D9D2C7;
+  --muted: #657068;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* CABEÇALHO */
+
+header {
+  height: 68px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.marca {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--sage);
+  padding: 8px 13px;
+  border: 1px solid var(--sage);
+  border-radius: 3px;
+  transition: background .2s ease;
+}
+
+.nav-links a:hover {
+  background: var(--sage-light);
+}
+
+/* CONTEÚDO */
+
+main {
+  min-height: calc(100vh - 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.login-layout {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+/* APRESENTAÇÃO */
+
+.apresentacao {
+  padding: 20px 0;
+}
+
+.apresentacao h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.08;
+  font-weight: 600;
+  margin: 0 0 20px;
+  max-width: 390px;
+}
+
+.apresentacao p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 340px;
+  margin: 0;
+}
+
+/* SÍMBOLO VISUAL */
+
+.simbolo {
+  position: relative;
+  width: 180px;
+  height: 160px;
+  margin-top: 35px;
+}
+
+.circulo-sage {
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  left: 8px;
+  top: 0;
+  background: var(--sage-light);
+  border-radius: 50%;
+}
+
+.circulo-ochre {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  left: 78px;
+  top: 45px;
+  background: rgba(200, 155, 60, .82);
+  border-radius: 50%;
+}
+
+.folha {
+  position: absolute;
+  width: 70px;
+  height: 42px;
+  left: 45px;
+  top: 57px;
+  background: var(--sage);
+  border: 1px solid #24483D;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(45deg);
+  z-index: 2;
+}
+
+/* FORMULÁRIO */
+
+.login-box {
+  width: 100%;
+  max-width: 390px;
+  padding: 38px;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.login-box h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 27px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.subtitulo {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 26px;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 2px solid rgba(63, 102, 89, .18);
+  border-color: var(--sage);
+}
+
+.btn-principal {
+  width: 100%;
+  margin-top: 23px;
+  padding: 12px;
+  border: none;
+  border-radius: 3px;
+  background: var(--sage);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.btn-principal:hover {
+  background: #345349;
+}
+
+.btn-principal:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+/* MENSAGENS */
+
+#resultado {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#resultado.ok {
+  display: block;
+  background: var(--sage-light);
+  color: #1e4620;
+}
+
+#resultado.erro {
+  display: block;
+  background: #FBE9E7;
+  color: #7A2E22;
+}
+
+#estado-acesso {
+  padding: 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+#form-redefinir {
+  display: none;
+}
+
+#sucesso {
+  display: none;
+  padding: 16px;
+  background: var(--sage-light);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+#sucesso strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #1e4620;
+}
+
+.link-login {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--sage);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-login:hover {
+  text-decoration: underline;
+}
+
+/* RODAPÉ */
+
+footer {
+  min-height: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+  header {
+    height: 62px;
+    padding: 0 18px;
+  }
+
+  .login-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 420px;
+  }
+
+  main {
+    padding: 38px 18px;
+  }
+
+  .apresentacao {
+    text-align: center;
+    padding: 0;
+  }
+
+  .apresentacao h1 {
+    font-size: 32px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .apresentacao p {
+    margin: auto;
+  }
+
+  .simbolo {
+    display: none;
+  }
+
+  .login-box {
+    padding: 28px 23px;
+    max-width: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <a href="index.html" class="marca">
+    Psi Online
+  </a>
+
+  <nav class="nav-links">
+    <a href="login.html">Voltar ao login</a>
+  </nav>
+
+</header>
+
+<main>
+
+  <div class="login-layout">
+
+    <section class="apresentacao">
+
+      <h1>
+        Sua segurança também faz parte do cuidado.
+      </h1>
+
+      <p>
+        Escolha uma nova senha para continuar utilizando
+        sua conta Psi Online com segurança.
+      </p>
+
+      <div class="simbolo" aria-hidden="true">
+        <div class="circulo-sage"></div>
+        <div class="circulo-ochre"></div>
+        <div class="folha"></div>
+      </div>
+
+    </section>
+
+    <section class="login-box">
+
+      <h2>Nova senha</h2>
+
+      <p class="subtitulo">
+        Cadastre uma nova senha para sua conta.
+      </p>
+
+      <div id="estado-acesso">
+        Verificando seu link de recuperação...
+      </div>
+
+      <form id="form-redefinir">
+
+        <label for="nova-senha">
+          Nova senha
+        </label>
+
+        <input
+          type="password"
+          id="nova-senha"
+          autocomplete="new-password"
+          required
+        >
+
+        <label for="confirmar-senha">
+          Confirme sua nova senha
+        </label>
+
+        <input
+          type="password"
+          id="confirmar-senha"
+          autocomplete="new-password"
+          required
+        >
+
+        <button
+          type="submit"
+          class="btn-principal"
+          id="btn-salvar"
+        >
+          Salvar nova senha
+        </button>
+
+      </form>
+
+      <div id="resultado"></div>
+
+      <div id="sucesso">
+
+        <strong>
+          Senha atualizada com sucesso!
+        </strong>
+
+        Sua nova senha já está cadastrada.
+        Você pode voltar ao Psi Online e acessar sua conta.
+
+        <a href="login.html" class="link-login">
+          Ir para o login
+        </a>
+
+      </div>
+
+      <a
+        href="login.html"
+        class="link-login"
+        id="link-voltar"
+      >
+        Voltar ao login
+      </a>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  Psi Online — ambiente de cuidado psicológico
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+  const SUPABASE_URL =
+    "https://dftvnrxotgpmitjwlcxb.supabase.co";
+
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_RoOTSSau2P38yck73_HBdw_LQha87E0";
+
+  const supabaseClient =
+    window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+  const estadoAcesso =
+    document.getElementById("estado-acesso");
+
+  const formRedefinir =
+    document.getElementById("form-redefinir");
+
+  const resultadoDiv =
+    document.getElementById("resultado");
+
+  const btnSalvar =
+    document.getElementById("btn-salvar");
+
+  const sucessoDiv =
+    document.getElementById("sucesso");
+
+  const linkVoltar =
+    document.getElementById("link-voltar");
+
+  let sessaoRecuperacaoValida = false;
+
+  let senhaAtualizada = false;
+
+  /* ==========================================
+     LIBERAR FORMULÁRIO
+     ========================================== */
+
+  function liberarFormulario() {
+
+    if (sessaoRecuperacaoValida) {
+      return;
+    }
+
+    sessaoRecuperacaoValida = true;
+
+    estadoAcesso.style.display = "none";
+
+    formRedefinir.style.display = "block";
+
+  }
+
+  /* ==========================================
+     DETECTAR RECUPERAÇÃO DE SENHA
+     ========================================== */
+
+  supabaseClient.auth.onAuthStateChange(
+    (event, session) => {
+
+      if (
+        event === "PASSWORD_RECOVERY" &&
+        session
+      ) {
+
+        liberarFormulario();
+
+      }
+
+    }
+  );
+
+  /* ==========================================
+     VERIFICAR LINK E SESSÃO
+     ========================================== */
+
+  async function verificarRecuperacao() {
+
+    const parametrosHash =
+      new URLSearchParams(
+        window.location.hash.substring(1)
+      );
+
+    const tipoToken =
+      parametrosHash.get("type");
+
+    const parametrosUrl =
+      new URLSearchParams(
+        window.location.search
+      );
+
+    const possuiCodigo =
+      parametrosUrl.has("code");
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) {
+
+      estadoAcesso.textContent =
+        "Não foi possível verificar sua sessão. Solicite um novo link de recuperação.";
+
+      return;
+    }
+
+    if (
+      data.session &&
+      (
+        tipoToken === "recovery" ||
+        possuiCodigo ||
+        sessaoRecuperacaoValida
+      )
+    ) {
+
+      liberarFormulario();
+
+      return;
+    }
+
+    if (!data.session) {
+
+      estadoAcesso.textContent =
+        "Link de recuperação inválido ou expirado. Volte ao login e solicite uma nova recuperação de senha.";
+
+    } else {
+
+      estadoAcesso.textContent =
+        "Para alterar sua senha, utilize o link de recuperação enviado ao seu e-mail.";
+
+    }
+
+  }
+
+  /* ==========================================
+     ATUALIZAR SENHA
+     ========================================== */
+
+  formRedefinir.addEventListener(
+    "submit",
+    async (e) => {
+
+      e.preventDefault();
+
+      if (!sessaoRecuperacaoValida) {
+        return;
+      }
+
+      const novaSenha =
+        document
+          .getElementById("nova-senha")
+          .value;
+
+      const confirmarSenha =
+        document
+          .getElementById("confirmar-senha")
+          .value;
+
+      if (novaSenha !== confirmarSenha) {
+
+        resultadoDiv.className = "erro";
+
+        resultadoDiv.textContent =
+          "As senhas informadas não são iguais.";
+
+        return;
+      }
+
+      resultadoDiv.className = "";
+
+      resultadoDiv.style.display = "block";
+
+      resultadoDiv.textContent =
+        "Atualizando sua senha...";
+
+      btnSalvar.disabled = true;
+
+      try {
+
+        const { error } =
+          await supabaseClient.auth.updateUser({
+            password: novaSenha
+          });
+
+        if (error) {
+
+          resultadoDiv.className = "erro";
+
+          resultadoDiv.textContent =
+            "Não foi possível atualizar sua senha:\n" +
+            error.message;
+
+          return;
+        }
+
+        senhaAtualizada = true;
+
+        formRedefinir.style.display = "none";
+
+        resultadoDiv.style.display = "none";
+
+        sucessoDiv.style.display = "block";
+
+        linkVoltar.style.display = "none";
+
+      } catch (error) {
+
+        resultadoDiv.className = "erro";
+
+        resultadoDiv.textContent =
+          "Erro inesperado:\n" +
+          error.message;
+
+      } finally {
+
+        if (!senhaAtualizada) {
+          btnSalvar.disabled = false;
+        }
+
+      }
+
+    }
+  );
+
+  /* ==========================================
+     INICIAR
+     ========================================== */
+
+  verificarRecuperacao();
+
+</script>
+
+</body>
+</html>

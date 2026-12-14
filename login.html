@@ -1,167 +1,767 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Psi Online — Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Psi Online — Entrar</title>
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-  body { font-family: 'IBM Plex Sans', system-ui, sans-serif; max-width: 420px; margin: 60px auto; padding: 0 16px; color: #1F2A24; background: #FAF7F2; }
-  .voltar { color: #3F6659; text-decoration: none; font-size: 14px; }
-  h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; margin-top: 8px; }
-  label { display: block; margin-top: 14px; font-size: 14px; font-weight: 600; }
-  input { width: 100%; padding: 9px; margin-top: 4px; box-sizing: border-box; font-size: 14px; border: 1px solid #D9D2C7; border-radius: 4px; font-family: inherit; }
-  button { margin-top: 20px; padding: 10px 18px; font-size: 14px; cursor: pointer; background: #3F6659; color: #fff; border: none; border-radius: 4px; font-family: inherit; font-weight: 500; }
-  button:hover { background: #345349; }
-  #resultado { margin-top: 20px; padding: 12px; border-radius: 6px; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
-  .ok { background: #E4ECE6; color: #1e4620; }
-  .erro { background: #fbe9e7; color: #7a2e22; }
-  .links { margin-top: 16px; font-size: 13px; }
-  .links a { color: #C89B3C; }
-  #btn-logout { background: #7a2e22; }
-</style>
-</head>
-<body>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
-<a href="index.html" class="voltar">← Voltar</a>
-<h1 id="titulo-login">🔐 Psi Online — Login</h1>
+:root {
+  --ink: #1F2A24;
+  --bg: #FAF7F2;
+  --sage: #3F6659;
+  --sage-light: #E4ECE6;
+  --ochre: #C89B3C;
+  --cream: #FBF3E3;
+  --line: #D9D2C7;
+  --muted: #657068;
+}
 
-<form id="form-login">
-  <label>Email</label>
-  <input type="email" id="email" required>
+* {
+  box-sizing: border-box;
+}
 
-  <label>Senha</label>
-  <input type="password" id="password" required>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
 
-  <button type="submit">Entrar</button>
-</form>
+/* CABEÇALHO */
 
-<div id="resultado"></div>
+header {
+  height: 68px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
 
-<div class="links">
-  Ainda não tem conta? <a href="teste-cadastro.html">Cadastre-se aqui</a>
-  <br>
-  <button id="btn-logout" style="margin-top:10px; display:none;">Sair</button>
-</div>
+.marca {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://dftvnrxotgpmitjwlcxb.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_RoOTSSau2P38yck73_HBdw_LQha87E0";
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+.nav-links a {
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--sage);
+  padding: 8px 13px;
+  border: 1px solid var(--sage);
+  border-radius: 3px;
+  transition: background .2s ease;
+}
 
-  const resultadoDiv = document.getElementById("resultado");
-  const btnLogout = document.getElementById("btn-logout");
+.nav-links a:hover {
+  background: var(--sage-light);
+}
 
-  const tipo = new URLSearchParams(window.location.search).get("tipo");
-  const tituloEl = document.getElementById("titulo-login");
-  if (tipo === "paciente") tituloEl.textContent = "🔐 Área do Paciente";
-  if (tipo === "psicologo") tituloEl.textContent = "🔐 Área do Psicólogo";
+.nav-links a.criar {
+  background: var(--sage);
+  color: white;
+}
 
-  // Se já houver sessão ativa (ex: recarregou a página), mostra direto
-  async function checarSessaoAtual() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (session) {
-      await mostrarPerfilLogado(session.user.id);
-    }
+.nav-links a.criar:hover {
+  background: #345349;
+}
+
+/* CONTEÚDO */
+
+main {
+  min-height: calc(100vh - 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.login-layout {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+/* APRESENTAÇÃO */
+
+.apresentacao {
+  padding: 20px 0;
+}
+
+.apresentacao h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.08;
+  font-weight: 600;
+  margin: 0 0 20px;
+  max-width: 390px;
+}
+
+.apresentacao p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 340px;
+  margin: 0;
+}
+
+/* SÍMBOLO VISUAL */
+
+.simbolo {
+  position: relative;
+  width: 180px;
+  height: 160px;
+  margin-top: 35px;
+}
+
+.circulo-sage {
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  left: 8px;
+  top: 0;
+  background: var(--sage-light);
+  border-radius: 50%;
+}
+
+.circulo-ochre {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  left: 78px;
+  top: 45px;
+  background: rgba(200, 155, 60, .82);
+  border-radius: 50%;
+}
+
+.folha {
+  position: absolute;
+  width: 70px;
+  height: 42px;
+  left: 45px;
+  top: 57px;
+  background: var(--sage);
+  border: 1px solid #24483D;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(45deg);
+  z-index: 2;
+}
+
+/* FORMULÁRIO */
+
+.login-box {
+  width: 100%;
+  max-width: 390px;
+  padding: 38px;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.login-box h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 27px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.subtitulo {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 26px;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 2px solid rgba(63, 102, 89, .18);
+  border-color: var(--sage);
+}
+
+.recuperar {
+  text-align: right;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.recuperar a {
+  color: var(--sage);
+  text-decoration: none;
+}
+
+.recuperar a:hover {
+  text-decoration: underline;
+}
+
+.btn-entrar {
+  width: 100%;
+  margin-top: 23px;
+  padding: 12px;
+  border: none;
+  border-radius: 3px;
+  background: var(--sage);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.btn-entrar:hover {
+  background: #345349;
+}
+
+.btn-entrar:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+/* MENSAGENS */
+
+#resultado {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#resultado.ok {
+  display: block;
+  background: var(--sage-light);
+  color: #1e4620;
+}
+
+#resultado.erro {
+  display: block;
+  background: #FBE9E7;
+  color: #7A2E22;
+}
+
+/* RODAPÉ DO FORMULÁRIO */
+
+.cadastro {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 20px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.cadastro a {
+  color: var(--ochre);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cadastro a:hover {
+  text-decoration: underline;
+}
+
+#btn-logout {
+  display: none;
+  margin-top: 14px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #7A2E22;
+  border: 1px solid #7A2E22;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* RODAPÉ GERAL */
+
+footer {
+  min-height: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+  header {
+    height: 62px;
+    padding: 0 18px;
   }
 
+  .login-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 420px;
+  }
+
+  main {
+    padding: 38px 18px;
+  }
+
+  .apresentacao {
+    text-align: center;
+    padding: 0;
+  }
+
+  .apresentacao h1 {
+    font-size: 32px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .apresentacao p {
+    margin: auto;
+  }
+
+  .simbolo {
+    display: none;
+  }
+
+  .login-box {
+    padding: 28px 23px;
+    max-width: none;
+  }
+
+  .nav-links a {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="marca">Psi Online</a>
+
+  <nav class="nav-links">
+    <a href="index.html">Voltar</a>
+    <a href="cadastro.html" class="criar">Criar conta</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="login-layout">
+
+    <section class="apresentacao">
+
+      <h1 id="titulo-login">
+        Cuidado psicológico, no seu tempo.
+      </h1>
+
+      <p>
+        Consulte sua conta, acompanhe seus atendimentos
+        e encontre seu espaço de cuidado psicológico.
+      </p>
+
+      <div class="simbolo" aria-hidden="true">
+        <div class="circulo-sage"></div>
+        <div class="circulo-ochre"></div>
+        <div class="folha"></div>
+      </div>
+
+    </section>
+
+    <section class="login-box">
+
+      <h2>Bem-vindo de volta.</h2>
+
+      <p class="subtitulo">
+        Entre com os dados da sua conta Psi Online.
+      </p>
+
+      <form id="form-login">
+
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Senha</label>
+        <input
+          type="password"
+          id="password"
+          autocomplete="current-password"
+          required
+        >
+
+        <div class="recuperar">
+          <a href="#" id="link-recuperar-senha">
+            Esqueci minha senha
+          </a>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-entrar"
+          id="btn-entrar"
+        >
+          Entrar
+        </button>
+
+      </form>
+
+      <div id="resultado"></div>
+
+      <div class="cadastro">
+        Ainda não tem conta?
+        <a href="cadastro.html">Cadastre-se aqui</a>
+      </div>
+
+      <button id="btn-logout" type="button">
+        Sair da conta
+      </button>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  Psi Online — ambiente de cuidado psicológico
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+  const SUPABASE_URL =
+    "https://dftvnrxotgpmitjwlcxb.supabase.co";
+
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_RoOTSSau2P38yck73_HBdw_LQha87E0";
+
+  const supabaseClient =
+    window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+  const resultadoDiv =
+    document.getElementById("resultado");
+
+  const btnLogout =
+    document.getElementById("btn-logout");
+
+  const btnEntrar =
+    document.getElementById("btn-entrar");
+
+  const tipo =
+    new URLSearchParams(
+      window.location.search
+    ).get("tipo");
+
+  const tituloEl =
+    document.getElementById("titulo-login");
+
+  if (tipo === "paciente") {
+    tituloEl.textContent =
+      "Sua jornada de cuidado começa aqui.";
+  }
+
+  if (tipo === "psicologo") {
+    tituloEl.textContent =
+      "Seu espaço profissional, em um só lugar.";
+  }
+
+  /* ==========================================
+     REDIRECIONAMENTO POR PAPEL
+     ========================================== */
+
+  function redirecionarPorPapel(role) {
+
+    if (role === "admin") {
+      window.location.href = "admin.html";
+      return;
+    }
+
+    if (role === "psychologist") {
+      window.location.href = "agenda.html";
+      return;
+    }
+
+    if (role === "patient") {
+      window.location.href = "minhas-consultas.html";
+      return;
+    }
+
+  }
+
+  /* ==========================================
+     VERIFICAR SESSÃO ATUAL
+     ========================================== */
+
+  async function checarSessaoAtual() {
+
+    const {
+      data: { session }
+    } = await supabaseClient.auth.getSession();
+
+    if (session) {
+      await mostrarPerfilLogado(
+        session.user.id
+      );
+    }
+
+  }
+
+  /* ==========================================
+     CARREGAR PERFIL
+     ========================================== */
+
   async function mostrarPerfilLogado(userId) {
-    const { data: perfil, error } = await supabaseClient
+
+    const {
+      data: perfil,
+      error
+    } = await supabaseClient
       .from("profiles")
       .select("full_name, email, role, status")
       .eq("id", userId)
       .single();
 
     if (error) {
+
       resultadoDiv.className = "erro";
-      resultadoDiv.textContent = "⚠️ Login ok, mas não consegui ler o perfil:\n" + error.message;
+      resultadoDiv.textContent =
+        "Login ok, mas não consegui ler o perfil:\n" +
+        error.message;
+
       return;
     }
+
+    /* CONTAS EXCLUÍDAS */
 
     if (perfil.status === "deleted") {
+
       await supabaseClient.auth.signOut();
+
       resultadoDiv.className = "erro";
-      resultadoDiv.textContent = "❌ Esta conta foi excluída pelo próprio usuário e não pode mais ser acessada.";
+      resultadoDiv.textContent =
+        "Esta conta foi excluída pelo próprio usuário e não pode mais ser acessada.";
+
       return;
     }
 
+    /* CONTAS BLOQUEADAS */
+
     if (perfil.status === "blocked") {
+
       await supabaseClient.auth.signOut();
+
       resultadoDiv.className = "erro";
-      resultadoDiv.textContent = "❌ Esta conta está bloqueada. Entre em contato com o suporte.";
+      resultadoDiv.textContent =
+        "Esta conta está bloqueada. Entre em contato com o suporte.";
+
       return;
     }
+
+    /* LOGIN CONFIRMADO */
 
     resultadoDiv.className = "ok";
     resultadoDiv.textContent =
-      "✅ Logado como:\n" +
-      "Nome: " + (perfil.full_name || "(não informado)") + "\n" +
-      "Email: " + perfil.email + "\n" +
-      "Papel: " + perfil.role;
-
-    if (perfil.role === "psychologist") {
-      const link = document.createElement("a");
-      link.href = "perfil-profissional.html";
-      link.textContent = "→ Completar perfil profissional";
-      link.style.display = "block";
-      link.style.marginTop = "12px";
-      link.style.color = "#C89B3C";
-      link.style.fontWeight = "600";
-      resultadoDiv.appendChild(link);
-
-      const linkAgenda = document.createElement("a");
-      linkAgenda.href = "agenda.html";
-      linkAgenda.textContent = "→ Minha agenda";
-      linkAgenda.style.display = "block";
-      linkAgenda.style.marginTop = "8px";
-      linkAgenda.style.color = "#3F6659";
-      linkAgenda.style.fontWeight = "600";
-      resultadoDiv.appendChild(linkAgenda);
-    }
-
-    if (perfil.role === "patient") {
-      const linkConsultas = document.createElement("a");
-      linkConsultas.href = "minhas-consultas.html";
-      linkConsultas.textContent = "→ Minhas consultas";
-      linkConsultas.style.display = "block";
-      linkConsultas.style.marginTop = "12px";
-      linkConsultas.style.color = "#3F6659";
-      linkConsultas.style.fontWeight = "600";
-      resultadoDiv.appendChild(linkConsultas);
-    }
+      "Login confirmado.\n" +
+      "Nome: " +
+      (perfil.full_name || "(não informado)") +
+      "\nEmail: " +
+      (perfil.email || "") +
+      "\nPapel: " +
+      perfil.role;
 
     btnLogout.style.display = "inline-block";
+
+    redirecionarPorPapel(perfil.role);
+
   }
 
-  document.getElementById("form-login").addEventListener("submit", async (e) => {
-    e.preventDefault();
+  /* ==========================================
+     RECUPERAÇÃO DE SENHA
+     ========================================== */
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+  document
+    .getElementById("link-recuperar-senha")
+    .addEventListener("click", async (e) => {
 
-    resultadoDiv.className = "";
-    resultadoDiv.textContent = "Entrando...";
+      e.preventDefault();
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      const email =
+        document.getElementById("email")
+          .value.trim();
 
-    if (error) {
-      resultadoDiv.className = "erro";
-      resultadoDiv.textContent = "❌ Erro ao entrar:\n" + error.message;
-      return;
-    }
+      if (!email) {
 
-    await mostrarPerfilLogado(data.user.id);
-  });
+        resultadoDiv.className = "erro";
+        resultadoDiv.textContent =
+          "Informe seu e-mail para recuperar a senha.";
+
+        document.getElementById("email").focus();
+
+        return;
+      }
+
+      resultadoDiv.className = "";
+      resultadoDiv.textContent =
+        "Enviando solicitação de recuperação...";
+      resultadoDiv.style.display = "block";
+
+      const { error } =
+        await supabaseClient.auth.resetPasswordForEmail(
+          email,
+          {
+            redirectTo:
+              "https://psi-online.vercel.app/redefinir-senha.html"
+          }
+        );
+
+      if (error) {
+
+        resultadoDiv.className = "erro";
+        resultadoDiv.textContent =
+          "Não foi possível solicitar a recuperação:\n" +
+          error.message;
+
+        return;
+      }
+
+      resultadoDiv.className = "ok";
+      resultadoDiv.textContent =
+        "Se o endereço informado estiver cadastrado, você receberá um e-mail com as instruções para redefinir sua senha.";
+
+    });
+
+  /* ==========================================
+     LOGIN
+     ========================================== */
+
+  document
+    .getElementById("form-login")
+    .addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const email =
+        document.getElementById("email")
+          .value.trim();
+
+      const password =
+        document.getElementById("password")
+          .value;
+
+      resultadoDiv.className = "";
+      resultadoDiv.style.display = "block";
+      resultadoDiv.textContent = "Entrando...";
+
+      btnEntrar.disabled = true;
+
+      try {
+
+        const {
+          data,
+          error
+        } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) {
+
+          resultadoDiv.className = "erro";
+          resultadoDiv.textContent =
+            "Erro ao entrar:\n" + error.message;
+
+          return;
+        }
+
+        await mostrarPerfilLogado(data.user.id);
+
+      } catch (error) {
+
+        resultadoDiv.className = "erro";
+        resultadoDiv.textContent =
+          "Erro inesperado:\n" + error.message;
+
+      } finally {
+
+        btnEntrar.disabled = false;
+
+      }
+
+    });
+
+  /* ==========================================
+     LOGOUT
+     ========================================== */
 
   btnLogout.addEventListener("click", async () => {
+
     await supabaseClient.auth.signOut();
+
     resultadoDiv.className = "";
     resultadoDiv.textContent = "Sessão encerrada.";
+    resultadoDiv.style.display = "block";
+
     btnLogout.style.display = "none";
+
   });
 
+  /* ==========================================
+     INICIAR
+     ========================================== */
+
   checarSessaoAtual();
+
 </script>
 
 </body>
