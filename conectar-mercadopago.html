@@ -1,126 +1,648 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Psi Online — Conectar Mercado Pago</title>
+
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-  :root{ --ink:#1F2A24; --bg:#FAF7F2; --sage:#3F6659; --sage-light:#E4ECE6; --ochre:#C89B3C; --line:#D9D2C7; --danger:#7a2e22; }
-  *{ box-sizing:border-box; }
-  body{ font-family:'IBM Plex Sans',system-ui,sans-serif; max-width:520px; margin:60px auto; padding:0 20px; color:var(--ink); background:var(--bg); }
-  a.voltar{ color:var(--sage); text-decoration:none; font-size:14px; }
-  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:24px; margin:8px 0 12px; }
-  p{ font-size:14px; color:#5A655D; line-height:1.6; }
-  .painel{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:24px; margin-top:20px; }
-  .status-conectado{ display:inline-flex; align-items:center; gap:8px; background:var(--sage-light); color:var(--sage); padding:8px 14px; border-radius:20px; font-size:13px; font-weight:500; }
-  button{ margin-top:16px; padding:11px 20px; font-size:14px; cursor:pointer; background:var(--sage); color:#fff; border:none; border-radius:4px; font-family:inherit; font-weight:500; }
-  button:hover{ background:#345349; }
-  #resultado{ margin-top:16px; padding:12px; border-radius:6px; font-size:13px; display:none; }
-  #resultado.erro{ display:block; background:#fbe9e7; color:var(--danger); }
-  #resultado.ok{ display:block; background:var(--sage-light); color:#1e4620; }
+
+  :root {
+    --ink: #1F2A24;
+    --bg: #FAF7F2;
+    --sage: #3F6659;
+    --sage-light: #E4ECE6;
+    --ochre: #C89B3C;
+    --line: #D9D2C7;
+    --danger: #7a2e22;
+    --blue-light: #e9eff8;
+    --blue: #31547b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 0 20px 40px;
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  a.voltar {
+    color: var(--sage);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    margin: 12px 0;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #5A655D;
+    line-height: 1.6;
+  }
+
+  .painel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+
+  .painel-teste {
+    border-top: 4px solid var(--ochre);
+  }
+
+  .identificacao {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: var(--sage-light);
+    padding: 5px 9px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .identificacao.teste {
+    color: #805c18;
+    background: #f8efd9;
+  }
+
+  .status-conectado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sage-light);
+    color: var(--sage);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  button {
+    margin-top: 16px;
+    padding: 11px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--sage);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-weight: 500;
+  }
+
+  button:hover {
+    background: #345349;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  button.teste {
+    background: #967022;
+  }
+
+  button.teste:hover {
+    background: #785918;
+  }
+
+  button.secundario {
+    background: none;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+  }
+
+  button.secundario:hover {
+    background: #fbe9e7;
+  }
+
+  .aviso {
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 14px;
+  }
+
+  .aviso-teste {
+    background: #f8efd9;
+    color: #70551e;
+  }
+
+  .aviso-info {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+
+  .resultado {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: none;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .resultado.erro {
+    display: block;
+    background: #fbe9e7;
+    color: var(--danger);
+  }
+
+  .resultado.ok {
+    display: block;
+    background: var(--sage-light);
+    color: #1e4620;
+  }
+
+  @media (max-width: 480px) {
+    body {
+      margin-top: 28px;
+    }
+
+    .painel {
+      padding: 19px;
+    }
+  }
 </style>
 </head>
+
 <body>
 
 <a class="voltar" href="agenda.html">← Voltar para a agenda</a>
-<h1>Conectar conta de recebimento</h1>
-<p>Para receber o valor das suas consultas automaticamente, conecte sua conta do Mercado Pago. O Psi Online nunca tem acesso à sua senha — a conexão é feita direto pelo ambiente seguro do Mercado Pago.</p>
 
-<div class="painel" id="painel">Carregando…</div>
-<div id="resultado"></div>
+<h1>Conectar Mercado Pago</h1>
+
+<p>
+  Gerencie separadamente sua conta de recebimento em produção
+  e sua conta de testes.
+</p>
+
+<section class="painel">
+  <span class="identificacao">Ambiente de produção</span>
+
+  <h2>Conta real</h2>
+
+  <p>
+    Utilize sua conta real do Mercado Pago para receber
+    pagamentos dos pacientes.
+  </p>
+
+  <div id="painel">
+    Verificando conexão...
+  </div>
+
+  <div id="resultado-producao" class="resultado"></div>
+</section>
+
+<section class="painel painel-teste">
+  <span class="identificacao teste">Ambiente Sandbox</span>
+
+  <h2>Conta de testes</h2>
+
+  <p>
+    Utilize uma conta de vendedor de teste para validar o fluxo
+    de pagamentos sem movimentar dinheiro real.
+  </p>
+
+  <div id="painel-teste">
+    Preparando ambiente de testes...
+  </div>
+
+  <div class="aviso aviso-teste">
+    Esta conexão utiliza credenciais e armazenamento exclusivos
+    do Sandbox. Ela não substitui nem desconecta sua conta real.
+  </div>
+
+  <div id="resultado-teste" class="resultado"></div>
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-  const SUPABASE_URL = "https://dftvnrxotgpmitjwlcxb.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_RoOTSSau2P38yck73_HBdw_LQha87E0";
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  // --------------------------------------------------
+  // CONFIGURAÇÃO DO SUPABASE
+  // --------------------------------------------------
+
+  const SUPABASE_URL =
+    "https://dftvnrxotgpmitjwlcxb.supabase.co";
+
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_RoOTSSau2P38yck73_HBdw_LQha87E0";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  // --------------------------------------------------
+  // MERCADO PAGO - PRODUÇÃO
+  // --------------------------------------------------
 
   const MP_CLIENT_ID = "3473076033111739";
-  const REDIRECT_URI = "https://dftvnrxotgpmitjwlcxb.supabase.co/functions/v1/oauth-callback";
+
+  const REDIRECT_URI =
+    "https://dftvnrxotgpmitjwlcxb.supabase.co/functions/v1/oauth-callback";
+
+  // --------------------------------------------------
+  // MERCADO PAGO - SANDBOX
+  // --------------------------------------------------
+
+  const MP_TEST_CLIENT_ID = "6141624115589508";
+
+  const TEST_REDIRECT_URI =
+    "https://dftvnrxotgpmitjwlcxb.supabase.co/functions/v1/oauth-callback-test";
+
+  // --------------------------------------------------
+  // ELEMENTOS
+  // --------------------------------------------------
 
   const painel = document.getElementById("painel");
-  const resultadoDiv = document.getElementById("resultado");
+  const painelTeste = document.getElementById("painel-teste");
 
-  // Mensagens vindas de volta da Edge Function, via query string
   const params = new URLSearchParams(window.location.search);
-  if (params.get("conectado") === "1") {
-    resultadoDiv.className = "ok";
-    resultadoDiv.textContent = "✅ Conta do Mercado Pago conectada com sucesso!";
-  } else if (params.get("erro")) {
-    resultadoDiv.className = "erro";
-    resultadoDiv.textContent = "❌ Não foi possível conectar: " + decodeURIComponent(params.get("erro"));
+
+  function mostrarResultado(ambiente, tipo, mensagem) {
+    const elemento = ambiente === "teste"
+      ? document.getElementById("resultado-teste")
+      : document.getElementById("resultado-producao");
+
+    elemento.className = "resultado " + tipo;
+    elemento.textContent = mensagem;
   }
 
-  async function iniciar(){
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session) {
-      painel.innerHTML = "Você precisa estar logado como psicólogo. <a href='login.html?tipo=psicologo'>Fazer login</a>";
-      return;
+  // --------------------------------------------------
+  // MENSAGENS DE RETORNO OAUTH
+  // --------------------------------------------------
+
+  if (params.get("conectado") === "1") {
+    mostrarResultado(
+      "producao",
+      "ok",
+      "Conta de produção conectada com sucesso!"
+    );
+  } else if (params.has("erro")) {
+    mostrarResultado(
+      "producao",
+      "erro",
+      "Não foi possível conectar a conta de produção: " +
+      params.get("erro")
+    );
+  }
+
+  if (params.get("teste_conectado") === "1") {
+    mostrarResultado(
+      "teste",
+      "ok",
+      "Autorização Sandbox concluída. A conta de teste foi processada pelo callback."
+    );
+  } else if (params.has("erro_teste")) {
+    mostrarResultado(
+      "teste",
+      "erro",
+      "Não foi possível conectar a conta Sandbox: " +
+      params.get("erro_teste")
+    );
+  }
+
+  // --------------------------------------------------
+  // AUTORIZAÇÃO MERCADO PAGO
+  // --------------------------------------------------
+
+  async function iniciarAutorizacao({
+    ambiente,
+    rpc,
+    clientId,
+    redirectUri,
+    botao,
+    textoOriginal
+  }) {
+    botao.disabled = true;
+    botao.textContent = "Preparando autorização...";
+
+    try {
+      const { data: state, error } =
+        await supabaseClient.rpc(rpc);
+
+      if (error || !state || typeof state !== "string") {
+        throw new Error(
+          error?.message ||
+          "Não foi possível gerar o estado de autorização."
+        );
+      }
+
+      const authUrl =
+        "https://auth.mercadopago.com.br/authorization" +
+        "?client_id=" + encodeURIComponent(clientId) +
+        "&response_type=code" +
+        "&platform_id=mp" +
+        "&state=" + encodeURIComponent(state) +
+        "&redirect_uri=" + encodeURIComponent(redirectUri);
+
+      window.location.href = authUrl;
+
+    } catch (error) {
+      mostrarResultado(
+        ambiente,
+        "erro",
+        "Erro ao iniciar autorização: " + error.message
+      );
+
+      botao.disabled = false;
+      botao.textContent = textoOriginal;
     }
+  }
 
-    const { data: psi } = await supabaseClient
-      .from("psychologists")
-      .select("id")
-      .eq("profile_id", session.user.id)
-      .single();
+  // --------------------------------------------------
+  // INICIALIZAÇÃO
+  // --------------------------------------------------
 
-    if (!psi) {
-      painel.textContent = "Essa página é apenas para contas de psicólogo.";
-      return;
-    }
+  async function iniciar() {
+    try {
+      const {
+        data: { session },
+        error: sessionError
+      } = await supabaseClient.auth.getSession();
 
-    // Verifica se já existe conexão (via função própria, já que a tabela
-    // de tokens não é legível diretamente)
-    const { data: jaConectado } = await supabaseClient.rpc("has_payment_account");
+      if (sessionError || !session) {
+        const mensagem =
+          "Você precisa estar logado como psicólogo. ";
 
-    if (jaConectado) {
-      painel.innerHTML =
-        '<span class="status-conectado">✅ Conta conectada</span>' +
-        '<p style="margin-top:14px;">Sua conta do Mercado Pago já está conectada e pronta para receber pagamentos.</p>' +
-        '<button id="btn-desconectar" style="background:none; border:1px solid #7a2e22; color:#7a2e22;">Desconectar e trocar de conta</button>';
+        painel.textContent = mensagem;
+        painelTeste.textContent = mensagem;
 
-      document.getElementById("btn-desconectar").addEventListener("click", async () => {
-        if (!confirm("Desconectar a conta atual do Mercado Pago?")) return;
-        const { error } = await supabaseClient.rpc("disconnect_payment_account");
-        if (error) {
-          resultadoDiv.className = "erro";
-          resultadoDiv.textContent = "❌ Erro ao desconectar: " + error.message;
-          return;
-        }
-        window.location.reload();
-      });
-      return;
-    }
+        const link = document.createElement("a");
+        link.href = "login.html?tipo=psicologo";
+        link.textContent = "Fazer login";
 
-    painel.innerHTML =
-      '<p style="margin:0 0 4px;">Nenhuma conta conectada ainda.</p>' +
-      '<button id="btn-conectar">Conectar Mercado Pago</button>';
+        painel.appendChild(link);
 
-    document.getElementById("btn-conectar").addEventListener("click", async () => {
-      const btn = document.getElementById("btn-conectar");
-      btn.disabled = true;
-      btn.textContent = "Redirecionando...";
+        const linkTeste = link.cloneNode(true);
+        painelTeste.appendChild(linkTeste);
 
-      const { data: state, error } = await supabaseClient.rpc("create_oauth_state");
-
-      if (error) {
-        resultadoDiv.className = "erro";
-        resultadoDiv.textContent = "❌ Erro ao iniciar conexão: " + error.message;
-        btn.disabled = false;
-        btn.textContent = "Conectar Mercado Pago";
         return;
       }
 
-      const authUrl = "https://auth.mercadopago.com.br/authorization" +
-        "?client_id=" + MP_CLIENT_ID +
-        "&response_type=code" +
-        "&platform_id=mp" +
-        "&state=" + state +
-        "&redirect_uri=" + encodeURIComponent(REDIRECT_URI);
+      const { data: psi, error: psiError } =
+        await supabaseClient
+          .from("psychologists")
+          .select("id")
+          .eq("profile_id", session.user.id)
+          .single();
 
-      window.location.href = authUrl;
-    });
+      if (psiError || !psi) {
+        painel.textContent =
+          "Esta página é apenas para contas de psicólogo.";
+
+        painelTeste.textContent =
+          "Esta página é apenas para contas de psicólogo.";
+
+        return;
+      }
+
+      // ----------------------------------------------
+      // PRODUÇÃO — MANTIDA
+      // ----------------------------------------------
+
+      const {
+        data: jaConectado,
+        error: conexaoError
+      } = await supabaseClient.rpc("has_payment_account");
+
+      if (conexaoError) {
+        painel.textContent =
+          "Não foi possível verificar a conexão da conta. Atualize a página e tente novamente.";
+
+      } else {
+        if (jaConectado) {
+          painel.innerHTML =
+            '<span class="status-conectado">✓ Conta conectada</span>' +
+
+            '<p style="margin-top:14px;">' +
+            'Sua conta real do Mercado Pago está conectada. ' +
+            'Você pode autorizar outra conta sem apagar a atual antecipadamente.' +
+            '</p>' +
+
+            '<button id="btn-conectar">Autorizar ou substituir conta</button>' +
+
+            '<p style="font-size:12px; margin-top:12px;">' +
+            'A conexão atual será preservada caso a nova autorização ' +
+            'não seja concluída com sucesso.' +
+            '</p>' +
+
+            '<button id="btn-desconectar" class="secundario">' +
+            'Desconectar conta atual' +
+            '</button>';
+
+          document
+            .getElementById("btn-desconectar")
+            .addEventListener("click", async () => {
+
+              if (!confirm(
+                "Desconectar a conta real do Mercado Pago? Esta ação apagará os tokens armazenados."
+              )) {
+                return;
+              }
+
+              const { error } = await supabaseClient.rpc(
+                "disconnect_payment_account"
+              );
+
+              if (error) {
+                mostrarResultado(
+                  "producao",
+                  "erro",
+                  "Erro ao desconectar: " + error.message
+                );
+
+                return;
+              }
+
+              window.location.reload();
+            });
+
+        } else {
+          painel.innerHTML =
+            '<p style="margin:0 0 4px;">' +
+            'Nenhuma conta de produção conectada ainda.' +
+            '</p>' +
+
+            '<button id="btn-conectar">Conectar Mercado Pago</button>';
+        }
+
+        const botaoProducao =
+          document.getElementById("btn-conectar");
+
+        botaoProducao.addEventListener("click", () => {
+          iniciarAutorizacao({
+            ambiente: "producao",
+            rpc: "create_oauth_state",
+            clientId: MP_CLIENT_ID,
+            redirectUri: REDIRECT_URI,
+            botao: botaoProducao,
+            textoOriginal: jaConectado
+              ? "Autorizar ou substituir conta"
+              : "Conectar Mercado Pago"
+          });
+        });
+      }
+
+      // ----------------------------------------------
+      // SANDBOX — CONSULTA DA CONEXÃO
+      // ----------------------------------------------
+
+      const {
+        data: testeConectado,
+        error: testeConexaoError
+      } = await supabaseClient.rpc("has_test_payment_account");
+
+      if (testeConexaoError) {
+        painelTeste.textContent =
+          "Não foi possível verificar a conexão Sandbox. Atualize a página e tente novamente.";
+
+        mostrarResultado(
+          "teste",
+          "erro",
+          "Erro ao consultar a conexão Sandbox: " +
+          testeConexaoError.message
+        );
+
+        return;
+      }
+
+      // ----------------------------------------------
+      // SANDBOX — CONTA JÁ CONECTADA
+      // ----------------------------------------------
+
+      if (testeConectado) {
+        painelTeste.innerHTML =
+          '<span class="status-conectado">✓ Conta de teste conectada</span>' +
+
+          '<p style="margin-top:14px;">' +
+          'Sua conta de vendedor de teste do Mercado Pago está conectada.' +
+          '</p>' +
+
+          '<button id="btn-conectar-teste" class="teste">' +
+          'Autorizar ou substituir conta de teste' +
+          '</button>' +
+
+          '<button id="btn-desconectar-teste" class="secundario">' +
+          'Desconectar conta de teste' +
+          '</button>';
+
+        document
+          .getElementById("btn-desconectar-teste")
+          .addEventListener("click", async () => {
+
+            if (!confirm(
+              "Desconectar a conta de testes do Mercado Pago? Os tokens Sandbox armazenados serão apagados. A conta real não será afetada."
+            )) {
+              return;
+            }
+
+            const botao =
+              document.getElementById("btn-desconectar-teste");
+
+            botao.disabled = true;
+            botao.textContent = "Desconectando...";
+
+            const { error } = await supabaseClient.rpc(
+              "disconnect_test_payment_account"
+            );
+
+            if (error) {
+              mostrarResultado(
+                "teste",
+                "erro",
+                "Erro ao desconectar a conta Sandbox: " +
+                error.message
+              );
+
+              botao.disabled = false;
+              botao.textContent = "Desconectar conta de teste";
+
+              return;
+            }
+
+            mostrarResultado(
+              "teste",
+              "ok",
+              "Conta Sandbox desconectada com sucesso."
+            );
+
+            window.location.reload();
+          });
+
+      } else {
+        // --------------------------------------------
+        // SANDBOX — CONTA NÃO CONECTADA
+        // --------------------------------------------
+
+        painelTeste.innerHTML =
+          '<p style="margin:0 0 4px;">' +
+          'Nenhuma conta de testes conectada ainda.' +
+          '</p>' +
+
+          '<button id="btn-conectar-teste" class="teste">' +
+          'Conectar conta de teste' +
+          '</button>';
+      }
+
+      // ----------------------------------------------
+      // SANDBOX — AUTORIZAÇÃO
+      // ----------------------------------------------
+
+      const botaoTeste =
+        document.getElementById("btn-conectar-teste");
+
+      botaoTeste.addEventListener("click", () => {
+        iniciarAutorizacao({
+          ambiente: "teste",
+          rpc: "create_oauth_state_test",
+          clientId: MP_TEST_CLIENT_ID,
+          redirectUri: TEST_REDIRECT_URI,
+          botao: botaoTeste,
+          textoOriginal: testeConectado
+            ? "Autorizar ou substituir conta de teste"
+            : "Conectar conta de teste"
+        });
+      });
+
+    } catch (error) {
+      painel.textContent =
+        "Não foi possível carregar a página: " + error.message;
+
+      painelTeste.textContent =
+        "Não foi possível carregar o ambiente Sandbox: " +
+        error.message;
+    }
   }
 
   iniciar();

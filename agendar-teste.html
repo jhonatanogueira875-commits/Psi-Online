@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psi Online — Pagamento Sandbox</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --ink: #1F2A24;
+    --bg: #FAF7F2;
+    --sage: #3F6659;
+    --sage-light: #E4ECE6;
+    --ochre: #C89B3C;
+    --line: #D9D2C7;
+    --danger: #7a2e22;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    max-width: 600px;
+    margin: 48px auto 80px;
+    padding: 0 20px;
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  a.voltar {
+    color: var(--sage);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 24px;
+    margin: 8px 0 4px;
+  }
+
+  .sub {
+    font-size: 14px;
+    color: #5A655D;
+    margin-bottom: 28px;
+  }
+
+  .ambiente {
+    background: #FBF3E3;
+    border: 1px solid #E8D6AD;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: #76591D;
+    line-height: 1.5;
+  }
+
+  .cabecalho-psi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+
+  .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nome {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .preco {
+    font-size: 13px;
+    color: #5A655D;
+    margin: 2px 0 0;
+  }
+
+  .painel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .painel h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    margin: 0 0 10px;
+  }
+
+  .painel p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5A655D;
+    margin: 0 0 14px;
+  }
+
+  .botao {
+    width: 100%;
+    background: var(--sage);
+    color: #fff;
+    border: none;
+    padding: 13px 16px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .botao:hover {
+    background: #345349;
+  }
+
+  .botao:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .vazio, .erro, .aviso, .sucesso {
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  .vazio {
+    color: #5A655D;
+    text-align: center;
+    padding: 32px 0;
+  }
+
+  .erro {
+    background: #fbe9e7;
+    color: var(--danger);
+  }
+
+  .aviso {
+    background: #FBF3E3;
+    color: #76591D;
+  }
+
+  .aviso a {
+    color: #76591D;
+    font-weight: 600;
+  }
+
+  .sucesso {
+    background: var(--sage-light);
+    color: #1e4620;
+  }
+
+  #resultado {
+    display: none;
+    margin-top: 16px;
+  }
+
+  #resultado.erro,
+  #resultado.sucesso {
+    display: block;
+  }
+</style>
+</head>
+
+<body>
+
+<a class="voltar" href="providers.html">← Voltar para profissionais</a>
+
+<h1>Pagamento de teste</h1>
+<p class="sub">Ambiente de testes do Mercado Pago.</p>
+
+<div class="ambiente">
+  <strong>Ambiente Sandbox:</strong>
+  esta operação serve exclusivamente para validar o fluxo de pagamento.
+  Não reserva horário, não cria consulta e não realiza cobrança real.
+</div>
+
+<div id="conteudo">
+  <div class="vazio">Carregando...</div>
+</div>
+
+<div id="resultado"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL =
+    "https://dftvnrxotgpmitjwlcxb.supabase.co";
+
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_RoOTSSau2P38yck73_HBdw_LQha87E0";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  const conteudo = document.getElementById("conteudo");
+  const resultadoDiv = document.getElementById("resultado");
+
+  const parametros = new URLSearchParams(window.location.search);
+  const psicologoId = parametros.get("psicologo");
+
+  let pacienteAutenticado = false;
+
+  function iniciais(nome) {
+    if (!nome) return "?";
+
+    return nome.trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(p => p[0].toUpperCase())
+      .join("");
+  }
+
+  function formatarPreco(valor) {
+    if (valor === null || valor === undefined) {
+      return "Valor sob consulta";
+    }
+
+    return "R$ " +
+      Number(valor).toFixed(2).replace(".", ",") +
+      " / sessão";
+  }
+
+  function mostrarErro(mensagem) {
+    resultadoDiv.className = "erro";
+    resultadoDiv.textContent = mensagem;
+  }
+
+  function mostrarSucesso(mensagem) {
+    resultadoDiv.className = "sucesso";
+    resultadoDiv.textContent = mensagem;
+  }
+
+  async function iniciar() {
+    if (!psicologoId) {
+      conteudo.innerHTML =
+        '<div class="erro">Link inválido: nenhum profissional informado.</div>';
+      return;
+    }
+
+    // Dados públicos do profissional.
+    const { data: psi, error: erroPsi } = await supabaseClient
+      .from("psychologists_public")
+      .select("full_name, avatar_url, session_price")
+      .eq("id", psicologoId)
+      .single();
+
+    if (erroPsi || !psi) {
+      conteudo.innerHTML =
+        '<div class="erro">Profissional não encontrado.</div>';
+      return;
+    }
+
+    // Cabeçalho do profissional.
+    const cabecalho = document.createElement("div");
+    cabecalho.className = "cabecalho-psi";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+
+    if (psi.avatar_url) {
+      const img = document.createElement("img");
+      img.src = psi.avatar_url;
+      img.alt = "";
+      avatar.appendChild(img);
+    } else {
+      avatar.textContent = iniciais(psi.full_name);
+    }
+
+    const informacoes = document.createElement("div");
+
+    const nome = document.createElement("p");
+    nome.className = "nome";
+    nome.textContent = psi.full_name;
+
+    const preco = document.createElement("p");
+    preco.className = "preco";
+    preco.textContent = formatarPreco(psi.session_price);
+
+    informacoes.appendChild(nome);
+    informacoes.appendChild(preco);
+
+    cabecalho.appendChild(avatar);
+    cabecalho.appendChild(informacoes);
+
+    // Verifica autenticação.
+    const { data: { session }, error: erroSessao } =
+      await supabaseClient.auth.getSession();
+
+    if (erroSessao || !session) {
+      conteudo.replaceChildren(cabecalho);
+
+      const aviso = document.createElement("div");
+      aviso.className = "aviso";
+      aviso.textContent =
+        "Você precisa estar logado como paciente para iniciar o pagamento de teste. ";
+
+      const link = document.createElement("a");
+      link.href =
+        "login.html?tipo=paciente&psicologo=" +
+        encodeURIComponent(psicologoId);
+      link.textContent = "Fazer login";
+
+      aviso.appendChild(link);
+      conteudo.appendChild(aviso);
+      return;
+    }
+
+    // Confirma que a conta pertence a um paciente.
+    const { data: patient, error: erroPatient } =
+      await supabaseClient
+        .from("patients")
+        .select("id")
+        .eq("profile_id", session.user.id)
+        .single();
+
+    if (erroPatient || !patient) {
+      conteudo.replaceChildren(cabecalho);
+
+      const erro = document.createElement("div");
+      erro.className = "erro";
+      erro.textContent =
+        "Essa conta não está cadastrada como paciente. Entre com uma conta de paciente para continuar.";
+
+      conteudo.appendChild(erro);
+      return;
+    }
+
+    pacienteAutenticado = true;
+
+    // Painel de pagamento Sandbox.
+    const painel = document.createElement("div");
+    painel.className = "painel";
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = "Iniciar pagamento Sandbox";
+
+    const descricao = document.createElement("p");
+    descricao.textContent =
+      "Você será direcionado ao ambiente de testes do Mercado Pago para concluir uma transação simulada. Utilize uma conta compradora de teste.";
+
+    const botao = document.createElement("button");
+    botao.className = "botao";
+    botao.type = "button";
+    botao.textContent = "Continuar para pagamento de teste";
+
+    botao.addEventListener("click", iniciarPagamento);
+
+    painel.appendChild(titulo);
+    painel.appendChild(descricao);
+    painel.appendChild(botao);
+
+    conteudo.replaceChildren(cabecalho, painel);
+  }
+
+  async function iniciarPagamento(event) {
+    if (!pacienteAutenticado) return;
+
+    const botao = event.currentTarget;
+
+    botao.disabled = true;
+    botao.textContent = "Preparando pagamento...";
+
+    resultadoDiv.className = "";
+    resultadoDiv.style.display = "none";
+
+    try {
+      const { data, error } =
+        await supabaseClient.functions.invoke(
+          "criar-checkout-test",
+          {
+            body: {
+              psychologist_id: psicologoId
+            }
+          }
+        );
+
+      if (error || data?.error || !data?.init_point) {
+        let mensagem =
+          data?.error ||
+          error?.message ||
+          "A função não retornou um endereço de pagamento válido.";
+
+        if (error?.context) {
+          try {
+            const corpo = await error.context.json();
+
+            if (corpo?.error) {
+              mensagem = corpo.error;
+            }
+          } catch (_) {
+            // Mantém a mensagem original.
+          }
+        }
+
+        mostrarErro(
+          "Não foi possível iniciar o pagamento Sandbox: " +
+          mensagem
+        );
+
+        botao.disabled = false;
+        botao.textContent = "Continuar para pagamento de teste";
+        return;
+      }
+
+      if (
+        data.environment !== "sandbox" ||
+        typeof data.init_point !== "string" ||
+        !data.init_point.startsWith("https://")
+      ) {
+        throw new Error(
+          "A resposta da função não corresponde ao ambiente Sandbox."
+        );
+      }
+
+      // Redireciona para o checkout de teste.
+      window.location.href = data.init_point;
+
+    } catch (error) {
+      console.error("Erro no checkout Sandbox:", error);
+
+      mostrarErro(
+        "Não foi possível iniciar o pagamento: " +
+        (error.message || "erro inesperado.")
+      );
+
+      botao.disabled = false;
+      botao.textContent = "Continuar para pagamento de teste";
+    }
+  }
+
+  iniciar();
+</script>
+
+</body>
+</html>
