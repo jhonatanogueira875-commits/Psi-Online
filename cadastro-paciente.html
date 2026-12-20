@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Cadastro de Paciente | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --border: #E4E5DF;
+      --danger: #B54747;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250,247,242,.95);
+    }
+
+    .header-content {
+      max-width: 1120px;
+      margin: auto;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Fraunces', serif;
+      font-size: 25px;
+      color: var(--green-dark);
+    }
+
+    .brand-symbol {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: white;
+      border-radius: 12px;
+      font-size: 24px;
+    }
+
+    .back-link {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      color: var(--green);
+    }
+
+    main {
+      max-width: 850px;
+      margin: 55px auto 80px;
+      padding: 0 22px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(32px, 5vw, 43px);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 570px;
+      margin: auto;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: 0 12px 35px rgba(31,42,36,.045);
+    }
+
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 22px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-number {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .optional {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 47px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #FFFEFC;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(63,102,89,.10);
+    }
+
+    input::placeholder {
+      color: #A0A7A1;
+    }
+
+    .helper {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .radio-option {
+      flex: 1;
+      min-width: 125px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .radio-option input {
+      width: 16px;
+      min-height: auto;
+      height: 16px;
+      accent-color: var(--green);
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 18px;
+      background: var(--green-soft);
+      border-radius: 10px;
+      margin-bottom: 23px;
+    }
+
+    .terms input {
+      width: 17px;
+      height: 17px;
+      min-height: 17px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .terms label {
+      font-size: 12px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .terms a {
+      color: var(--green-dark);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 53px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .submit-button:hover {
+      background: var(--green-dark);
+    }
+
+    .submit-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .login-link a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .notice {
+      padding: 13px 15px;
+      margin-bottom: 20px;
+      border-radius: 9px;
+      background: #F5F2EA;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .form-message {
+      display: none;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .form-message.success {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .form-message.error {
+      display: block;
+      background: #FCECEC;
+      color: var(--danger);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      main {
+        margin-top: 35px;
+      }
+
+      .form-card {
+        padding: 24px 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .header-content {
+        padding: 17px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .back-link {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="index.html" class="brand">
+      <span class="brand-symbol">Ψ</span>
+      <span>Psi Online</span>
+    </a>
+
+    <a href="cadastro.html" class="back-link">
+      ← Voltar
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <div class="eyebrow">Cadastro de paciente</div>
+    <h1>Vamos começar?</h1>
+    <p>
+      Crie sua conta para conhecer profissionais, consultar
+      especialidades e encontrar atendimento psicológico.
+    </p>
+  </div>
+
+  <form class="form-card" id="formPaciente" novalidate>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">01</span>
+        <h2>Dados pessoais e acesso</h2>
+      </div>
+
+      <div class="grid">
+
+        <div class="field full">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" name="nome"
+                 placeholder="Seu nome completo"
+                 autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email"
+                 placeholder="seu@email.com"
+                 autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefone" name="telefone"
+                 placeholder="(00) 00000-0000"
+                 autocomplete="tel" required>
+        </div>
+
+        <div class="field">
+          <label for="senha">Senha *</label>
+          <input type="password" id="senha" name="senha"
+                 placeholder="Mínimo de 8 caracteres"
+                 autocomplete="new-password"
+                 minlength="8" required>
+        </div>
+
+        <div class="field">
+          <label for="confirmarSenha">Confirmar senha *</label>
+          <input type="password" id="confirmarSenha"
+                 name="confirmarSenha"
+                 placeholder="Digite novamente"
+                 autocomplete="new-password"
+                 minlength="8" required>
+        </div>
+
+        <div class="field full">
+          <label for="nascimento">Data de nascimento *</label>
+          <input type="date" id="nascimento" name="nascimento"
+                 autocomplete="bday" required>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">02</span>
+        <h2>Localização</h2>
+      </div>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" name="cidade"
+                 placeholder="Sua cidade"
+                 autocomplete="address-level2">
+        </div>
+
+        <div class="field">
+          <label for="estado">Estado (UF)</label>
+          <select id="estado" name="estado">
+            <option value="">Selecione</option>
+            <option value="AC">AC</option><option value="AL">AL</option>
+            <option value="AP">AP</option><option value="AM">AM</option>
+            <option value="BA">BA</option><option value="CE">CE</option>
+            <option value="DF">DF</option><option value="ES">ES</option>
+            <option value="GO">GO</option><option value="MA">MA</option>
+            <option value="MT">MT</option><option value="MS">MS</option>
+            <option value="MG">MG</option><option value="PA">PA</option>
+            <option value="PB">PB</option><option value="PE">PE</option>
+            <option value="PI">PI</option><option value="RJ">RJ</option>
+            <option value="RN">RN</option><option value="RS">RS</option>
+            <option value="RO">RO</option><option value="RR">RR</option>
+            <option value="SC">SC</option><option value="SP">SP</option>
+            <option value="SE">SE</option><option value="TO">TO</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">03</span>
+        <h2>Preferências de atendimento</h2>
+      </div>
+
+      <div class="grid">
+
+        <div class="field full">
+          <label>Modalidade preferida</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="modalidade"
+                     value="online" checked>
+              Online
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="modalidade"
+                     value="presencial">
+              Presencial
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="modalidade"
+                     value="ambos">
+              Ambas
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="valor">Valor máximo por sessão (R$)</label>
+          <input type="number" id="valor" name="valor"
+                 min="0" step="0.01"
+                 placeholder="Ex.: 150,00">
+        </div>
+
+        <div class="field">
+          <label for="genero">Preferência de gênero do psicólogo</label>
+          <select id="genero" name="genero">
+            <option value="indiferente">Indiferente</option>
+            <option value="feminino">Feminino</option>
+            <option value="masculino">Masculino</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">04</span>
+        <h2>Contato de emergência</h2>
+      </div>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="emergenciaNome">
+            Nome do contato
+            <span class="optional">(opcional)</span>
+          </label>
+          <input type="text" id="emergenciaNome"
+                 name="emergenciaNome"
+                 placeholder="Nome da pessoa">
+        </div>
+
+        <div class="field">
+          <label for="emergenciaTelefone">
+            Telefone do contato
+            <span class="optional">(opcional)</span>
+          </label>
+          <input type="tel" id="emergenciaTelefone"
+                 name="emergenciaTelefone"
+                 placeholder="(00) 00000-0000">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="notice">
+      Seus dados serão utilizados para identificação, funcionamento
+      da conta e organização das preferências de atendimento.
+      O tratamento de dados pessoais seguirá a política de privacidade
+      da plataforma.
+    </div>
+
+    <div class="terms">
+      <input type="checkbox" id="aceite" name="aceite" required>
+      <label for="aceite">
+        Li e aceito os
+        <a href="termos.html" target="_blank" rel="noopener noreferrer">Termos de Uso</a>
+        e a
+        <a href="privacidade.html" target="_blank" rel="noopener noreferrer">
+          Política de Privacidade
+        </a>
+        do Psi Online.
+      </label>
+    </div>
+
+    <div id="mensagemCadastro"
+         class="form-message"
+         role="status"
+         aria-live="polite"></div>
+
+    <button type="submit" class="submit-button" id="btnCadastrar">
+      Criar minha conta
+    </button>
+
+    <div class="login-link">
+      Já possui uma conta?
+      <a href="login.html">Entrar</a>
+    </div>
+
+  </form>
+
+</main>
+
+<footer>
+  Psi Online · Conectando pessoas e profissionais da Psicologia.
+</footer>
+
+<!-- Biblioteca Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  const SUPABASE_URL = 'https://rysjconcystojvpfyncp.supabase.co';
+
+  const SUPABASE_ANON_KEY =
+    'sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1';
+
+  const VERSAO_TERMOS = '1.0';
+  const VERSAO_PRIVACIDADE = '1.0';
+
+  const form = document.getElementById('formPaciente');
+  const botao = document.getElementById('btnCadastrar');
+  const mensagem = document.getElementById('mensagemCadastro');
+
+  const nascimento = document.getElementById('nascimento');
+  const senhaInput = document.getElementById('senha');
+  const confirmarSenhaInput = document.getElementById('confirmarSenha');
+
+  let supabase = null;
+  let enviando = false;
+
+  function mostrarMensagem(tipo, texto) {
+    mensagem.className = 'form-message ' + tipo;
+    mensagem.textContent = texto;
+
+    mensagem.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  }
+
+  function limparMensagem() {
+    mensagem.className = 'form-message';
+    mensagem.textContent = '';
+  }
+
+  function dataLocalISO() {
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoje.getDate()).padStart(2, '0');
+
+    return `${ano}-${mes}-${dia}`;
+  }
+
+  function modalidadeSelecionada() {
+    const selecionada = document.querySelector(
+      'input[name="modalidade"]:checked'
+    );
+
+    return selecionada ? selecionada.value : 'online';
+  }
+
+  function validarCampos() {
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return false;
+    }
+
+    if (senhaInput.value.length < 8) {
+      mostrarMensagem(
+        'error',
+        'A senha deve possuir pelo menos 8 caracteres.'
+      );
+
+      senhaInput.focus();
+      return false;
+    }
+
+    if (senhaInput.value !== confirmarSenhaInput.value) {
+      mostrarMensagem(
+        'error',
+        'As senhas informadas não são iguais.'
+      );
+
+      confirmarSenhaInput.focus();
+      return false;
+    }
+
+    if (nascimento.value > dataLocalISO()) {
+      mostrarMensagem(
+        'error',
+        'A data de nascimento não pode ser futura.'
+      );
+
+      nascimento.focus();
+      return false;
+    }
+
+    const valorCampo = document.getElementById('valor').value.trim();
+
+    if (valorCampo !== '') {
+      const valor = Number(valorCampo);
+
+      if (!Number.isFinite(valor) || valor < 0) {
+        mostrarMensagem(
+          'error',
+          'Informe um valor máximo válido.'
+        );
+
+        document.getElementById('valor').focus();
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  nascimento.max = dataLocalISO();
+
+  // Inicializa o cliente sem impedir a instalação do evento do formulário.
+  try {
+    if (
+      !window.supabase ||
+      typeof window.supabase.createClient !== 'function'
+    ) {
+      throw new Error('Biblioteca do Supabase indisponível.');
+    }
+
+    supabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+  } catch (erro) {
+    console.error('Falha ao inicializar Supabase:', erro);
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (enviando) return;
+
+    limparMensagem();
+
+    if (!validarCampos()) return;
+
+    if (!supabase) {
+      mostrarMensagem(
+        'error',
+        'Não foi possível conectar a biblioteca do Supabase. Atualize a página e verifique sua conexão com a internet.'
+      );
+      return;
+    }
+
+    enviando = true;
+    botao.disabled = true;
+    botao.textContent = 'Criando sua conta...';
+
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const telefone = document.getElementById('telefone').value.trim();
+
+    const valorInformado = document.getElementById('valor').value.trim();
+
+    const dadosCadastro = {
+      tipo: 'paciente',
+      nome_completo: nome,
+      telefone: telefone,
+      data_nascimento: nascimento.value,
+      cidade: document.getElementById('cidade').value.trim() || null,
+      estado: document.getElementById('estado').value || null,
+      modalidade_preferida: modalidadeSelecionada(),
+      valor_maximo: valorInformado === '' ? null : Number(valorInformado),
+      preferencia_genero_psicologo: document.getElementById('genero').value,
+      emergencia_nome:
+        document.getElementById('emergenciaNome').value.trim() || null,
+      emergencia_telefone:
+        document.getElementById('emergenciaTelefone').value.trim() || null,
+
+      // Registro explícito do aceite dos dois documentos.
+      // A trigger do Supabase deverá validar estes valores e gravá-los.
+      aceitou_termos: document.getElementById('aceite').checked,
+      versao_termos: VERSAO_TERMOS,
+      aceitou_privacidade: document.getElementById('aceite').checked,
+      versao_privacidade: VERSAO_PRIVACIDADE
+    };
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: senhaInput.value,
+        options: {
+          data: dadosCadastro
+        }
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      if (!data || !data.user) {
+        throw new Error(
+          'O Supabase não retornou a confirmação da criação da conta.'
+        );
+      }
+
+      console.info('Resposta do cadastro Supabase:', {
+        userId: data.user.id,
+        email: data.user.email,
+        possuiSessao: Boolean(data.session)
+      });
+
+      form.reset();
+      nascimento.max = dataLocalISO();
+
+      if (data.session) {
+        mostrarMensagem(
+          'success',
+          'Cadastro realizado com sucesso! Sua conta foi criada e você já está autenticado.'
+        );
+      } else {
+        mostrarMensagem(
+          'success',
+          'Solicitação de cadastro recebida! Verifique sua caixa de entrada para confirmar o e-mail ' +
+          email +
+          '. Depois da confirmação, você poderá acessar sua conta.'
+        );
+      }
+
+    } catch (erro) {
+      console.error('Erro no cadastro do paciente:', erro);
+
+      let textoErro = erro.message ||
+        'Não foi possível concluir seu cadastro.';
+
+      if (erro.code === '23505') {
+        textoErro = 'Já existe um cadastro com esses dados.';
+      }
+
+      mostrarMensagem('error', textoErro);
+
+    } finally {
+      enviando = false;
+      botao.disabled = false;
+      botao.textContent = 'Criar minha conta';
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>

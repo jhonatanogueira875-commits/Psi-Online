@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+
+  <title>Política de Privacidade | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --text: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --white: #FFFFFF;
+      --border: #E8E5DD;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--green-dark);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 17px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-dark);
+      font-family: "Fraunces", serif;
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .brand-symbol {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 23px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:last-child {
+      background: var(--green);
+      color: white;
+      padding: 10px 17px;
+      border-radius: 30px;
+    }
+
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 76px 24px 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 30px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Fraunces", serif;
+      color: var(--green-dark);
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 54px);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .document-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .document {
+      max-width: 900px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+
+    .article {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(25px, 5vw, 54px);
+      box-shadow: 0 12px 35px rgba(31, 42, 36, 0.035);
+    }
+
+    .intro {
+      padding: 22px 24px;
+      background: var(--green-soft);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      margin-bottom: 36px;
+      color: var(--green-dark);
+    }
+
+    .article section {
+      margin-top: 34px;
+    }
+
+    .article h2 {
+      font-size: 25px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article h3 {
+      font-size: 19px;
+      margin: 20px 0 8px;
+    }
+
+    .article p {
+      margin: 11px 0;
+      color: #46524B;
+      font-size: 15px;
+    }
+
+    .article ul,
+    .article ol {
+      padding-left: 24px;
+      margin: 12px 0 18px;
+      color: #46524B;
+    }
+
+    .article li {
+      padding-left: 5px;
+      margin: 7px 0;
+      font-size: 15px;
+    }
+
+    .notice {
+      margin: 22px 0;
+      padding: 19px 21px;
+      background: #FBF6E9;
+      border-left: 4px solid var(--gold);
+      border-radius: 9px;
+      color: #65532D;
+      font-size: 14px;
+    }
+
+    .contact-panel {
+      margin-top: 40px;
+      padding: 26px;
+      border-radius: 15px;
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .contact-panel h2 {
+      color: white;
+      border: 0;
+      padding: 0;
+      margin-bottom: 12px;
+    }
+
+    .contact-panel p {
+      color: rgba(255,255,255,0.85);
+    }
+
+    .contact-panel strong {
+      color: white;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer a {
+      margin: 0 8px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        padding: 13px 17px;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-links a:last-child {
+        padding: 8px 12px;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      .article {
+        border-radius: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="brand">
+        <span class="brand-symbol">Ψ</span>
+        <span>Psi Online</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="termos.html">Termos de Uso</a>
+        <a href="index.html">Voltar ao início</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Privacidade e proteção de dados</span>
+
+      <h1>Política de Privacidade</h1>
+
+      <p>
+        Transparência sobre como os dados pessoais são tratados
+        durante o uso da plataforma Psi Online.
+      </p>
+
+      <div class="document-meta">
+        <span>Versão 1.0</span>
+        <span>Última atualização: 20/12/2026</span>
+      </div>
+    </section>
+
+    <div class="document">
+      <article class="article">
+
+        <div class="intro">
+          A Psi Online valoriza a privacidade e a proteção dos dados pessoais.
+          Esta Política explica quais informações podem ser coletadas,
+          para quais finalidades são utilizadas, com quem podem ser
+          compartilhadas e quais direitos são assegurados aos titulares,
+          conforme a Lei Geral de Proteção de Dados Pessoais
+          (Lei nº 13.709/2018 — LGPD).
+        </div>
+
+        <section>
+          <h2>1. Quem é responsável pelo tratamento dos dados?</h2>
+
+          <p>
+            A plataforma Psi Online oferece recursos tecnológicos para
+            conectar pacientes, psicólogos e empresas, organizar informações
+            profissionais e viabilizar funcionalidades relacionadas aos
+            serviços disponibilizados.
+          </p>
+
+          <p>
+            Para os dados tratados na administração e operação da própria
+            plataforma, a identificação do controlador deverá constar
+            abaixo:
+          </p>
+
+          <ul>
+            <li><strong>Controlador:</strong> [Razão social ou nome do responsável legal pela plataforma].</li>
+            <li><strong>CNPJ/CPF:</strong> [Dado de identificação a preencher].</li>
+            <li><strong>Endereço:</strong> [Endereço institucional a preencher].</li>
+            <li><strong>Canal de privacidade:</strong> [E-mail oficial para solicitações sobre dados pessoais].</li>
+          </ul>
+
+          <p>
+            Dependendo da atividade realizada, psicólogos e empresas clientes
+            também poderão atuar como controladores independentes dos dados
+            que utilizam em suas próprias atividades profissionais ou
+            empresariais. Os papéis de controlador e operador devem ser
+            considerados conforme cada operação concreta de tratamento.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Quais dados pessoais podem ser coletados?</h2>
+
+          <p>
+            Os dados tratados dependem do tipo de cadastro, da funcionalidade
+            utilizada e das informações necessárias para a prestação do
+            serviço correspondente.
+          </p>
+
+          <h3>2.1. Dados de pacientes</h3>
+
+          <ul>
+            <li>Nome completo e endereço de e-mail;</li>
+            <li>Telefone e informações de contato;</li>
+            <li>Data de nascimento;</li>
+            <li>Cidade e estado;</li>
+            <li>Preferência de modalidade de atendimento;</li>
+            <li>Preferência de gênero do profissional, quando informada;</li>
+            <li>Faixa ou limite de valor de atendimento informado pelo usuário;</li>
+            <li>Dados de contato de emergência, quando fornecidos;</li>
+            <li>Informações necessárias à conta, aos agendamentos e ao histórico operacional da plataforma.</li>
+          </ul>
+
+          <h3>2.2. Dados de psicólogos</h3>
+
+          <ul>
+            <li>Nome completo, e-mail e telefone;</li>
+            <li>Número e região do Conselho Regional de Psicologia (CRP);</li>
+            <li>Nome de exibição e informações de apresentação profissional;</li>
+            <li>Fotografia, título, biografia e abordagem profissional, quando fornecidos;</li>
+            <li>Modalidades de atendimento, idiomas e público atendido;</li>
+            <li>Valor e duração dos atendimentos;</li>
+            <li>Endereço profissional, cidade e estado, quando aplicável;</li>
+            <li>Informações de agenda, atendimentos e dados necessários aos repasses futuros.</li>
+          </ul>
+
+          <h3>2.3. Dados de empresas</h3>
+
+          <ul>
+            <li>Razão social e nome fantasia;</li>
+            <li>CNPJ;</li>
+            <li>Nome e cargo do responsável pelo cadastro;</li>
+            <li>Telefone e e-mail de contato;</li>
+            <li>Endereço, cidade e estado;</li>
+            <li>Informações necessárias à solicitação e organização de serviços empresariais.</li>
+          </ul>
+
+          <h3>2.4. Dados técnicos e de utilização</h3>
+
+          <p>
+            Para funcionamento, autenticação e segurança, poderão ser
+            tratados dados técnicos estritamente necessários, como
+            identificadores de sessão, registros de acesso, informações
+            de requisições e eventos relacionados à segurança e à
+            integridade do serviço, conforme a infraestrutura efetivamente
+            utilizada.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Dados pessoais sensíveis e informações de saúde</h2>
+
+          <p>
+            Dados referentes à saúde são considerados dados pessoais
+            sensíveis pela LGPD e exigem proteção reforçada.
+          </p>
+
+          <p>
+            A plataforma poderá tratar dados sensíveis somente quando
+            forem efetivamente necessários para uma funcionalidade
+            disponibilizada e existir uma hipótese legal adequada,
+            especialmente aquelas previstas no artigo 11 da LGPD.
+          </p>
+
+          <p>
+            O tratamento poderá envolver informações necessárias à
+            organização de um atendimento ou à utilização de serviços
+            profissionais, respeitando a finalidade específica e o
+            princípio da necessidade.
+          </p>
+
+          <div class="notice">
+            A Psi Online não presume que o conteúdo das conversas,
+            sessões psicológicas ou prontuários profissionais seja
+            armazenado em sua plataforma. O psicólogo permanece responsável
+            pelos registros profissionais que lhe competem, observadas
+            as normas legais e éticas aplicáveis.
+          </div>
+
+          <p>
+            O usuário deve evitar inserir informações de saúde em campos
+            que não tenham sido destinados expressamente a essa finalidade.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Para quais finalidades utilizamos os dados?</h2>
+
+          <p>Os dados pessoais poderão ser utilizados para:</p>
+
+          <ul>
+            <li>Criar, identificar e administrar contas de pacientes, psicólogos e empresas;</li>
+            <li>Autenticar usuários e proteger o acesso às contas;</li>
+            <li>Verificar informações profissionais e a regularidade do registro no CRP;</li>
+            <li>Apresentar ao público os perfis de psicólogos aprovados e ativos;</li>
+            <li>Permitir a busca e a visualização de informações profissionais;</li>
+            <li>Organizar disponibilidades, reservas e agendamentos;</li>
+            <li>Enviar comunicações operacionais sobre cadastro e agendamentos;</li>
+            <li>Viabilizar, quando disponibilizados, pagamentos e repasses relacionados aos serviços;</li>
+            <li>Receber e organizar solicitações de empresas;</li>
+            <li>Atender obrigações legais, regulatórias e solicitações legítimas de autoridades;</li>
+            <li>Prevenir fraudes, acessos indevidos e usos incompatíveis com os Termos de Uso;</li>
+            <li>Exercer direitos em processos administrativos, judiciais ou extrajudiciais.</li>
+          </ul>
+
+          <p>
+            Os dados não deverão ser utilizados para finalidades incompatíveis
+            com aquelas informadas ao titular ou sem fundamento jurídico
+            adequado.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Bases legais para o tratamento</h2>
+
+          <p>
+            O tratamento de dados pessoais poderá ocorrer, conforme o caso,
+            com fundamento nas hipóteses legais previstas na LGPD, incluindo:
+          </p>
+
+          <ul>
+            <li>Execução de contrato ou procedimentos preliminares relacionados a contrato;</li>
+            <li>Cumprimento de obrigação legal ou regulatória;</li>
+            <li>Exercício regular de direitos em processo judicial, administrativo ou arbitral;</li>
+            <li>Legítimo interesse, quando aplicável, após avaliação de necessidade, finalidade e direitos do titular;</li>
+            <li>Consentimento, quando essa for a hipótese legal adequada;</li>
+            <li>Para dados pessoais sensíveis, as hipóteses específicas previstas no artigo 11 da LGPD.</li>
+          </ul>
+
+          <p>
+            A base legal será definida de acordo com a finalidade e a
+            natureza de cada operação. O legítimo interesse não será
+            utilizado como fundamento para tratamento de dados pessoais
+            sensíveis.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Com quem os dados podem ser compartilhados?</h2>
+
+          <p>
+            O compartilhamento ocorrerá somente quando necessário para
+            as finalidades informadas, para a prestação de funcionalidades
+            solicitadas ou para cumprimento de obrigações legais.
+          </p>
+
+          <h3>6.1. Entre usuários da plataforma</h3>
+
+          <ul>
+            <li>
+              Informações públicas do perfil profissional poderão ser
+              apresentadas a visitantes e pacientes, conforme as
+              configurações e regras da plataforma.
+            </li>
+            <li>
+              Dados necessários à organização de um atendimento poderão
+              ser compartilhados entre paciente e psicólogo envolvidos
+              naquele agendamento.
+            </li>
+            <li>
+              Informações empresariais poderão ser compartilhadas com
+              profissionais envolvidos na avaliação ou execução de uma
+              solicitação, quando necessário.
+            </li>
+          </ul>
+
+          <h3>6.2. Prestadores de serviços tecnológicos</h3>
+
+          <p>
+            A plataforma poderá utilizar fornecedores de infraestrutura,
+            hospedagem, autenticação, armazenamento e outros serviços
+            tecnológicos necessários à operação. Esses fornecedores
+            poderão tratar dados em nome da plataforma, de acordo com
+            suas atribuições e obrigações contratuais.
+          </p>
+
+          <p>
+            A infraestrutura de autenticação e banco de dados utiliza
+            serviços do Supabase. O tratamento realizado por fornecedores
+            deverá observar as condições aplicáveis de segurança e
+            proteção de dados.
+          </p>
+
+          <h3>6.3. Serviços externos futuros</h3>
+
+          <p>
+            Funcionalidades futuras poderão envolver prestadores de
+            pagamento, comunicação por vídeo ou outros serviços externos.
+            O compartilhamento com esses fornecedores ocorrerá somente
+            quando as respectivas integrações forem efetivamente
+            disponibilizadas e conforme as informações específicas
+            apresentadas aos usuários.
+          </p>
+
+          <div class="notice">
+            A menção a serviços externos futuros não significa que
+            integrações de pagamento ou videoconferência já estejam
+            implementadas ou em funcionamento.
+          </div>
+
+          <p>
+            A plataforma não comercializa dados pessoais dos usuários.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Armazenamento e prazo de conservação</h2>
+
+          <p>
+            Os dados serão conservados pelo período necessário ao
+            cumprimento das finalidades para as quais foram coletados,
+            observadas as obrigações legais, regulatórias e a necessidade
+            de exercício regular de direitos.
+          </p>
+
+          <p>
+            O encerramento de uma conta não implica necessariamente a
+            eliminação imediata de todos os registros. Determinadas
+            informações poderão ser mantidas quando houver fundamento
+            legal, obrigação de conservação, necessidade de prevenção
+            a fraudes ou exercício regular de direitos.
+          </p>
+
+          <p>
+            Quando a conservação deixar de ser necessária e não houver
+            outra hipótese legal que justifique sua manutenção, os dados
+            serão eliminados ou anonimizados, conforme tecnicamente
+            possível e aplicável.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Segurança da informação</h2>
+
+          <p>
+            A Psi Online busca adotar medidas técnicas e administrativas
+            adequadas para proteger os dados pessoais contra acessos
+            não autorizados, perda, alteração, destruição, divulgação
+            ou qualquer forma de tratamento inadequado ou ilícito.
+          </p>
+
+          <p>Essas medidas podem incluir, conforme a infraestrutura disponível:</p>
+
+          <ul>
+            <li>Controle de autenticação e acesso às contas;</li>
+            <li>Restrição de acesso a informações conforme permissões;</li>
+            <li>Políticas de segurança no banco de dados;</li>
+            <li>Uso de conexões protegidas;</li>
+            <li>Monitoramento de eventos técnicos relacionados à segurança;</li>
+            <li>Medidas de prevenção e resposta a incidentes.</li>
+          </ul>
+
+          <p>
+            Nenhum sistema é absolutamente livre de riscos. Caso ocorra
+            incidente de segurança que possa acarretar risco ou dano
+            relevante aos titulares, serão adotadas as providências
+            exigidas pela legislação, inclusive comunicações à Autoridade
+            Nacional de Proteção de Dados e aos titulares, quando aplicável.
+          </p>
+        </section>
+
+        <section>
+          <h2>9. Transferência internacional de dados</h2>
+
+          <p>
+            Alguns fornecedores de tecnologia podem utilizar infraestrutura
+            localizada fora do Brasil ou realizar operações internacionais
+            de tratamento.
+          </p>
+
+          <p>
+            Caso ocorra transferência internacional de dados pessoais,
+            ela deverá observar as hipóteses e garantias previstas na LGPD
+            e na regulamentação aplicável da Autoridade Nacional de
+            Proteção de Dados.
+          </p>
+
+          <p>
+            As informações específicas sobre países, fornecedores e
+            mecanismos de transferência dependerão da infraestrutura
+            efetivamente contratada e configurada pela plataforma.
+          </p>
+        </section>
+
+        <section>
+          <h2>10. Cookies e tecnologias semelhantes</h2>
+
+          <p>
+            A plataforma poderá utilizar cookies ou tecnologias semelhantes
+            estritamente necessários ao funcionamento, à autenticação,
+            à manutenção de sessões e à segurança dos serviços.
+          </p>
+
+          <p>
+            A utilização de tecnologias opcionais, como ferramentas de
+            análise ou publicidade, deverá ser informada de forma específica
+            caso venha a ser implementada.
+          </p>
+
+          <p>
+            O usuário pode gerenciar cookies por meio das configurações
+            do navegador. A desativação de tecnologias estritamente
+            necessárias poderá prejudicar o funcionamento de determinadas
+            funcionalidades.
+          </p>
+        </section>
+
+        <section>
+          <h2>11. Direitos dos titulares de dados</h2>
+
+          <p>
+            Nos termos do artigo 18 da LGPD, o titular poderá solicitar,
+            observadas as condições e limitações legais:
+          </p>
+
+          <ul>
+            <li>Confirmação da existência de tratamento de seus dados;</li>
+            <li>Acesso aos dados pessoais tratados;</li>
+            <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD;</li>
+            <li>Portabilidade dos dados, observada a regulamentação aplicável e os segredos comercial e industrial;</li>
+            <li>Eliminação dos dados tratados com consentimento, ressalvadas as hipóteses legais de conservação;</li>
+            <li>Informação sobre entidades públicas e privadas com as quais houve compartilhamento;</li>
+            <li>Informação sobre a possibilidade de não fornecer consentimento e suas consequências;</li>
+            <li>Revogação do consentimento, quando essa for a base legal utilizada;</li>
+            <li>Oposição a tratamento realizado em desconformidade com a legislação;</li>
+            <li>Revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais que afetem seus interesses, quando aplicável.</li>
+          </ul>
+
+          <p>
+            Para proteger a segurança e a confidencialidade das informações,
+            poderemos solicitar dados adicionais para confirmar a identidade
+            do solicitante antes de atender a uma requisição.
+          </p>
+
+          <p>
+            As solicitações serão analisadas nos prazos e condições
+            previstos na legislação aplicável.
+          </p>
+        </section>
+
+        <section>
+          <h2>12. Crianças e adolescentes</h2>
+
+          <p>
+            O tratamento de dados pessoais de crianças e adolescentes
+            deverá observar seu melhor interesse e as disposições
+            específicas da legislação brasileira, especialmente o
+            Estatuto da Criança e do Adolescente e a LGPD.
+          </p>
+
+          <p>
+            Quando o tratamento exigir consentimento específico e em
+            destaque de responsável legal, ele deverá ser obtido na
+            forma prevista em lei.
+          </p>
+
+          <p>
+            A utilização da plataforma por menores de idade deverá
+            observar as condições legais aplicáveis à modalidade de
+            serviço e à situação concreta, inclusive quanto à participação
+            de responsáveis legais quando necessária.
+          </p>
+        </section>
+
+        <section>
+          <h2>13. Dados tratados por psicólogos e empresas</h2>
+
+          <p>
+            O psicólogo que utiliza a plataforma poderá tratar dados
+            pessoais de pacientes para finalidades próprias da prestação
+            de serviços psicológicos, respeitando a legislação, o sigilo
+            profissional e as normas do Conselho Federal de Psicologia.
+          </p>
+
+          <p>
+            Nesses casos, o profissional poderá atuar como controlador
+            independente dos dados relacionados à sua atividade
+            profissional, conforme a finalidade e a autonomia de suas
+            decisões sobre o tratamento.
+          </p>
+
+          <p>
+            Empresas que utilizem a plataforma para solicitar serviços
+            também poderão atuar como controladoras de dados relacionados
+            às suas próprias atividades, conforme a operação realizada.
+          </p>
+
+          <p>
+            A Psi Online não substitui as responsabilidades legais,
+            profissionais ou éticas de psicólogos e empresas em relação
+            aos dados que tratam sob sua própria responsabilidade.
+          </p>
+        </section>
+
+        <section>
+          <h2>14. Decisões automatizadas</h2>
+
+          <p>
+            A plataforma poderá utilizar processos automatizados para
+            executar operações técnicas, como autenticação, organização
+            de horários e processamento de solicitações.
+          </p>
+
+          <p>
+            A verificação de registro profissional e a liberação do
+            cadastro de psicólogos envolvem procedimento administrativo
+            de conferência, não devendo ser interpretadas como uma
+            decisão profissional ou clínica automatizada.
+          </p>
+
+          <p>
+            Caso sejam implementadas decisões tomadas exclusivamente
+            por meios automatizados que afetem os interesses dos titulares,
+            serão observados os direitos previstos na LGPD.
+          </p>
+        </section>
+
+        <section>
+          <h2>15. Alterações nesta Política</h2>
+
+          <p>
+            Esta Política poderá ser atualizada para refletir alterações
+            na legislação, nas funcionalidades da plataforma, nos
+            fornecedores utilizados ou nas operações de tratamento
+            de dados pessoais.
+          </p>
+
+          <p>
+            A versão vigente será disponibilizada nesta página, com
+            indicação da data de sua última atualização.
+          </p>
+
+          <p>
+            Quando uma alteração exigir comunicação específica ou novo
+            consentimento, a plataforma adotará as providências cabíveis.
+          </p>
+        </section>
+
+        <section>
+          <h2>16. Legislação aplicável</h2>
+
+          <p>
+            Esta Política é interpretada conforme a legislação brasileira,
+            especialmente a Lei nº 13.709/2018 (Lei Geral de Proteção
+            de Dados Pessoais), o Marco Civil da Internet (Lei nº
+            12.965/2014), o Código de Defesa do Consumidor, quando
+            aplicável, e demais normas pertinentes.
+          </p>
+        </section>
+
+        <section>
+          <h2>17. Contato sobre privacidade</h2>
+
+          <p>
+            Para exercer direitos relacionados aos seus dados pessoais,
+            esclarecer dúvidas ou encaminhar solicitações sobre esta
+            Política, o titular deverá utilizar o canal oficial de
+            privacidade da plataforma.
+          </p>
+
+          <div class="contact-panel">
+            <h2>Fale conosco</h2>
+            <p>
+              <strong>Plataforma:</strong> Psi Online
+            </p>
+            <p>
+              <strong>Canal oficial de privacidade:</strong>
+              [E-mail de contato a definir]
+            </p>
+            <p>
+              O canal será atualizado nesta página assim que os dados
+              institucionais e o endereço oficial de atendimento forem
+              definidos.
+            </p>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Psi Online. Todos os direitos reservados.</p>
+    <p style="margin-top: 9px;">
+      <a href="termos.html">Termos de Uso</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="index.html">Início</a>
+    </p>
+  </footer>
+
+</body>
+</html>

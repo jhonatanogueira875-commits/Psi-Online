@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Termos de Uso da plataforma Psi Online. Conheça as regras de utilização dos serviços para pacientes, psicólogos e empresas.">
+  <title>Termos de Uso | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --ink: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --line: #E5E4DC;
+      --white: #FFFFFF;
+      --shadow: 0 18px 55px rgba(31, 42, 36, .08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1000px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, .94);
+      border-bottom: 1px solid rgba(229, 228, 220, .8);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--green);
+      border-radius: 14px 14px 14px 5px;
+      position: relative;
+      font-family: "Fraunces", serif;
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      right: -3px;
+      bottom: -3px;
+      background: var(--gold);
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -.7px;
+    }
+
+    .brand-name span { color: var(--green); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .button-primary {
+      color: white;
+      background: var(--green);
+    }
+
+    .button-primary:hover { background: var(--green-dark); }
+
+    .button-outline {
+      color: var(--green);
+      border-color: #B9C9BF;
+      background: transparent;
+    }
+
+    .button-outline:hover { background: var(--green-soft); }
+
+    .hero {
+      padding: 66px 0 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 17px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 14px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(39px, 5vw, 55px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .document-section {
+      padding: 0 0 80px;
+    }
+
+    .document {
+      padding: 48px 54px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .document-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding-bottom: 23px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .document-meta strong {
+      color: var(--green-dark);
+    }
+
+    .document h2 {
+      margin: 36px 0 12px;
+      color: var(--green-dark);
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -.4px;
+    }
+
+    .document h2:first-of-type { margin-top: 0; }
+
+    .document h3 {
+      margin: 23px 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .document p {
+      margin-bottom: 13px;
+      color: #4F5B54;
+      font-size: 14px;
+    }
+
+    .document ul,
+    .document ol {
+      padding-left: 23px;
+      margin: 10px 0 18px;
+      color: #4F5B54;
+      font-size: 14px;
+    }
+
+    .document li { margin-bottom: 8px; }
+
+    .document strong { color: var(--ink); }
+
+    .notice {
+      padding: 19px 21px;
+      margin: 25px 0;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border-left: 3px solid var(--green);
+      border-radius: 0 13px 13px 0;
+      font-size: 13px;
+    }
+
+    .contact-panel {
+      padding: 22px;
+      margin-top: 35px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .contact-panel h3 {
+      margin-top: 0;
+      color: var(--green-dark);
+    }
+
+    .contact-panel p:last-child { margin-bottom: 0; }
+
+    .document-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding-top: 25px;
+      margin-top: 35px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 30px 0;
+      background: #1F2A24;
+      color: white;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    footer .brand-name { color: white; }
+
+    footer .brand-mark {
+      background: rgba(255,255,255,.13);
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: rgba(255,255,255,.6);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 540px); }
+
+      .nav { min-height: 70px; }
+
+      .brand-name { font-size: 22px; }
+
+      .nav-actions .button-outline { display: none; }
+
+      .hero { padding: 48px 0 35px; }
+
+      .document {
+        padding: 28px 22px;
+        border-radius: 17px;
+      }
+
+      .document h2 { font-size: 22px; }
+
+      .document-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-copy { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Psi Online - início">
+        <span class="brand-mark" aria-hidden="true">Ψ</span>
+        <span class="brand-name">Psi <span>Online</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="button button-outline" href="privacidade.html">Privacidade</a>
+        <a class="button button-primary" href="index.html">Voltar ao início</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Informações legais</div>
+        <h1>Termos de Uso</h1>
+        <p class="hero-description">
+          Conheça as condições de utilização da plataforma Psi Online
+          e as responsabilidades de pacientes, psicólogos e empresas.
+        </p>
+      </div>
+    </section>
+
+    <section class="document-section">
+      <div class="container">
+        <article class="document">
+
+          <div class="document-meta">
+            <span><strong>Documento:</strong> Termos de Uso</span>
+            <span><strong>Versão:</strong> 1.0</span>
+            <span><strong>Última atualização:</strong> 20/12/2026</span>
+          </div>
+
+          <p>
+            Estes Termos de Uso estabelecem as condições aplicáveis ao acesso
+            e à utilização da plataforma Psi Online, incluindo suas páginas,
+            funcionalidades, ferramentas de busca, recursos de agendamento
+            e canais de relacionamento entre pacientes, profissionais de
+            psicologia e empresas.
+          </p>
+
+          <p>
+            Ao criar uma conta, acessar áreas restritas ou utilizar os serviços
+            disponibilizados pela plataforma, o usuário declara que leu e
+            compreendeu estas condições e concorda com sua aplicação.
+          </p>
+
+          <div class="notice">
+            <strong>Leia com atenção:</strong> caso não concorde com estes
+            Termos de Uso, não deverá criar uma conta nem utilizar as
+            funcionalidades que dependam de sua aceitação.
+          </div>
+
+          <h2>1. Identificação e finalidade da plataforma</h2>
+
+          <p>
+            A Psi Online é uma plataforma digital destinada à conexão entre
+            pessoas que procuram serviços de psicologia, profissionais de
+            psicologia e organizações que necessitam de serviços especializados
+            relacionados à área.
+          </p>
+
+          <p>
+            A plataforma tem como finalidade disponibilizar recursos
+            tecnológicos para apresentação de profissionais, divulgação de
+            serviços, busca, comunicação, organização de agendas e, conforme
+            as funcionalidades efetivamente disponibilizadas, intermediação
+            de solicitações e contratações.
+          </p>
+
+          <p>
+            A identificação completa da pessoa física ou jurídica responsável
+            pela operação da plataforma deverá ser apresentada nos canais
+            institucionais e documentos legais correspondentes.
+          </p>
+
+          <h2>2. Definições</h2>
+
+          <ul>
+            <li>
+              <strong>Plataforma:</strong> ambiente digital Psi Online e suas
+              funcionalidades disponibilizadas aos usuários.
+            </li>
+            <li>
+              <strong>Paciente:</strong> pessoa que utiliza ou pretende utilizar
+              a plataforma para localizar profissionais e buscar serviços
+              de psicologia.
+            </li>
+            <li>
+              <strong>Psicólogo:</strong> profissional de psicologia que realiza
+              cadastro e disponibiliza informações sobre sua atuação e serviços.
+            </li>
+            <li>
+              <strong>Empresa:</strong> pessoa jurídica ou organização que
+              utiliza a plataforma para localizar profissionais ou solicitar
+              serviços especializados.
+            </li>
+            <li>
+              <strong>Usuário:</strong> qualquer pessoa que acesse ou utilize
+              os recursos da plataforma, conforme sua categoria de cadastro.
+            </li>
+            <li>
+              <strong>Agendamento:</strong> solicitação ou reserva de horário
+              disponibilizado por um profissional, conforme as regras da
+              funcionalidade correspondente.
+            </li>
+          </ul>
+
+          <h2>3. Cadastro e criação de conta</h2>
+
+          <p>
+            A utilização de funcionalidades restritas depende da criação
+            de uma conta, com fornecimento de informações verdadeiras,
+            completas e atualizadas.
+          </p>
+
+          <p>
+            A plataforma disponibiliza modalidades distintas de cadastro
+            para pacientes, psicólogos e empresas. Cada categoria possui
+            informações e funcionalidades próprias.
+          </p>
+
+          <p>O usuário compromete-se a:</p>
+
+          <ul>
+            <li>Fornecer dados pessoais ou institucionais verdadeiros;</li>
+            <li>Manter suas informações atualizadas;</li>
+            <li>Não utilizar documentos ou dados de terceiros sem autorização;</li>
+            <li>Manter a confidencialidade de sua senha e credenciais;</li>
+            <li>Não compartilhar sua conta com pessoas não autorizadas;</li>
+            <li>Comunicar situações de acesso indevido ou suspeita de fraude.</li>
+          </ul>
+
+          <p>
+            Cada usuário é responsável pelas atividades realizadas por meio
+            de sua conta, ressalvadas as hipóteses de responsabilidade
+            atribuídas pela legislação aplicável.
+          </p>
+
+          <h3>3.1. Cadastro de pacientes</h3>
+
+          <p>
+            O paciente deverá fornecer os dados solicitados no formulário
+            de cadastro e poderá informar suas preferências de atendimento,
+            localização e demais informações necessárias às funcionalidades
+            disponibilizadas.
+          </p>
+
+          <p>
+            O fornecimento de informações sobre saúde, quando solicitado
+            e efetivamente necessário, deverá observar os avisos de
+            privacidade e as condições específicas de tratamento desses dados.
+          </p>
+
+          <h3>3.2. Cadastro de psicólogos</h3>
+
+          <p>
+            O profissional deverá informar corretamente seus dados de
+            identificação e registro profissional, incluindo número e
+            unidade federativa do Conselho Regional de Psicologia.
+          </p>
+
+          <p>
+            O cadastro estará sujeito à verificação administrativa das
+            informações profissionais. Enquanto estiver pendente de
+            aprovação, o perfil não será disponibilizado publicamente
+            para contratação e o profissional não poderá disponibilizar
+            horários de atendimento na plataforma.
+          </p>
+
+          <p>
+            A aprovação cadastral não substitui a responsabilidade do
+            profissional pela manutenção de seu registro regular, pelo
+            cumprimento das normas profissionais e pela habilitação
+            necessária para os serviços que oferece.
+          </p>
+
+          <h3>3.3. Cadastro de empresas</h3>
+
+          <p>
+            A empresa deverá fornecer informações de identificação,
+            CNPJ e dados do representante responsável pelo cadastro.
+          </p>
+
+          <p>
+            A pessoa que realizar o cadastro declara possuir autorização
+            para fornecer os dados e representar a organização perante
+            a plataforma, sem prejuízo da necessidade de comprovação
+            adicional quando solicitada.
+          </p>
+
+          <h2>4. Verificação e aprovação de profissionais</h2>
+
+          <p>
+            A Psi Online poderá realizar verificações administrativas
+            das informações profissionais fornecidas no cadastro,
+            especialmente quanto à identificação e à regularidade do
+            registro no Conselho Regional de Psicologia.
+          </p>
+
+          <p>
+            A plataforma poderá solicitar documentos ou esclarecimentos
+            adicionais quando necessários à verificação cadastral.
+          </p>
+
+          <p>
+            O profissional será responsável por manter seus dados
+            profissionais atualizados e comunicar alterações relevantes,
+            incluindo suspensão, cancelamento ou irregularidade de seu registro.
+          </p>
+
+          <p>
+            A aprovação de um cadastro não representa garantia de resultado
+            clínico, recomendação individualizada ou certificação de todas
+            as competências declaradas pelo profissional.
+          </p>
+
+          <h2>5. Responsabilidades dos pacientes</h2>
+
+          <p>Ao utilizar a plataforma, o paciente compromete-se a:</p>
+
+          <ul>
+            <li>Fornecer informações verdadeiras e atualizadas;</li>
+            <li>Utilizar a plataforma de maneira lícita e respeitosa;</li>
+            <li>Consultar as informações do profissional antes de solicitar um atendimento;</li>
+            <li>Comparecer aos atendimentos agendados ou comunicar eventual impossibilidade;</li>
+            <li>Respeitar os horários e condições acordados;</li>
+            <li>Não utilizar a plataforma para assédio, fraude, ameaça ou qualquer finalidade ilícita.</li>
+          </ul>
+
+          <p>
+            O paciente deverá avaliar se o profissional e a modalidade
+            disponibilizada correspondem às suas necessidades, podendo
+            solicitar esclarecimentos diretamente pelos canais disponíveis.
+          </p>
+
+          <h2>6. Responsabilidades dos psicólogos</h2>
+
+          <p>O profissional cadastrado compromete-se a:</p>
+
+          <ul>
+            <li>Manter registro profissional regular e informações cadastrais atualizadas;</li>
+            <li>Apresentar informações verdadeiras sobre sua formação, experiência e áreas de atuação;</li>
+            <li>Oferecer somente serviços para os quais possua competência e habilitação necessárias;</li>
+            <li>Observar o Código de Ética Profissional do Psicólogo e as normas aplicáveis do CFP e dos CRPs;</li>
+            <li>Respeitar o sigilo profissional e as regras de proteção de dados;</li>
+            <li>Manter atualizada sua agenda e disponibilidade de atendimento;</li>
+            <li>Realizar os atendimentos conforme as condições acordadas com o paciente ou contratante;</li>
+            <li>Manter registros e documentos profissionais conforme as exigências legais e éticas aplicáveis;</li>
+            <li>Comunicar alterações que afetem sua capacidade de prestar os serviços anunciados.</li>
+          </ul>
+
+          <p>
+            O profissional é responsável pela condução técnica dos serviços
+            psicológicos que realiza, incluindo avaliação, planejamento,
+            intervenção, elaboração de documentos e demais atividades
+            próprias de sua atuação.
+          </p>
+
+          <h2>7. Agendamentos e atendimentos</h2>
+
+          <p>
+            A plataforma poderá disponibilizar ferramentas para consulta
+            de horários e solicitação de agendamentos, conforme a agenda
+            informada pelo profissional.
+          </p>
+
+          <p>
+            A disponibilidade exibida depende das informações registradas
+            pelo profissional e das condições técnicas do sistema.
+          </p>
+
+          <p>
+            Quando houver reserva temporária de horário, o sistema poderá
+            manter o horário reservado por período determinado, informado
+            na funcionalidade correspondente. Caso as condições da reserva
+            não sejam cumpridas dentro do prazo, o horário poderá retornar
+            à disponibilidade.
+          </p>
+
+          <p>
+            A confirmação definitiva do agendamento dependerá das condições
+            apresentadas ao usuário no momento da solicitação e, quando
+            aplicável, da confirmação do pagamento.
+          </p>
+
+          <h3>7.1. Modalidade online</h3>
+
+          <p>
+            Quando o profissional disponibilizar atendimento online,
+            as informações de acesso serão fornecidas pelos recursos
+            da plataforma ou por ferramenta de videoconferência indicada
+            para essa finalidade.
+          </p>
+
+          <p>
+            O usuário deverá dispor de conexão à internet e equipamento
+            compatível, adotando medidas razoáveis para garantir um ambiente
+            reservado e adequado ao atendimento.
+          </p>
+
+          <h3>7.2. Modalidade presencial</h3>
+
+          <p>
+            Quando houver atendimento presencial, o local deverá ser
+            informado pelo profissional antes da conclusão do agendamento.
+          </p>
+
+          <p>
+            O paciente deverá observar as informações de endereço,
+            horário e eventuais orientações fornecidas pelo profissional.
+          </p>
+
+          <h2>8. Serviços destinados às empresas</h2>
+
+          <p>
+            A Psi Online poderá disponibilizar recursos para que empresas
+            localizem profissionais e solicitem serviços especializados
+            de psicologia.
+          </p>
+
+          <p>
+            Esses serviços poderão incluir, conforme a disponibilidade
+            de profissionais habilitados:
+          </p>
+
+          <ul>
+            <li>Psicologia Organizacional;</li>
+            <li>Avaliações psicossociais ocupacionais;</li>
+            <li>Avaliações psicológicas especializadas;</li>
+            <li>Outros serviços compatíveis com a atuação profissional em psicologia.</li>
+          </ul>
+
+          <p>
+            As solicitações empresariais poderão depender de análise
+            da demanda, definição de escopo, orçamento, proposta comercial
+            e condições específicas de contratação.
+          </p>
+
+          <p>
+            A existência de uma categoria de serviço na plataforma não
+            significa que o serviço esteja imediatamente disponível em
+            todas as localidades ou que todos os profissionais estejam
+            habilitados para executá-lo.
+          </p>
+
+          <p>
+            As condições específicas de cada contratação empresarial
+            poderão ser formalizadas em proposta, contrato ou documento
+            próprio, que complementará estes Termos de Uso.
+          </p>
+
+          <h2>9. Valores, pagamentos e repasses</h2>
+
+          <p>
+            Os valores dos atendimentos e serviços deverão ser apresentados
+            ao usuário antes da conclusão da contratação, conforme as
+            informações disponibilizadas pelo profissional ou pela
+            proposta empresarial correspondente.
+          </p>
+
+          <p>
+            Quando houver funcionalidade de pagamento integrada à plataforma,
+            as condições de cobrança, confirmação, eventuais taxas,
+            reembolsos e repasses serão apresentadas em documento ou
+            etapa específica antes da utilização dessa funcionalidade.
+          </p>
+
+          <p>
+            O usuário deverá observar as condições informadas no momento
+            da contratação. Nenhuma cobrança deverá ser considerada
+            autorizada apenas pela existência de uma conta na plataforma.
+          </p>
+
+          <div class="notice">
+            Os procedimentos financeiros e as regras específicas de
+            cancelamento, reembolso e repasse serão complementados antes
+            da disponibilização efetiva das funcionalidades de pagamento.
+          </div>
+
+          <h2>10. Cancelamentos, alterações e ausência</h2>
+
+          <p>
+            Solicitações de cancelamento ou alteração de agendamento
+            deverão observar as condições apresentadas no momento da
+            contratação e as regras aplicáveis ao serviço.
+          </p>
+
+          <p>
+            Eventuais condições de reembolso, remarcação, ausência
+            do paciente ou impossibilidade de atendimento pelo profissional
+            deverão ser informadas de maneira clara antes da conclusão
+            da contratação.
+          </p>
+
+          <p>
+            A plataforma poderá disponibilizar recursos para registrar
+            solicitações e acompanhar seu andamento, sem prejuízo dos
+            direitos assegurados pela legislação aplicável.
+          </p>
+
+          <h2>11. Natureza dos serviços psicológicos</h2>
+
+          <p>
+            A Psi Online é uma plataforma tecnológica de conexão e
+            organização de serviços. A plataforma não realiza, por si,
+            avaliações psicológicas, psicoterapia, diagnósticos,
+            intervenções clínicas ou emissão de documentos psicológicos.
+          </p>
+
+          <p>
+            Os serviços psicológicos são executados por profissionais
+            habilitados, que possuem autonomia técnica e responsabilidade
+            pelas atividades que realizam.
+          </p>
+
+          <p>
+            A utilização da plataforma não substitui atendimento de
+            emergência, serviços de saúde presenciais ou assistência
+            especializada quando necessários.
+          </p>
+
+          <p>
+            Em situações de risco imediato à vida ou à integridade física,
+            o usuário deverá procurar os serviços de emergência e de saúde
+            adequados, não devendo depender exclusivamente da plataforma
+            para obter assistência.
+          </p>
+
+          <h2>12. Privacidade e proteção de dados pessoais</h2>
+
+          <p>
+            O tratamento de dados pessoais realizado no contexto da
+            plataforma deverá observar a legislação brasileira aplicável,
+            especialmente a Lei nº 13.709/2018 (Lei Geral de Proteção
+            de Dados Pessoais — LGPD).
+          </p>
+
+          <p>
+            Poderão ser tratados dados de identificação, contato, cadastro,
+            utilização da plataforma e outras informações necessárias
+            à prestação das funcionalidades solicitadas.
+          </p>
+
+          <p>
+            Dados pessoais sensíveis, especialmente informações relacionadas
+            à saúde, exigem proteção e tratamento compatíveis com sua
+            natureza e com as hipóteses legais aplicáveis.
+          </p>
+
+          <p>
+            As finalidades, categorias de dados, bases legais, compartilhamentos,
+            medidas de segurança, direitos dos titulares e canais de
+            atendimento serão detalhados na Política de Privacidade da
+            Psi Online.
+          </p>
+
+          <p>
+            A Política de Privacidade complementa estes Termos de Uso
+            e deverá ser consultada antes do fornecimento de dados pessoais.
+          </p>
+
+          <h2>13. Sigilo e confidencialidade</h2>
+
+          <p>
+            Os profissionais de psicologia deverão observar os deveres
+            éticos e legais de sigilo e confidencialidade aplicáveis
+            à sua atuação.
+          </p>
+
+          <p>
+            Os usuários deverão evitar o compartilhamento indevido de
+            informações pessoais, documentos, imagens ou conteúdos
+            de terceiros por meio da plataforma.
+          </p>
+
+          <p>
+            A utilização de recursos digitais não elimina os cuidados
+            necessários à preservação da privacidade e da confidencialidade
+            das comunicações.
+          </p>
+
+          <h2>14. Condutas proibidas</h2>
+
+          <p>É vedado ao usuário:</p>
+
+          <ul>
+            <li>Utilizar a plataforma para atividades ilícitas ou fraudulentas;</li>
+            <li>Fornecer informações falsas ou utilizar identidade de terceiros;</li>
+            <li>Praticar assédio, discriminação, ameaça ou violência;</li>
+            <li>Tentar acessar contas, dados ou áreas sem autorização;</li>
+            <li>Interferir no funcionamento ou na segurança da plataforma;</li>
+            <li>Distribuir códigos maliciosos ou realizar tentativas de invasão;</li>
+            <li>Utilizar dados de outros usuários para finalidades não autorizadas;</li>
+            <li>Divulgar informações profissionais falsas ou oferecer serviços sem habilitação necessária;</li>
+            <li>Utilizar a plataforma de forma contrária à legislação ou às normas profissionais aplicáveis.</li>
+          </ul>
+
+          <h2>15. Disponibilidade e segurança da plataforma</h2>
+
+          <p>
+            A Psi Online buscará manter suas funcionalidades disponíveis
+            e adotar medidas técnicas e administrativas compatíveis
+            com a segurança do ambiente digital.
+          </p>
+
+          <p>
+            Entretanto, poderão ocorrer interrupções decorrentes de
+            manutenção, atualização, falhas de conexão, indisponibilidade
+            de serviços externos ou situações fora do controle razoável
+            da operação da plataforma.
+          </p>
+
+          <p>
+            A plataforma poderá realizar atualizações e melhorias em
+            suas funcionalidades, respeitados os direitos dos usuários
+            e as obrigações legais aplicáveis.
+          </p>
+
+          <h2>16. Suspensão e encerramento de contas</h2>
+
+          <p>
+            A plataforma poderá restringir temporariamente funcionalidades
+            ou suspender contas quando houver indícios de fraude, uso
+            indevido, violação destes Termos ou risco à segurança de
+            usuários e do ambiente digital.
+          </p>
+
+          <p>
+            Sempre que adequado e juridicamente possível, o usuário
+            será informado sobre a medida adotada e poderá apresentar
+            esclarecimentos pelos canais de atendimento.
+          </p>
+
+          <p>
+            O usuário poderá solicitar o encerramento de sua conta,
+            observadas as obrigações legais de conservação de informações,
+            os registros necessários e as condições descritas na
+            Política de Privacidade.
+          </p>
+
+          <h2>17. Propriedade intelectual</h2>
+
+          <p>
+            A identidade visual, marca, textos, elementos gráficos,
+            organização das páginas, software e demais conteúdos
+            próprios da Psi Online são protegidos pela legislação
+            aplicável à propriedade intelectual.
+          </p>
+
+          <p>
+            É vedada a reprodução, modificação, distribuição ou utilização
+            não autorizada desses elementos para finalidades comerciais
+            ou que violem direitos de seus titulares.
+          </p>
+
+          <p>
+            As informações e os conteúdos inseridos pelos usuários
+            permanecem sujeitos aos direitos de seus respectivos titulares,
+            sem prejuízo das autorizações necessárias para sua exibição
+            e utilização dentro das funcionalidades da plataforma.
+          </p>
+
+          <h2>18. Alterações destes Termos</h2>
+
+          <p>
+            Estes Termos de Uso poderão ser atualizados para refletir
+            alterações legais, operacionais, tecnológicas ou nas
+            funcionalidades da plataforma.
+          </p>
+
+          <p>
+            A versão vigente será disponibilizada nesta página,
+            acompanhada de sua identificação e data de atualização.
+          </p>
+
+          <p>
+            Quando uma alteração exigir novo consentimento, a plataforma
+            deverá solicitar a manifestação do usuário antes da
+            continuidade da utilização correspondente.
+          </p>
+
+          <h2>19. Legislação aplicável e solução de conflitos</h2>
+
+          <p>
+            Estes Termos serão interpretados conforme a legislação
+            brasileira, especialmente as normas de proteção ao consumidor,
+            proteção de dados pessoais, direito civil e regulamentação
+            profissional aplicável.
+          </p>
+
+          <p>
+            Eventuais controvérsias deverão ser tratadas inicialmente
+            pelos canais de atendimento disponíveis, sem prejuízo
+            do direito de acesso aos órgãos administrativos e ao Poder
+            Judiciário.
+          </p>
+
+          <p>
+            Fica preservada a aplicação das regras legais de competência
+            e proteção do foro do consumidor, quando cabíveis.
+          </p>
+
+          <h2>20. Disposições finais</h2>
+
+          <p>
+            A eventual invalidade de uma disposição destes Termos não
+            prejudicará a validade das demais cláusulas, desde que
+            seja possível manter sua finalidade jurídica.
+          </p>
+
+          <p>
+            A tolerância quanto ao descumprimento de qualquer condição
+            não representa renúncia de direitos nem alteração automática
+            destes Termos.
+          </p>
+
+          <p>
+            Estes Termos devem ser interpretados em conjunto com a
+            Política de Privacidade e com as condições específicas
+            apresentadas para cada serviço contratado.
+          </p>
+
+          <div class="contact-panel">
+            <h3>Contato e solicitações</h3>
+            <p>
+              Para dúvidas, solicitações ou informações relacionadas
+              à utilização da plataforma, o usuário deverá utilizar
+              os canais oficiais de contato disponibilizados pela
+              Psi Online.
+            </p>
+            <p>
+              <strong>Responsável pela plataforma:</strong> identificação
+              institucional a ser preenchida antes da publicação definitiva.
+            </p>
+            <p>
+              <strong>E-mail de contato:</strong> a ser definido.
+            </p>
+          </div>
+
+          <div class="document-footer">
+            <span>Psi Online · Termos de Uso · Versão 1.0</span>
+            <a href="privacidade.html">Consultar Política de Privacidade →</a>
+          </div>
+
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="index.html" aria-label="Psi Online - início">
+        <span class="brand-mark" aria-hidden="true">Ψ</span>
+        <span class="brand-name">Psi <span>Online</span></span>
+      </a>
+
+      <p class="footer-copy">
+        Psi Online · Conectando pessoas, psicólogos e empresas.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

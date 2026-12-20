@@ -1,0 +1,1621 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Conheça o perfil profissional e as modalidades de atendimento no Psi Online.">
+
+  <title>Perfil do Psicólogo | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2A24;
+      --muted: #68736C;
+      --green: #3F6659;
+      --green-dark: #2D4D42;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --border: #E8E5DE;
+      --shadow: 0 12px 36px rgba(31, 42, 36, .07);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: rgba(250, 247, 242, .96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -.8px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .back-link {
+      color: var(--green);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      color: var(--green-dark);
+    }
+
+    main {
+      padding: 48px 0 80px;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px;
+    }
+
+    .profile-header {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .photo {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      border: 5px solid #F5F1E9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-family: "Fraunces", serif;
+      font-size: 54px;
+    }
+
+    .professional-label {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin-bottom: 8px;
+    }
+
+    .professional-title {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .crp {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section {
+      border-top: 1px solid var(--border);
+      margin-top: 34px;
+      padding-top: 28px;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      color: #4F5B54;
+      white-space: pre-line;
+      line-height: 1.85;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tag {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .detail {
+      padding: 17px;
+      background: #FBFAF7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .booking-panel {
+      background: var(--green-soft);
+      border-radius: 15px;
+      padding: 25px;
+      margin-top: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .booking-panel h2 {
+      margin-bottom: 6px;
+    }
+
+    .booking-panel p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 13px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .button:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .button:disabled {
+      background: #A8B5AE;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* AGENDA PÚBLICA */
+
+    .availability-section {
+      scroll-margin-top: 25px;
+    }
+
+    .availability-intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: -7px;
+      margin-bottom: 22px;
+    }
+
+    .week-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .week-navigation strong {
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .navigation-button {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--green);
+      border-radius: 9px;
+      padding: 9px 13px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .navigation-button:hover:not(:disabled) {
+      background: var(--green-soft);
+    }
+
+    .navigation-button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .modality-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .modality-option {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .modality-option.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .days-navigation {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .day-option {
+      border: 1px solid var(--border);
+      background: #FBFAF7;
+      border-radius: 11px;
+      padding: 10px 4px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .day-option:hover {
+      border-color: var(--green);
+    }
+
+    .day-option.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .day-option .day-name {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .day-option .day-number {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .day-option .day-month {
+      display: block;
+      font-size: 10px;
+    }
+
+    .day-option .day-indicator {
+      display: block;
+      font-size: 10px;
+      margin-top: 4px;
+      color: var(--green);
+    }
+
+    .day-option.active .day-indicator {
+      color: white;
+    }
+
+    .slots-heading {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+    }
+
+    .slot-button {
+      border: 1px solid #C9D9CE;
+      background: #F7FAF7;
+      color: var(--green-dark);
+      border-radius: 10px;
+      padding: 12px 9px;
+      cursor: pointer;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .slot-button:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .slot-button.selected {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .slot-time {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .slot-modality {
+      display: block;
+      font-size: 10px;
+      margin-top: 3px;
+      opacity: .85;
+    }
+
+    .empty-slots {
+      background: #FBFAF7;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 25px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .selected-booking {
+      margin-top: 23px;
+      padding: 20px;
+      background: #FBFAF7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .selected-booking p {
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+
+    .selected-booking strong {
+      color: var(--green-dark);
+    }
+
+    .booking-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .booking-notice {
+      margin-top: 15px;
+      padding: 13px 15px;
+      background: #FFF6E5;
+      color: #765A20;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .booking-notice.success {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .booking-notice.error {
+      background: #FCEDEC;
+      color: #A94442;
+    }
+
+    .login-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px 25px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state h2 {
+      margin-bottom: 12px;
+    }
+
+    .state p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .profile-card {
+        padding: 22px;
+      }
+
+      .profile-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        gap: 18px;
+      }
+
+      .photo {
+        width: 140px;
+        height: 140px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-panel {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .booking-panel .button {
+        width: 100%;
+      }
+
+      main {
+        padding-top: 28px;
+      }
+
+      .days-navigation {
+        gap: 4px;
+      }
+
+      .day-option {
+        padding: 8px 2px;
+      }
+
+      .day-option .day-name {
+        font-size: 9px;
+      }
+
+      .day-option .day-number {
+        font-size: 16px;
+      }
+
+      .day-option .day-month {
+        font-size: 9px;
+      }
+
+      .week-navigation strong {
+        font-size: 12px;
+      }
+
+      .navigation-button {
+        padding: 8px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a class="brand" href="index.html">Psi <span>Online</span></a>
+      <a class="back-link" href="index.html">← Voltar aos profissionais</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="breadcrumb">
+      Psi Online / Profissionais / Perfil
+    </div>
+
+    <section id="loading" class="state">
+      <h2>Carregando perfil...</h2>
+      <p>Aguarde enquanto buscamos as informações do profissional.</p>
+    </section>
+
+    <section id="error" class="state hidden">
+      <h2 id="error-title">Perfil não encontrado</h2>
+      <p id="error-message">
+        Não foi possível localizar este profissional.
+      </p>
+      <a href="index.html" class="button">Voltar à página inicial</a>
+    </section>
+
+    <article id="profile" class="profile-card hidden">
+
+      <div class="profile-header">
+        <div id="photo-container">
+          <div class="photo photo-placeholder">P</div>
+        </div>
+
+        <div>
+          <div class="professional-label">Psicólogo(a)</div>
+          <h1 id="name"></h1>
+          <p id="title" class="professional-title"></p>
+          <p id="crp" class="crp"></p>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2>Sobre o profissional</h2>
+        <p id="bio" class="description"></p>
+      </section>
+
+      <section class="section">
+        <h2>Abordagem psicológica</h2>
+        <p id="approach" class="description"></p>
+      </section>
+
+      <section class="section">
+        <h2>Especialidades</h2>
+        <div id="specialties" class="tags"></div>
+      </section>
+
+      <section class="section">
+        <h2>Informações do atendimento</h2>
+
+        <div class="details-grid">
+          <div class="detail">
+            <div class="detail-label">Valor da sessão</div>
+            <div id="price" class="detail-value"></div>
+          </div>
+
+          <div class="detail">
+            <div class="detail-label">Duração</div>
+            <div id="duration" class="detail-value"></div>
+          </div>
+
+          <div class="detail">
+            <div class="detail-label">Modalidade</div>
+            <div id="modality" class="detail-value"></div>
+          </div>
+
+          <div class="detail" id="location-detail">
+            <div class="detail-label">Localização</div>
+            <div id="location" class="detail-value"></div>
+          </div>
+
+          <div class="detail">
+            <div class="detail-label">Idiomas</div>
+            <div id="languages" class="detail-value"></div>
+          </div>
+
+          <div class="detail">
+            <div class="detail-label">Público atendido</div>
+            <div id="audience" class="detail-value"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENDA PÚBLICA -->
+
+      <section class="section availability-section" id="availability">
+
+        <h2>Horários disponíveis</h2>
+
+        <p class="availability-intro">
+          Escolha uma data e consulte os horários disponibilizados por este profissional.
+        </p>
+
+        <div class="week-navigation">
+          <button
+            type="button"
+            class="navigation-button"
+            id="previous-week"
+          >
+            ← Anterior
+          </button>
+
+          <strong id="week-label">Carregando datas...</strong>
+
+          <button
+            type="button"
+            class="navigation-button"
+            id="next-week"
+          >
+            Próxima →
+          </button>
+        </div>
+
+        <div id="modality-filter" class="modality-filter hidden">
+          <button
+            type="button"
+            class="modality-option active"
+            data-modality="todas"
+          >
+            Todas
+          </button>
+
+          <button
+            type="button"
+            class="modality-option"
+            data-modality="online"
+          >
+            Online
+          </button>
+
+          <button
+            type="button"
+            class="modality-option"
+            data-modality="presencial"
+          >
+            Presencial
+          </button>
+        </div>
+
+        <div id="days-navigation" class="days-navigation"></div>
+
+        <div class="slots-area">
+          <div id="slots-heading" class="slots-heading">
+            Selecione uma data
+          </div>
+
+          <div id="slots-grid" class="slots-grid">
+            <div class="empty-slots">
+              Carregando horários disponíveis...
+            </div>
+          </div>
+        </div>
+
+        <div id="selected-booking" class="selected-booking hidden">
+
+          <p id="selected-description"></p>
+
+          <div class="booking-actions">
+            <button
+              type="button"
+              class="button"
+              id="reserve-button"
+            >
+              Reservar este horário
+            </button>
+
+            <button
+              type="button"
+              class="navigation-button"
+              id="cancel-selection"
+            >
+              Cancelar seleção
+            </button>
+          </div>
+
+          <div
+            id="booking-notice"
+            class="booking-notice hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <a
+            id="login-link"
+            class="login-link hidden"
+            href="login.html"
+          >
+            Entrar na minha conta
+          </a>
+
+        </div>
+
+      </section>
+
+      <div class="booking-panel">
+        <div>
+          <h2>Agende seu atendimento</h2>
+          <p>Escolha um horário disponível na agenda deste profissional.</p>
+        </div>
+
+        <button
+          id="booking-button"
+          class="button"
+          type="button"
+        >
+          Consultar horários
+        </button>
+      </div>
+
+    </article>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Psi Online — Conectando pessoas ao cuidado psicológico.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://rysjconcystojvpfyncp.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+      "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const loading = document.getElementById("loading");
+    const errorSection = document.getElementById("error");
+    const profile = document.getElementById("profile");
+
+    let currentPsychologist = null;
+    let availableSlots = [];
+    let selectedSlot = null;
+    let selectedDateKey = null;
+    let availabilityStartDate = null;
+    let availabilityModality = "todas";
+    let loadingAvailability = false;
+
+    function showError(title, message) {
+      loading.classList.add("hidden");
+      profile.classList.add("hidden");
+      errorSection.classList.remove("hidden");
+
+      document.getElementById("error-title").textContent = title;
+      document.getElementById("error-message").textContent = message;
+    }
+
+    function formatCurrency(value) {
+      return Number(value).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function formatModality(value) {
+      const modalities = {
+        online: "Atendimento online",
+        presencial: "Atendimento presencial",
+        ambos: "Online e presencial"
+      };
+
+      return modalities[value] || "Não informado";
+    }
+
+    function setText(id, value, fallback = "Não informado") {
+      document.getElementById(id).textContent =
+        value || fallback;
+    }
+
+    function renderTags(id, items, property) {
+      const container = document.getElementById(id);
+      container.replaceChildren();
+
+      if (!Array.isArray(items) || items.length === 0) {
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = "Não informado";
+        container.appendChild(span);
+        return;
+      }
+
+      items.forEach(item => {
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = property ? item[property] : item;
+        container.appendChild(span);
+      });
+    }
+
+    function localDateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    }
+
+    function startOfLocalDay(date) {
+      const result = new Date(date);
+      result.setHours(0, 0, 0, 0);
+      return result;
+    }
+
+    function addLocalDays(date, amount) {
+      const result = new Date(date);
+      result.setDate(result.getDate() + amount);
+      return result;
+    }
+
+    function formatTime(value) {
+      return new Date(value).toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatDate(value) {
+      return new Date(value).toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long"
+      });
+    }
+
+    function formatDateShort(date) {
+      return date.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit"
+      });
+    }
+
+    function renderProfile(psychologist) {
+      currentPsychologist = psychologist;
+
+      setText("name", psychologist.nome_exibicao);
+      setText("title", psychologist.titulo);
+
+      setText(
+        "crp",
+        psychologist.crp_numero && psychologist.crp_uf
+          ? `CRP ${psychologist.crp_uf}/${psychologist.crp_numero}`
+          : "Registro profissional não informado"
+      );
+
+      setText("bio", psychologist.bio);
+      setText("approach", psychologist.abordagem);
+
+      setText(
+        "price",
+        formatCurrency(psychologist.valor_sessao)
+      );
+
+      setText(
+        "duration",
+        `${psychologist.duracao_minutos} minutos`
+      );
+
+      setText(
+        "modality",
+        formatModality(psychologist.modalidade)
+      );
+
+      const location = [
+        psychologist.cidade,
+        psychologist.estado
+      ].filter(Boolean).join(" - ");
+
+      if (
+        psychologist.modalidade === "online" ||
+        !psychologist.endereco_presencial
+      ) {
+        document.getElementById("location-detail").classList.add("hidden");
+      } else {
+        document.getElementById("location-detail").classList.remove("hidden");
+
+        setText(
+          "location",
+          [psychologist.endereco_presencial, location]
+            .filter(Boolean).join(" — ")
+        );
+      }
+
+      setText(
+        "languages",
+        Array.isArray(psychologist.idiomas)
+          ? psychologist.idiomas.join(", ")
+          : null
+      );
+
+      setText(
+        "audience",
+        Array.isArray(psychologist.publico_atendido)
+          ? psychologist.publico_atendido.join(", ")
+          : null
+      );
+
+      renderTags(
+        "specialties",
+        psychologist.especialidades,
+        "nome"
+      );
+
+      const photoContainer = document.getElementById("photo-container");
+      photoContainer.replaceChildren();
+
+      if (psychologist.foto_url) {
+        const image = document.createElement("img");
+        image.className = "photo";
+        image.src = psychologist.foto_url;
+        image.alt = `Foto de ${psychologist.nome_exibicao}`;
+        image.referrerPolicy = "no-referrer";
+
+        image.onerror = () => {
+          image.remove();
+          const placeholder = document.createElement("div");
+          placeholder.className = "photo photo-placeholder";
+          placeholder.textContent = "P";
+          photoContainer.appendChild(placeholder);
+        };
+
+        photoContainer.appendChild(image);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "photo photo-placeholder";
+        placeholder.textContent = "P";
+        photoContainer.appendChild(placeholder);
+      }
+
+      loading.classList.add("hidden");
+      errorSection.classList.add("hidden");
+      profile.classList.remove("hidden");
+
+      initializeAvailability();
+    }
+
+    // INICIALIZAÇÃO DA AGENDA
+
+    function initializeAvailability() {
+      availabilityStartDate = startOfLocalDay(new Date());
+
+      if (currentPsychologist.modalidade === "ambos") {
+        document.getElementById("modality-filter").classList.remove("hidden");
+      } else {
+        document.getElementById("modality-filter").classList.add("hidden");
+
+        availabilityModality = currentPsychologist.modalidade;
+      }
+
+      loadAvailability();
+    }
+
+    // CONSULTA HORÁRIOS PÚBLICOS
+
+    async function loadAvailability() {
+      if (!currentPsychologist || loadingAvailability) {
+        return;
+      }
+
+      loadingAvailability = true;
+      selectedSlot = null;
+      updateSelectedBooking();
+
+      const slotsGrid = document.getElementById("slots-grid");
+      slotsGrid.innerHTML = `
+        <div class="empty-slots">
+          Consultando horários disponíveis...
+        </div>
+      `;
+
+      try {
+        const start = new Date(availabilityStartDate);
+        const end = addLocalDays(start, 7);
+
+        const startISO = start.toISOString();
+        const endISO = end.toISOString();
+        const nowISO = new Date().toISOString();
+
+        const { data, error } = await supabaseClient
+          .from("agendamentos")
+          .select("id,inicio,fim,modalidade,valor")
+          .eq("psicologo_id", currentPsychologist.id)
+          .eq("status", "livre")
+          .gte("inicio", startISO)
+          .lt("inicio", endISO)
+          .gt("inicio", nowISO)
+          .order("inicio", { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        availableSlots = Array.isArray(data) ? data : [];
+
+        renderAvailability();
+
+      } catch (error) {
+        console.error("Erro ao carregar horários:", error);
+
+        slotsGrid.innerHTML = `
+          <div class="empty-slots">
+            Não foi possível consultar os horários.
+            Tente atualizar a página.
+          </div>
+        `;
+      } finally {
+        loadingAvailability = false;
+      }
+    }
+
+    // NAVEGAÇÃO SEMANAL
+
+    function renderAvailability() {
+      const start = new Date(availabilityStartDate);
+      const end = addLocalDays(start, 6);
+
+      const weekLabel = document.getElementById("week-label");
+
+      weekLabel.textContent =
+        `${formatDateShort(start)} a ${formatDateShort(end)}`;
+
+      const today = startOfLocalDay(new Date());
+
+      document.getElementById("previous-week").disabled =
+        start <= today;
+
+      renderDays();
+      renderSlots();
+    }
+
+    function renderDays() {
+      const container = document.getElementById("days-navigation");
+      container.replaceChildren();
+
+      for (let index = 0; index < 7; index++) {
+        const date = addLocalDays(availabilityStartDate, index);
+        const key = localDateKey(date);
+
+        const daySlots = availableSlots.filter(slot => {
+          const slotKey = localDateKey(new Date(slot.inicio));
+
+          return slotKey === key &&
+            (
+              availabilityModality === "todas" ||
+              slot.modalidade === availabilityModality
+            );
+        });
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "day-option";
+
+        if (key === selectedDateKey) {
+          button.classList.add("active");
+        }
+
+        const dayName = document.createElement("span");
+        dayName.className = "day-name";
+        dayName.textContent = date.toLocaleDateString("pt-BR", {
+          weekday: "short"
+        }).replace(".", "");
+
+        const dayNumber = document.createElement("span");
+        dayNumber.className = "day-number";
+        dayNumber.textContent = String(date.getDate());
+
+        const dayMonth = document.createElement("span");
+        dayMonth.className = "day-month";
+        dayMonth.textContent = date.toLocaleDateString("pt-BR", {
+          month: "short"
+        }).replace(".", "");
+
+        const indicator = document.createElement("span");
+        indicator.className = "day-indicator";
+        indicator.textContent = daySlots.length
+          ? `${daySlots.length} horário(s)`
+          : "—";
+
+        button.append(
+          dayName,
+          dayNumber,
+          dayMonth,
+          indicator
+        );
+
+        button.addEventListener("click", () => {
+          selectedDateKey = key;
+          selectedSlot = null;
+
+          updateSelectedBooking();
+          renderDays();
+          renderSlots();
+        });
+
+        container.appendChild(button);
+      }
+    }
+
+    // EXIBIÇÃO DOS HORÁRIOS
+
+    function renderSlots() {
+      const grid = document.getElementById("slots-grid");
+      const heading = document.getElementById("slots-heading");
+
+      grid.replaceChildren();
+
+      if (!selectedDateKey) {
+        heading.textContent = "Selecione uma data";
+
+        grid.innerHTML = `
+          <div class="empty-slots">
+            Selecione um dia para consultar os horários.
+          </div>
+        `;
+
+        return;
+      }
+
+      const dateParts = selectedDateKey.split("-").map(Number);
+
+      const selectedDate = new Date(
+        dateParts[0],
+        dateParts[1] - 1,
+        dateParts[2]
+      );
+
+      heading.textContent =
+        `Horários de ${formatDate(selectedDate)}`;
+
+      const daySlots = availableSlots.filter(slot => {
+        const slotKey = localDateKey(new Date(slot.inicio));
+
+        const matchesModality =
+          availabilityModality === "todas" ||
+          slot.modalidade === availabilityModality;
+
+        return slotKey === selectedDateKey && matchesModality;
+      });
+
+      if (daySlots.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-slots">
+            Não há horários disponíveis para esta data.
+            Experimente outro dia.
+          </div>
+        `;
+
+        return;
+      }
+
+      daySlots.forEach(slot => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "slot-button";
+
+        if (selectedSlot && selectedSlot.id === slot.id) {
+          button.classList.add("selected");
+        }
+
+        const time = document.createElement("span");
+        time.className = "slot-time";
+        time.textContent = formatTime(slot.inicio);
+
+        const modality = document.createElement("span");
+        modality.className = "slot-modality";
+        modality.textContent =
+          slot.modalidade === "online" ? "Online" : "Presencial";
+
+        button.append(time, modality);
+
+        button.addEventListener("click", () => {
+          selectedSlot = slot;
+
+          updateSelectedBooking();
+          renderSlots();
+        });
+
+        grid.appendChild(button);
+      });
+    }
+
+    // SELEÇÃO DO HORÁRIO
+
+    function updateSelectedBooking() {
+      const container = document.getElementById("selected-booking");
+      const description = document.getElementById("selected-description");
+      const notice = document.getElementById("booking-notice");
+      const loginLink = document.getElementById("login-link");
+      const reserveButton = document.getElementById("reserve-button");
+
+      notice.classList.add("hidden");
+      loginLink.classList.add("hidden");
+
+      if (!selectedSlot) {
+        container.classList.add("hidden");
+        return;
+      }
+
+      container.classList.remove("hidden");
+
+      description.innerHTML = "";
+
+      const text = document.createElement("span");
+      text.textContent = "Horário selecionado: ";
+
+      const strong = document.createElement("strong");
+      strong.textContent =
+        `${formatDate(selectedSlot.inicio)} às ${formatTime(selectedSlot.inicio)}`;
+
+      const price = document.createElement("span");
+      price.textContent =
+        ` — ${formatCurrency(selectedSlot.valor)}`;
+
+      description.append(text, strong, price);
+
+      reserveButton.disabled = false;
+      reserveButton.textContent = "Reservar este horário";
+    }
+
+    function showBookingNotice(message, type = "info") {
+      const notice = document.getElementById("booking-notice");
+
+      notice.textContent = message;
+      notice.className = "booking-notice";
+
+      if (type === "success") {
+        notice.classList.add("success");
+      }
+
+      if (type === "error") {
+        notice.classList.add("error");
+      }
+    }
+
+    
+// RESERVA TEMPORÁRIA DE 10 MINUTOS
+
+async function reserveSelectedSlot() {
+  if (!selectedSlot) {
+    return;
+  }
+
+  const reserveButton = document.getElementById("reserve-button");
+  const loginLink = document.getElementById("login-link");
+
+  reserveButton.disabled = true;
+  reserveButton.textContent = "Verificando acesso...";
+
+  loginLink.classList.add("hidden");
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) {
+      throw sessionError;
+    }
+
+    const user = sessionData.session?.user;
+
+    if (!user) {
+      showBookingNotice(
+        "Para reservar um horário, você precisa entrar na sua conta de paciente. Depois de entrar, volte a este perfil para concluir a reserva.",
+        "info"
+      );
+
+      loginLink.classList.remove("hidden");
+
+      reserveButton.disabled = false;
+      reserveButton.textContent = "Reservar este horário";
+
+      return;
+    }
+
+    const { data: perfil, error: perfilError } =
+      await supabaseClient
+        .from("perfis")
+        .select("tipo")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (perfilError) {
+      throw perfilError;
+    }
+
+    if (!perfil || perfil.tipo !== "paciente") {
+      showBookingNotice(
+        "A reserva de atendimentos está disponível somente para contas de pacientes.",
+        "error"
+      );
+
+      reserveButton.disabled = false;
+      reserveButton.textContent = "Reservar este horário";
+
+      return;
+    }
+
+    reserveButton.textContent = "Reservando...";
+
+    const { data: reservedId, error: reservationError } =
+      await supabaseClient.rpc("reservar_agendamento", {
+        p_agendamento_id: selectedSlot.id
+      });
+
+    if (reservationError) {
+      throw reservationError;
+    }
+
+    if (!reservedId) {
+      throw new Error(
+        "O sistema não retornou a identificação da reserva."
+      );
+    }
+
+    const { data: reservation, error: reservationReadError } =
+      await supabaseClient
+        .from("agendamentos")
+        .select("reserva_expira_em")
+        .eq("id", reservedId)
+        .maybeSingle();
+
+    if (reservationReadError) {
+      throw reservationReadError;
+    }
+
+    console.log(
+      "Reserva realizada com sucesso:",
+      reservedId
+    );
+
+    if (reservation?.reserva_expira_em) {
+      console.log(
+        "Reserva válida até:",
+        new Date(reservation.reserva_expira_em).toLocaleString("pt-BR")
+      );
+    }
+
+    // ENCAMINHA O PACIENTE PARA SUA ÁREA
+
+    window.location.replace("minhas-consultas.html");
+
+  } catch (error) {
+    console.error("Erro ao reservar horário:", error);
+
+    const message = error.message || "";
+
+    if (
+      message.toLowerCase().includes("indisponível") ||
+      message.toLowerCase().includes("indisponivel")
+    ) {
+      showBookingNotice(
+        "Este horário não está mais disponível. Atualize a agenda e escolha outro horário.",
+        "error"
+      );
+
+      await loadAvailability();
+
+    } else {
+      showBookingNotice(
+        `Não foi possível realizar a reserva. ${message}`,
+        "error"
+      );
+    }
+
+  } finally {
+    reserveButton.disabled = false;
+    reserveButton.textContent = "Reservar este horário";
+  }
+}
+
+    // CONTROLES DA AGENDA
+
+    document.getElementById("previous-week")
+      .addEventListener("click", () => {
+        const today = startOfLocalDay(new Date());
+
+        const previous = addLocalDays(
+          availabilityStartDate,
+          -7
+        );
+
+        if (previous < today) {
+          return;
+        }
+
+        availabilityStartDate = previous;
+        selectedDateKey = null;
+
+        loadAvailability();
+      });
+
+    document.getElementById("next-week")
+      .addEventListener("click", () => {
+        availabilityStartDate = addLocalDays(
+          availabilityStartDate,
+          7
+        );
+
+        selectedDateKey = null;
+
+        loadAvailability();
+      });
+
+    document.querySelectorAll(".modality-option")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          availabilityModality = button.dataset.modality;
+
+          document.querySelectorAll(".modality-option")
+            .forEach(option => {
+              option.classList.toggle(
+                "active",
+                option === button
+              );
+            });
+
+          selectedSlot = null;
+          updateSelectedBooking();
+
+          renderDays();
+          renderSlots();
+        });
+      });
+
+    document.getElementById("reserve-button")
+      .addEventListener("click", reserveSelectedSlot);
+
+    document.getElementById("cancel-selection")
+      .addEventListener("click", () => {
+        selectedSlot = null;
+
+        updateSelectedBooking();
+        renderSlots();
+      });
+
+    document.getElementById("booking-button")
+      .addEventListener("click", () => {
+        document.getElementById("availability")
+          .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+      });
+
+    // CARREGAMENTO DO PERFIL
+
+    async function loadPsychologist() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+
+      if (!slug) {
+        showError(
+          "Perfil não identificado",
+          "O endereço não contém o identificador do profissional."
+        );
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `${SUPABASE_URL}/rest/v1/psicologos_publicos?slug=eq.${encodeURIComponent(slug)}&select=*`,
+          {
+            headers: {
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+              "Accept": "application/json"
+            }
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Não foi possível consultar o perfil.");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          showError(
+            "Perfil não encontrado",
+            "Este profissional não está disponível na plataforma."
+          );
+          return;
+        }
+
+        renderProfile(data[0]);
+
+      } catch (error) {
+        console.error("Erro ao carregar perfil:", error);
+
+        showError(
+          "Não foi possível carregar o perfil",
+          "Ocorreu um problema de conexão. Tente novamente mais tarde."
+        );
+      }
+    }
+
+    loadPsychologist();
+  </script>
+
+</body>
+</html>

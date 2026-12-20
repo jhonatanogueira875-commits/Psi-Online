@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --fundo: #FAF7F2;
+      --texto: #1F2A24;
+      --verde: #3F6659;
+      --verde-escuro: #29483D;
+      --verde-suave: #E4ECE6;
+      --dourado: #C89B3C;
+      --auxiliar: #69736D;
+      --branco: #FFFFFF;
+      --borda: #E7E3DC;
+      --erro: #A94442;
+      --erro-fundo: #F8E9E7;
+      --sucesso: #347052;
+      --sucesso-fundo: #E6F1E9;
+      --aviso: #956B20;
+      --aviso-fundo: #F7F0DF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--verde-escuro);
+      color: white;
+      padding: 32px 22px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .logo span {
+      color: #D9C18C;
+    }
+
+    .sidebar-subtitle {
+      font-size: 12px;
+      color: #C6D3CB;
+      margin-bottom: 44px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #AFC2B7;
+      margin: 0 0 13px 10px;
+      text-transform: uppercase;
+    }
+
+    .nav-item {
+      display: block;
+      padding: 13px 14px;
+      border-radius: 9px;
+      color: #E8EFEA;
+      font-size: 14px;
+      margin-bottom: 6px;
+      background: rgba(255,255,255,.09);
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .admin-identification {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #E8EFEA;
+      overflow-wrap: anywhere;
+      margin-bottom: 15px;
+    }
+
+    .logout {
+      border: 1px solid rgba(255,255,255,.35);
+      background: transparent;
+      color: white;
+      border-radius: 8px;
+      padding: 10px 14px;
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .logout:hover {
+      background: rgba(255,255,255,.1);
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+      padding: 42px 48px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--verde);
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 36px;
+      margin: 0 0 9px;
+    }
+
+    .subtitle {
+      color: var(--auxiliar);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .refresh {
+      border: 1px solid var(--borda);
+      color: var(--verde-escuro);
+      background: white;
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .refresh:hover {
+      border-color: var(--verde);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+      margin-bottom: 34px;
+    }
+
+    .stat-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 13px;
+      padding: 21px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--auxiliar);
+      margin-bottom: 12px;
+    }
+
+    .stat-number {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      color: var(--verde-escuro);
+    }
+
+    .section {
+      background: white;
+      border: 1px solid var(--borda);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 23px 25px;
+      border-bottom: 1px solid var(--borda);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      background: white;
+      color: var(--auxiliar);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      padding: 8px 13px;
+      font-size: 12px;
+    }
+
+    .filter.active {
+      color: white;
+      background: var(--verde);
+      border-color: var(--verde);
+    }
+
+    .content {
+      padding: 24px 25px;
+    }
+
+    .message {
+      padding: 14px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .message.error {
+      display: block;
+      color: var(--erro);
+      background: var(--erro-fundo);
+    }
+
+    .message.success {
+      display: block;
+      color: var(--sucesso);
+      background: var(--sucesso-fundo);
+    }
+
+    .loading, .empty {
+      padding: 35px 15px;
+      text-align: center;
+      color: var(--auxiliar);
+      font-size: 14px;
+    }
+
+    .psychologist-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .professional {
+      border: 1px solid var(--borda);
+      border-radius: 11px;
+      padding: 20px;
+    }
+
+    .professional-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .professional h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .crp {
+      color: var(--auxiliar);
+      font-size: 13px;
+    }
+
+    .status {
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status.pendente {
+      color: var(--aviso);
+      background: var(--aviso-fundo);
+    }
+
+    .status.aprovado {
+      color: var(--sucesso);
+      background: var(--sucesso-fundo);
+    }
+
+    .status.rejeitado {
+      color: var(--erro);
+      background: var(--erro-fundo);
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 22px;
+      margin-bottom: 18px;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--auxiliar);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .professional-description {
+      border-top: 1px solid var(--borda);
+      padding-top: 14px;
+      margin-top: 5px;
+      margin-bottom: 17px;
+    }
+
+    .professional-description p {
+      font-size: 13px;
+      color: var(--auxiliar);
+      line-height: 1.7;
+      margin: 5px 0 12px;
+      white-space: pre-wrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-approve {
+      background: var(--verde);
+      color: white;
+    }
+
+    .btn-approve:hover {
+      background: var(--verde-escuro);
+    }
+
+    .btn-reject {
+      background: white;
+      border-color: #D9B8B5;
+      color: var(--erro);
+    }
+
+    .btn-reject:hover {
+      background: var(--erro-fundo);
+    }
+
+    .btn-reactivate {
+      background: var(--verde-suave);
+      color: var(--verde-escuro);
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .footer-note {
+      color: var(--auxiliar);
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .sidebar {
+        width: 210px;
+      }
+
+      main {
+        padding: 30px 25px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 19px 20px;
+      }
+
+      .sidebar-subtitle {
+        margin-bottom: 18px;
+      }
+
+      .nav-label, .nav-item {
+        display: none;
+      }
+
+      .sidebar-bottom {
+        padding-top: 14px;
+      }
+
+      main {
+        padding: 27px 17px;
+      }
+
+      .topline {
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-number {
+        font-size: 27px;
+      }
+
+      .section-header {
+        padding: 18px;
+      }
+
+      .content {
+        padding: 15px;
+      }
+
+      .details {
+        grid-template-columns: 1fr;
+      }
+
+      .professional-top {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo">Psi <span>Online</span></div>
+      <div class="sidebar-subtitle">Gestão da plataforma</div>
+
+      <div class="nav-label">Administração</div>
+      <div class="nav-item">Verificação profissional</div>
+
+      <div class="sidebar-bottom">
+        <div class="admin-identification">
+          Administrador<br>
+          <strong id="adminEmail">Verificando acesso...</strong>
+        </div>
+        <button class="logout" id="logoutButton">Sair da conta</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topline">
+        <div>
+          <div class="eyebrow">Painel administrativo</div>
+          <h1>Verificação profissional</h1>
+          <p class="subtitle">
+            Consulte os cadastros e gerencie a verificação dos profissionais.
+          </p>
+        </div>
+
+        <button class="refresh" id="refreshButton">Atualizar lista</button>
+      </div>
+
+      <div class="cards">
+        <div class="stat-card">
+          <div class="stat-label">Total de profissionais</div>
+          <div class="stat-number" id="totalCount">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Aguardando verificação</div>
+          <div class="stat-number" id="pendingCount">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Profissionais aprovados</div>
+          <div class="stat-number" id="approvedCount">—</div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Profissionais cadastrados</h2>
+
+          <div class="filters">
+            <button class="filter active" data-filter="todos">Todos</button>
+            <button class="filter" data-filter="pendente">Pendentes</button>
+            <button class="filter" data-filter="aprovado">Aprovados</button>
+            <button class="filter" data-filter="rejeitado">Rejeitados</button>
+          </div>
+        </div>
+
+        <div class="content">
+          <div id="feedback" class="message"></div>
+          <div id="professionalList" class="loading">
+            Carregando profissionais...
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        As decisões administrativas são registradas no cadastro profissional.
+        A aprovação habilita o profissional conforme as regras de acesso da plataforma.
+      </p>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://rysjconcystojvpfyncp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1';
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    let profissionais = [];
+    let filtroAtual = 'todos';
+    let sessaoAtual = null;
+
+    const lista = document.getElementById('professionalList');
+    const feedback = document.getElementById('feedback');
+
+    function mostrarMensagem(texto, tipo = 'success') {
+      feedback.textContent = texto;
+      feedback.className = 'message ' + tipo;
+    }
+
+    function limparMensagem() {
+      feedback.textContent = '';
+      feedback.className = 'message';
+    }
+
+    function escaparHTML(valor) {
+      return String(valor ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function formatarData(data) {
+      if (!data) return 'Não informado';
+
+      return new Date(data).toLocaleDateString('pt-BR');
+    }
+
+    function formatarValor(valor) {
+      if (valor === null || valor === undefined) {
+        return 'Não informado';
+      }
+
+      return Number(valor).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function nomeStatus(status) {
+      const nomes = {
+        pendente: 'Pendente',
+        aprovado: 'Aprovado',
+        rejeitado: 'Rejeitado'
+      };
+
+      return nomes[status] || status || 'Não informado';
+    }
+
+    async function verificarAdministrador() {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.replace('login.html');
+        return false;
+      }
+
+      sessaoAtual = data.session;
+
+      const { data: perfil, error: perfilError } = await supabaseClient
+        .from('perfis')
+        .select('tipo, nome_completo')
+        .eq('id', sessaoAtual.user.id)
+        .single();
+
+      if (perfilError || !perfil || perfil.tipo !== 'admin') {
+        await supabaseClient.auth.signOut();
+        window.location.replace('login.html');
+        return false;
+      }
+
+      document.getElementById('adminEmail').textContent =
+        sessaoAtual.user.email || perfil.nome_completo || 'Administrador';
+
+      return true;
+    }
+
+    async function carregarProfissionais() {
+      limparMensagem();
+
+      lista.className = 'loading';
+      lista.textContent = 'Carregando profissionais...';
+
+      const { data, error } = await supabaseClient
+        .from('psicologos')
+        .select(`
+          id,
+          slug,
+          nome_exibicao,
+          crp_numero,
+          crp_uf,
+          foto_url,
+          titulo,
+          bio,
+          abordagem,
+          valor_sessao,
+          duracao_minutos,
+          modalidade,
+          endereco_presencial,
+          cidade,
+          estado,
+          status,
+          ativo,
+          criado_em,
+          atualizado_em
+        `)
+        .order('criado_em', { ascending: false });
+
+      if (error) {
+        lista.className = 'empty';
+        lista.textContent = 'Não foi possível carregar os profissionais.';
+        mostrarMensagem(
+          'Erro ao consultar os cadastros: ' + error.message,
+          'error'
+        );
+        return;
+      }
+
+      profissionais = data || [];
+
+      document.getElementById('totalCount').textContent =
+        profissionais.length;
+
+      document.getElementById('pendingCount').textContent =
+        profissionais.filter(p => p.status === 'pendente').length;
+
+      document.getElementById('approvedCount').textContent =
+        profissionais.filter(p => p.status === 'aprovado' && p.ativo).length;
+
+      renderizarProfissionais();
+    }
+
+    function renderizarProfissionais() {
+      const filtrados = profissionais.filter(profissional => {
+        if (filtroAtual === 'todos') return true;
+        return profissional.status === filtroAtual;
+      });
+
+      if (!filtrados.length) {
+        lista.className = 'empty';
+        lista.textContent = 'Nenhum profissional encontrado nesta categoria.';
+        return;
+      }
+
+      lista.className = 'psychologist-list';
+
+      lista.innerHTML = filtrados.map(p => {
+        const status = escaparHTML(p.status);
+        const nome = escaparHTML(p.nome_exibicao);
+        const crp = escaparHTML(
+          (p.crp_numero || '') + '/' + (p.crp_uf || '')
+        );
+
+        const modalidade = {
+          online: 'Online',
+          presencial: 'Presencial',
+          ambos: 'Online e presencial'
+        }[p.modalidade] || 'Não informada';
+
+        let botoes = '';
+
+        if (p.status === 'pendente') {
+          botoes = `
+            <button class="btn btn-approve"
+              data-action="aprovar"
+              data-id="${escaparHTML(p.id)}">
+              Aprovar profissional
+            </button>
+
+            <button class="btn btn-reject"
+              data-action="rejeitar"
+              data-id="${escaparHTML(p.id)}">
+              Rejeitar cadastro
+            </button>
+          `;
+        } else if (p.status === 'rejeitado') {
+          botoes = `
+            <button class="btn btn-approve"
+              data-action="aprovar"
+              data-id="${escaparHTML(p.id)}">
+              Aprovar profissional
+            </button>
+          `;
+        } else if (p.status === 'aprovado' && p.ativo) {
+          botoes = `
+            <button class="btn btn-reject"
+              data-action="rejeitar"
+              data-id="${escaparHTML(p.id)}">
+              Revogar aprovação
+            </button>
+          `;
+        } else if (p.status === 'aprovado' && !p.ativo) {
+          botoes = `
+            <button class="btn btn-reactivate"
+              data-action="aprovar"
+              data-id="${escaparHTML(p.id)}">
+              Reativar profissional
+            </button>
+          `;
+        }
+
+        return `
+          <article class="professional">
+            <div class="professional-top">
+              <div>
+                <h3>${nome || 'Nome não informado'}</h3>
+                <div class="crp">CRP ${crp}</div>
+              </div>
+
+              <span class="status ${status}">
+                ${nomeStatus(p.status)}
+              </span>
+            </div>
+
+            <div class="details">
+              <div>
+                <div class="detail-label">Título profissional</div>
+                <div class="detail-value">
+                  ${escaparHTML(p.titulo || 'Não informado')}
+                </div>
+              </div>
+
+              <div>
+                <div class="detail-label">Modalidade</div>
+                <div class="detail-value">
+                  ${escaparHTML(modalidade)}
+                </div>
+              </div>
+
+              <div>
+                <div class="detail-label">Valor da sessão</div>
+                <div class="detail-value">
+                  ${formatarValor(p.valor_sessao)}
+                </div>
+              </div>
+
+              <div>
+                <div class="detail-label">Duração da sessão</div>
+                <div class="detail-value">
+                  ${p.duracao_minutos
+                    ? escaparHTML(p.duracao_minutos) + ' minutos'
+                    : 'Não informada'}
+                </div>
+              </div>
+
+              <div>
+                <div class="detail-label">Localização</div>
+                <div class="detail-value">
+                  ${escaparHTML(
+                    [p.cidade, p.estado].filter(Boolean).join(' - ')
+                    || 'Não informada'
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <div class="detail-label">Cadastro realizado em</div>
+                <div class="detail-value">
+                  ${formatarData(p.criado_em)}
+                </div>
+              </div>
+
+              ${p.modalidade !== 'online' ? `
+                <div>
+                  <div class="detail-label">Endereço profissional</div>
+                  <div class="detail-value">
+                    ${escaparHTML(p.endereco_presencial || 'Não informado')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="professional-description">
+              <div class="detail-label">Apresentação profissional</div>
+              <p>${escaparHTML(p.bio || 'Não informada')}</p>
+
+              <div class="detail-label">Abordagem</div>
+              <p>${escaparHTML(p.abordagem || 'Não informada')}</p>
+            </div>
+
+            <div class="actions">
+              ${botoes}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function alterarStatus(id, acao) {
+      const profissional = profissionais.find(p => p.id === id);
+
+      if (!profissional) {
+        mostrarMensagem('Profissional não encontrado.', 'error');
+        return;
+      }
+
+      let novoStatus;
+      let novoAtivo;
+
+      if (acao === 'aprovar') {
+        const confirmado = confirm(
+          'Confirma a aprovação deste profissional? ' +
+          'Verifique o CRP e a documentação antes de continuar.'
+        );
+
+        if (!confirmado) return;
+
+        novoStatus = 'aprovado';
+        novoAtivo = true;
+      } else if (acao === 'rejeitar') {
+        const confirmado = confirm(
+          'Confirma a rejeição ou revogação da aprovação deste profissional?'
+        );
+
+        if (!confirmado) return;
+
+        novoStatus = 'rejeitado';
+        novoAtivo = false;
+      } else {
+        return;
+      }
+
+      limparMensagem();
+
+      const botoes = document.querySelectorAll(
+        `[data-id="${id}"]`
+      );
+
+      botoes.forEach(botao => botao.disabled = true);
+
+      const { data, error } = await supabaseClient
+        .from('psicologos')
+        .update({
+          status: novoStatus,
+          ativo: novoAtivo
+        })
+        .eq('id', id)
+        .select('id, status, ativo');
+
+      if (error) {
+        botoes.forEach(botao => botao.disabled = false);
+
+        mostrarMensagem(
+          'Não foi possível atualizar o cadastro: ' + error.message,
+          'error'
+        );
+
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        botoes.forEach(botao => botao.disabled = false);
+
+        mostrarMensagem(
+          'Nenhum registro foi atualizado. Verifique as permissões administrativas no Supabase.',
+          'error'
+        );
+
+        return;
+      }
+
+      mostrarMensagem(
+        novoStatus === 'aprovado'
+          ? 'Profissional aprovado com sucesso.'
+          : 'Cadastro rejeitado com sucesso.',
+        'success'
+      );
+
+      await carregarProfissionais();
+    }
+
+    document.getElementById('refreshButton')
+      .addEventListener('click', carregarProfissionais);
+
+    document.querySelectorAll('.filter').forEach(botao => {
+      botao.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(b => {
+          b.classList.remove('active');
+        });
+
+        botao.classList.add('active');
+        filtroAtual = botao.dataset.filter;
+        renderizarProfissionais();
+      });
+    });
+
+    lista.addEventListener('click', event => {
+      const botao = event.target.closest('[data-action]');
+
+      if (!botao) return;
+
+      alterarStatus(
+        botao.dataset.id,
+        botao.dataset.action
+      );
+    });
+
+    document.getElementById('logoutButton')
+      .addEventListener('click', async () => {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+          mostrarMensagem(
+            'Não foi possível encerrar a sessão: ' + error.message,
+            'error'
+          );
+          return;
+        }
+
+        window.location.replace('login.html');
+      });
+
+    async function iniciarPainel() {
+      const autorizado = await verificarAdministrador();
+
+      if (!autorizado) return;
+
+      await carregarProfissionais();
+    }
+
+    iniciarPainel();
+  </script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Cadastre-se na Psi Online. Acesso para pacientes, psicólogos e empresas.">
+  <title>Cadastro | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --ink: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --line: #E5E4DC;
+      --white: #FFFFFF;
+      --shadow: 0 18px 55px rgba(31, 42, 36, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho */
+
+    .site-header {
+      background: rgba(250, 247, 242, .96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--green);
+      border-radius: 14px 14px 14px 5px;
+      position: relative;
+      font-family: "Fraunces", serif;
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      right: -3px;
+      bottom: -3px;
+      background: var(--gold);
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -.7px;
+    }
+
+    .brand-name span {
+      color: var(--green);
+    }
+
+    .back-link {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--green-dark);
+    }
+
+    /* Conteúdo principal */
+
+    main {
+      flex: 1;
+      padding: 76px 0 90px;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin: 0 auto 43px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 0 0 15px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -1.3px;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-style: normal;
+    }
+
+    .intro p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* Cartões de cadastro */
+
+    .registration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .registration-card {
+      min-width: 0;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      padding: 29px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      box-shadow: 0 8px 28px rgba(31, 42, 36, .035);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .registration-card:hover {
+      transform: translateY(-5px);
+      border-color: #B9C9BF;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 23px;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 16px;
+      font-size: 27px;
+    }
+
+    .registration-card h2 {
+      margin: 0 0 11px;
+      font-family: "Fraunces", serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .registration-card p {
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 19px;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-action {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card-arrow {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 50%;
+      font-size: 17px;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .registration-card:hover .card-arrow {
+      color: white;
+      background: var(--green);
+    }
+
+    /* Informação complementar */
+
+    .login-note {
+      margin-top: 39px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .login-note a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .login-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Rodapé */
+
+    footer {
+      padding: 26px 0;
+      color: white;
+      background: #1F2A24;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    footer .brand-name {
+      color: white;
+    }
+
+    footer .brand-mark {
+      background: rgba(255, 255, 255, .13);
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: rgba(255, 255, 255, .6);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    /* Responsividade */
+
+    @media (max-width: 900px) {
+      .registration-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .registration-card:last-child {
+        grid-column: 1 / -1;
+        min-height: 290px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 32px, 540px);
+      }
+
+      .nav {
+        min-height: 70px;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+
+      main {
+        padding: 55px 0 65px;
+      }
+
+      .intro {
+        margin-bottom: 32px;
+      }
+
+      .intro p {
+        font-size: 14px;
+      }
+
+      .registration-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .registration-card,
+      .registration-card:last-child {
+        min-height: 0;
+        grid-column: auto;
+        padding: 24px;
+      }
+
+      .card-icon {
+        margin-bottom: 17px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-copy {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Psi Online - início">
+        <span class="brand-mark" aria-hidden="true">Ψ</span>
+        <span class="brand-name">Psi <span>Online</span></span>
+      </a>
+
+      <a class="back-link" href="index.html">
+        ← Voltar ao início
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="intro">
+        <div class="eyebrow">Faça parte da Psi Online</div>
+
+        <h1>Como você deseja <em>participar?</em></h1>
+
+        <p>
+          A Psi Online conecta pessoas, profissionais de psicologia
+          e organizações. Escolha abaixo a opção correspondente
+          para iniciar seu cadastro.
+        </p>
+      </section>
+
+      <section class="registration-grid" aria-label="Opções de cadastro">
+
+        <a class="registration-card" href="cadastro-paciente.html">
+          <div class="card-icon" aria-hidden="true">♡</div>
+
+          <h2>Sou paciente</h2>
+
+          <p>
+            Encontre psicólogos, conheça suas áreas de atuação,
+            consulte horários disponíveis e organize seus atendimentos.
+          </p>
+
+          <div class="card-footer">
+            <span class="card-action">Continuar como paciente</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="registration-card" href="cadastro-psicologo.html">
+          <div class="card-icon" aria-hidden="true">✧</div>
+
+          <h2>Sou psicólogo</h2>
+
+          <p>
+            Cadastre seu perfil profissional, informe suas áreas de atuação
+            e apresente seus serviços às pessoas e organizações.
+          </p>
+
+          <div class="card-footer">
+            <span class="card-action">Continuar como psicólogo</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="registration-card" href="cadastro-empresa.html">
+          <div class="card-icon" aria-hidden="true">⌂</div>
+
+          <h2>Sou empresa</h2>
+
+          <p>
+            Cadastre sua organização para conhecer profissionais
+            e buscar serviços de psicologia voltados às necessidades
+            da sua empresa.
+          </p>
+
+          <div class="card-footer">
+            <span class="card-action">Continuar como empresa</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+      </section>
+
+      <div class="login-note">
+        Já possui uma conta?
+        <a href="login.html">Entre na plataforma</a>.
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+
+      <a class="brand" href="index.html" aria-label="Psi Online - início">
+        <span class="brand-mark" aria-hidden="true">Ψ</span>
+        <span class="brand-name">Psi <span>Online</span></span>
+      </a>
+
+      <p class="footer-copy">
+        Psi Online · Conectando pessoas, psicólogos e empresas.
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>

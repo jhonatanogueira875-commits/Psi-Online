@@ -1,0 +1,1014 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Psi Online: encontre psicólogos, conheça serviços especializados de psicologia e soluções para empresas.">
+  <title>Psi Online | Psicologia para pessoas e empresas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --ink: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --line: #E5E4DC;
+      --white: #FFFFFF;
+      --shadow: 0 18px 55px rgba(31, 42, 36, .08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, .94);
+      border-bottom: 1px solid rgba(229, 228, 220, .8);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--green);
+      border-radius: 14px 14px 14px 5px;
+      position: relative;
+      font-family: "Fraunces", serif;
+      font-size: 27px;
+      line-height: 1;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      right: -3px;
+      bottom: -3px;
+      background: var(--gold);
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+    }
+    .brand-name {
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -.7px;
+    }
+    .brand-name span { color: var(--green); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #48554D;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { color: white; background: var(--green); }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-outline { color: var(--green); border-color: #B9C9BF; background: transparent; }
+    .button-outline:hover { background: var(--green-soft); }
+
+    .hero { padding: 76px 0 66px; overflow: hidden; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 54px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--gold);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(43px, 5.4vw, 68px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -2px;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy {
+      max-width: 530px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 20px; color: #7A827C; font-size: 12px; }
+
+    .hero-art {
+      min-height: 410px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .art-backdrop {
+      width: min(100%, 440px);
+      aspect-ratio: 1 / 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-radius: 48% 52% 45% 55% / 52% 43% 57% 48%;
+      background: var(--green-soft);
+    }
+    .art-circle {
+      width: 72%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(63, 102, 89, .22);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .art-symbol {
+      width: 66%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      background: rgba(255,255,255,.72);
+      border-radius: 50%;
+      font-family: "Fraunces", serif;
+      font-size: clamp(100px, 15vw, 170px);
+      box-shadow: 0 18px 60px rgba(63, 102, 89, .10);
+    }
+    .floating-card {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 17px;
+      background: white;
+      border: 1px solid rgba(229,228,220,.9);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .floating-card.top { top: 34px; right: -2px; }
+    .floating-card.bottom { bottom: 34px; left: -8px; }
+    .floating-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 12px;
+      font-size: 18px;
+    }
+    .floating-card strong { display: block; font-size: 13px; }
+    .floating-card small { display: block; color: var(--muted); font-size: 11px; }
+
+    .search-section {
+      padding: 34px 0 74px;
+      background: var(--white);
+    }
+    .section-heading { text-align: center; margin-bottom: 28px; }
+    .section-heading h2 {
+      margin-bottom: 9px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -.8px;
+    }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .search-panel {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 12px;
+      padding: 17px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(31,42,36,.04);
+    }
+    .field label {
+      display: block;
+      margin: 0 0 6px 3px;
+      color: #69736D;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      height: 48px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(63,102,89,.10);
+    }
+    .search-submit { align-self: end; min-height: 48px; }
+
+    .results-area { padding-top: 46px; }
+    .results-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .results-top h3 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 600;
+    }
+    .results-count { color: var(--muted); font-size: 13px; }
+    .psychologist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .professional-card {
+      min-width: 0;
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .professional-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .professional-head { display: flex; align-items: center; gap: 13px; margin-bottom: 15px; }
+    .professional-photo {
+      width: 62px;
+      height: 62px;
+      flex: 0 0 62px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 50%;
+      font-family: "Fraunces", serif;
+      font-size: 24px;
+    }
+    .professional-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .professional-name { margin: 0 0 2px; font-size: 16px; font-weight: 700; }
+    .professional-title { margin: 0; color: var(--muted); font-size: 12px; }
+    .professional-bio {
+      display: -webkit-box;
+      min-height: 48px;
+      margin: 0 0 14px;
+      overflow: hidden;
+      color: #59645D;
+      font-size: 13px;
+      line-height: 1.6;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tag {
+      padding: 5px 9px;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .professional-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 14px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .professional-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 17px;
+    }
+    .price { color: var(--green-dark); font-size: 18px; font-weight: 700; }
+    .price small { color: var(--muted); font-size: 10px; font-weight: 400; }
+    .card-link { color: var(--green); font-size: 12px; font-weight: 700; }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 38px 20px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed #CBD5CE;
+      border-radius: 16px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .load-state { color: var(--muted); font-size: 13px; text-align: center; padding: 24px; }
+
+    .how-section { padding: 78px 0; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 34px;
+    }
+    .step {
+      padding: 25px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .step-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 12px;
+      font-family: "Fraunces", serif;
+      font-size: 18px;
+    }
+    .step h3 { margin-bottom: 7px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .business-section {
+      padding: 78px 0;
+      background: var(--white);
+    }
+    .business-intro {
+      max-width: 690px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .business-card {
+      padding: 27px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .business-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .business-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 19px;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 14px;
+      font-size: 22px;
+    }
+    .business-card h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .business-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .business-bottom {
+      margin-top: 32px;
+      text-align: center;
+    }
+    .business-bottom p {
+      margin-bottom: 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .access-section { padding: 0 0 78px; }
+    .access-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      overflow: hidden;
+      background: var(--green);
+      border-radius: 24px;
+    }
+    .access-copy { padding: 42px; color: white; }
+    .access-copy h2 {
+      margin-bottom: 12px;
+      font-family: "Fraunces", serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .access-copy p { max-width: 430px; margin-bottom: 22px; color: rgba(255,255,255,.78); font-size: 14px; }
+    .access-copy .button { color: var(--green-dark); background: white; }
+    .access-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 28px;
+      align-content: center;
+    }
+    .access-option {
+      min-width: 0;
+      padding: 22px;
+      color: var(--ink);
+      background: rgba(255,255,255,.96);
+      border-radius: 17px;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .access-option:hover {
+      transform: translateY(-3px);
+      background: white;
+    }
+    .access-option span { display: block; margin-bottom: 10px; color: var(--gold); font-size: 23px; }
+    .access-option strong { display: block; margin-bottom: 5px; font-size: 14px; }
+    .access-option small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    footer { padding: 30px 0; background: #1F2A24; color: white; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    footer .brand-name { color: white; }
+    footer .brand-mark { background: rgba(255,255,255,.13); }
+    .footer-copy { margin: 0; color: rgba(255,255,255,.6); font-size: 11px; text-align: right; }
+
+    @media (max-width: 1050px) {
+      .nav { gap: 18px; }
+      .nav-links { gap: 16px; font-size: 13px; }
+      .access-panel { grid-template-columns: 1fr; }
+      .access-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 17px; }
+      .hero-grid { gap: 25px; }
+      .search-panel { grid-template-columns: 1fr 1fr; }
+      .search-submit { width: 100%; }
+      .psychologist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .business-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 540px); }
+      .nav { min-height: 70px; }
+      .nav-links { display: none; }
+      .nav-actions .button-outline { display: none; }
+      .brand-name { font-size: 22px; }
+      .hero { padding: 54px 0 42px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(42px, 12vw, 58px); }
+      .hero-copy { font-size: 15px; }
+      .hero-art { min-height: 300px; }
+      .art-backdrop { width: min(78%, 320px); }
+      .floating-card.top { top: 5px; right: 0; }
+      .floating-card.bottom { bottom: 5px; left: 0; }
+      .search-section { padding: 48px 0 58px; }
+      .search-panel { grid-template-columns: 1fr; padding: 13px; }
+      .psychologist-grid, .steps, .business-grid { grid-template-columns: 1fr; }
+      .results-top { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .how-section, .business-section { padding: 58px 0; }
+      .access-panel { grid-template-columns: 1fr; }
+      .access-copy { padding: 30px 25px 12px; }
+      .access-options { grid-template-columns: 1fr; padding: 18px; }
+      .access-option { padding: 17px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-copy { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Psi Online - início">
+        <span class="brand-mark" aria-hidden="true">Ψ</span>
+        <span class="brand-name">Psi <span>Online</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#psicologos">Psicólogos</a>
+        <a href="#empresas">Para empresas</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="button button-outline" href="login.html">Entrar</a>
+        <a class="button button-primary" href="#psicologos">Encontrar psicólogo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Psicologia para pessoas e organizações</div>
+          <h1>Conectando pessoas e empresas à <em>psicologia.</em></h1>
+          <p class="hero-copy">
+            Encontre profissionais de psicologia, conheça suas áreas de atuação
+            e descubra soluções especializadas para pessoas e organizações.
+          </p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#psicologos">Encontrar um psicólogo</a>
+            <a class="button button-outline" href="#empresas">Soluções para empresas</a>
+          </div>
+          <p class="hero-note">Atendimentos e serviços conforme a área de atuação e a disponibilidade de cada profissional.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-backdrop">
+            <div class="art-circle">
+              <div class="art-symbol">Ψ</div>
+            </div>
+          </div>
+          <div class="floating-card top">
+            <span class="floating-icon">✦</span>
+            <span><strong>Escolha com tranquilidade</strong><small>Conheça os profissionais</small></span>
+          </div>
+          <div class="floating-card bottom">
+            <span class="floating-icon">♡</span>
+            <span><strong>Psicologia ao seu alcance</strong><small>Para pessoas e organizações</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section" id="psicologos">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Encontre seu profissional</div>
+          <h2>Psicólogos disponíveis</h2>
+          <p>Pesquise por nome, especialidade ou cidade.</p>
+        </div>
+
+        <form class="search-panel" id="search-form">
+          <div class="field">
+            <label for="search-name">Nome ou palavra-chave</label>
+            <input id="search-name" type="search" placeholder="Ex.: ansiedade, nome..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="search-specialty">Especialidade</label>
+            <select id="search-specialty">
+              <option value="">Todas as especialidades</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="search-city">Cidade</label>
+            <input id="search-city" type="text" placeholder="Digite a cidade" autocomplete="off">
+          </div>
+          <button class="button button-primary search-submit" type="submit">Buscar</button>
+        </form>
+
+        <div class="results-area">
+          <div class="results-top">
+            <h3>Profissionais</h3>
+            <span class="results-count" id="results-count">Carregando profissionais...</span>
+          </div>
+          <div class="psychologist-grid" id="psychologist-list">
+            <div class="load-state">Carregando profissionais disponíveis...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explicação dos caminhos de cada público da plataforma -->
+    <section class="how-section" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Conheça a plataforma</div>
+          <h2>Como funciona</h2>
+          <p>O Psi Online conecta pessoas, profissionais de psicologia e organizações.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">01</div>
+            <h3>Para pacientes</h3>
+            <p>
+              Faça seu cadastro, encontre psicólogos, conheça suas áreas de atuação
+              e modalidades de atendimento. Consulte os horários disponíveis e
+              escolha o profissional que melhor atende às suas necessidades.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">02</div>
+            <h3>Para psicólogos</h3>
+            <p>
+              Cadastre seus dados profissionais e seu número de CRP. Após a
+              verificação do registro e a aprovação, você poderá administrar
+              seu perfil, apresentar seus serviços e disponibilizar horários
+              de atendimento.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">03</div>
+            <h3>Para empresas</h3>
+            <p>
+              Cadastre sua organização e conheça profissionais que oferecem
+              serviços de psicologia organizacional, avaliações psicossociais
+              ocupacionais e avaliações psicológicas especializadas. As
+              solicitações empresariais terão um fluxo próprio de contratação.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soluções e serviços destinados às empresas -->
+    <section class="business-section" id="empresas">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Psicologia para organizações</div>
+          <h2>Soluções para empresas</h2>
+        </div>
+
+        <p class="business-intro">
+          A Psi Online também busca conectar empresas a profissionais de psicologia
+          que atuam em diferentes áreas. Conheça algumas das frentes de serviços
+          que poderão ser encontradas na plataforma.
+        </p>
+
+        <div class="business-grid">
+          <article class="business-card">
+            <div class="business-icon" aria-hidden="true">◎</div>
+            <h3>Psicologia Organizacional</h3>
+            <p>
+              Apoio especializado em processos relacionados ao comportamento
+              humano no trabalho, desenvolvimento profissional e demandas
+              organizacionais.
+            </p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon" aria-hidden="true">◇</div>
+            <h3>Avaliações Psicossociais</h3>
+            <p>
+              Serviços de avaliação psicossocial ocupacional, conforme as
+              necessidades da organização e a atuação profissional habilitada.
+            </p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon" aria-hidden="true">✧</div>
+            <h3>Avaliações Psicológicas Especializadas</h3>
+            <p>
+              Avaliações psicológicas em áreas específicas, realizadas por
+              profissionais que possuam a habilitação e os requisitos
+              necessários para cada serviço.
+            </p>
+          </article>
+        </div>
+
+        <div class="business-bottom">
+          <p>
+            Os serviços disponíveis dependerão dos profissionais cadastrados,
+            de suas qualificações e das modalidades de atendimento oferecidas.
+          </p>
+          <a class="button button-primary" href="#como-funciona">Conhecer a plataforma</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="access-section" id="acesso">
+      <div class="container">
+        <div class="access-panel">
+          <div class="access-copy">
+            <div class="eyebrow" style="color:#E8D5A8">Psi Online</div>
+            <h2>Seu próximo passo começa aqui.</h2>
+            <p>
+              Se você procura atendimento, é profissional de psicologia
+              ou representa uma empresa, encontre o caminho adequado.
+            </p>
+            <a class="button" href="#psicologos">Conhecer profissionais</a>
+          </div>
+
+          <div class="access-options">
+            <a class="access-option" href="cadastro.html">
+              <span>♡</span>
+              <strong>Sou paciente</strong>
+              <small>Encontre profissionais e agende seu atendimento.</small>
+            </a>
+
+            <a class="access-option" href="cadastro.html">
+              <span>✧</span>
+              <strong>Sou psicólogo</strong>
+              <small>Conheça a plataforma e cadastre seu perfil profissional.</small>
+            </a>
+
+            <a class="access-option" href="cadastro.html">
+              <span>⌂</span>
+              <strong>Sou empresa</strong>
+              <small>Conheça as soluções de psicologia destinadas às organizações.</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio" aria-label="Psi Online - início">
+        <span class="brand-mark" aria-hidden="true">Ψ</span>
+        <span class="brand-name">Psi <span>Online</span></span>
+      </a>
+      <p class="footer-copy">
+        Psi Online · Conectando pessoas, psicólogos e empresas.
+      </p>
+    </div>
+  </footer>
+
+  <!--
+    CONFIGURAÇÃO NECESSÁRIA:
+    Preencha SUPABASE_URL e SUPABASE_ANON_KEY com os dados públicos do projeto.
+    Use somente a chave anon/publishable. Nunca coloque a service_role nesta página.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://rysjconcystojvpfyncp.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
+
+    const listElement = document.getElementById("psychologist-list");
+    const countElement = document.getElementById("results-count");
+    const specialtySelect = document.getElementById("search-specialty");
+    const searchForm = document.getElementById("search-form");
+
+    let supabaseClient = null;
+    let professionals = [];
+
+    function normalize(value) {
+      return String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .trim();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function initials(name) {
+      return String(name ?? "Psi")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part[0] || "")
+        .join("")
+        .toLocaleUpperCase("pt-BR");
+    }
+
+    function formatPrice(value) {
+      const amount = Number(value);
+      if (!Number.isFinite(amount)) return "Consulte o valor";
+      return amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function modalityLabel(value) {
+      const labels = {
+        online: "Online",
+        presencial: "Presencial",
+        ambos: "Online e presencial"
+      };
+      return labels[value] || "";
+    }
+
+    function professionalCard(professional) {
+      const specialties = Array.isArray(professional.especialidades)
+        ? professional.especialidades
+            .map(item => typeof item === "string" ? item : item?.nome)
+            .filter(Boolean)
+        : [];
+
+      const location = [professional.cidade, professional.estado]
+        .filter(Boolean).join(" - ");
+
+      const photo = professional.foto_url
+        ? `<img src="${escapeHtml(professional.foto_url)}" alt="Foto de ${escapeHtml(professional.nome_exibicao)}" loading="lazy" onerror="this.remove()">`
+        : "";
+
+      const tags = specialties.length
+        ? specialties.slice(0, 4).map(name => `<span class="tag">${escapeHtml(name)}</span>`).join("")
+        : `<span class="tag">Psicologia</span>`;
+
+      return `
+        <article class="professional-card">
+          <div class="professional-head">
+            <div class="professional-photo">${photo || escapeHtml(initials(professional.nome_exibicao))}</div>
+            <div>
+              <h4 class="professional-name">${escapeHtml(professional.nome_exibicao)}</h4>
+              <p class="professional-title">${escapeHtml(professional.titulo || "Psicólogo(a)")}</p>
+            </div>
+          </div>
+          <p class="professional-bio">${escapeHtml(professional.bio || "Conheça o perfil deste profissional para saber mais sobre sua atuação.")}</p>
+          <div class="tag-list">${tags}</div>
+          <div class="professional-meta">
+            ${location ? `<span>⌖ ${escapeHtml(location)}</span>` : ""}
+            ${professional.modalidade ? `<span>◷ ${escapeHtml(modalityLabel(professional.modalidade))}</span>` : ""}
+            ${professional.duracao_minutos ? `<span>◴ ${escapeHtml(professional.duracao_minutos)} min</span>` : ""}
+          </div>
+          <div class="professional-bottom">
+            <div class="price">${formatPrice(professional.valor_sessao)} <small>/ sessão</small></div>
+            <a class="card-link" href="psicologo.html?slug=${encodeURIComponent(professional.slug)}">Ver perfil →</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProfessionals(items) {
+      countElement.textContent = `${items.length} profissional(is) encontrado(s)`;
+
+      if (!items.length) {
+        listElement.innerHTML = `
+          <div class="empty-state">
+            Nenhum profissional encontrado com esses filtros.<br>
+            Tente alterar os termos da busca.
+          </div>`;
+        return;
+      }
+
+      listElement.innerHTML = items.map(professionalCard).join("");
+    }
+
+    function populateSpecialties(items) {
+      const names = new Set();
+
+      items.forEach(professional => {
+        if (Array.isArray(professional.especialidades)) {
+          professional.especialidades.forEach(item => {
+            const name = typeof item === "string" ? item : item?.nome;
+            if (name) names.add(name);
+          });
+        }
+      });
+
+      [...names].sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        specialtySelect.appendChild(option);
+      });
+    }
+
+    function applyFilters() {
+      const term = normalize(document.getElementById("search-name").value);
+      const specialty = normalize(specialtySelect.value);
+      const city = normalize(document.getElementById("search-city").value);
+
+      const filtered = professionals.filter(professional => {
+        const specialtyNames = Array.isArray(professional.especialidades)
+          ? professional.especialidades.map(item => normalize(typeof item === "string" ? item : item?.nome)).join(" ")
+          : "";
+
+        const searchable = normalize([
+          professional.nome_exibicao,
+          professional.titulo,
+          professional.bio,
+          professional.abordagem,
+          professional.cidade,
+          professional.estado,
+          specialtyNames
+        ].join(" "));
+
+        const matchesTerm = !term || searchable.includes(term);
+        const matchesSpecialty = !specialty || specialtyNames.includes(specialty);
+        const matchesCity = !city || normalize([professional.cidade, professional.estado].join(" ")).includes(city);
+
+        return matchesTerm && matchesSpecialty && matchesCity;
+      });
+
+      renderProfessionals(filtered);
+    }
+
+    async function loadProfessionals() {
+      if (
+        !window.supabase ||
+        SUPABASE_URL.startsWith("COLE_AQUI") ||
+        SUPABASE_ANON_KEY.startsWith("COLE_AQUI")
+      ) {
+        listElement.innerHTML = `
+          <div class="empty-state">
+            A página está pronta para conectar ao Supabase.<br>
+            Falta configurar a URL do projeto e a chave pública anon no final deste arquivo.
+          </div>`;
+        countElement.textContent = "Conexão pendente";
+        return;
+      }
+
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const { data, error } = await supabaseClient
+        .from("psicologos_publicos")
+        .select("id, slug, nome_exibicao, foto_url, titulo, bio, abordagem, valor_sessao, duracao_minutos, modalidade, cidade, estado, especialidades")
+        .order("nome_exibicao", { ascending: true });
+
+      if (error) {
+        console.error("Erro ao carregar psicólogos:", error);
+        listElement.innerHTML = `
+          <div class="empty-state">
+            Não foi possível carregar os profissionais neste momento.<br>
+            Tente novamente mais tarde.
+          </div>`;
+        countElement.textContent = "Falha ao carregar";
+        return;
+      }
+
+      professionals = data || [];
+      populateSpecialties(professionals);
+      renderProfessionals(professionals);
+    }
+
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      applyFilters();
+    });
+
+    specialtySelect.addEventListener("change", applyFilters);
+    document.getElementById("search-name").addEventListener("input", applyFilters);
+    document.getElementById("search-city").addEventListener("input", applyFilters);
+
+    loadProfessionals();
+  </script>
+</body>
+</html>

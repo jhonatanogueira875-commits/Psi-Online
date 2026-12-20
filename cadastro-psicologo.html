@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Cadastro de Psicólogo | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --border: #E4E5DF;
+      --danger: #B54747;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250,247,242,.95);
+    }
+
+    .header-content {
+      max-width: 1120px;
+      margin: auto;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Fraunces', serif;
+      font-size: 25px;
+      color: var(--green-dark);
+    }
+
+    .brand-symbol {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: white;
+      border-radius: 12px;
+      font-size: 24px;
+    }
+
+    .back-link {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 55px auto 80px;
+      padding: 0 22px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(32px, 5vw, 43px);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: 0 12px 35px rgba(31,42,36,.045);
+    }
+
+    .section {
+      margin-bottom: 35px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 22px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-number {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .optional {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 47px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #FFFEFC;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(63,102,89,.10);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #A0A7A1;
+    }
+
+    .helper {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .radio-option {
+      flex: 1;
+      min-width: 125px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .radio-option input {
+      width: 16px;
+      min-height: auto;
+      height: 16px;
+      accent-color: var(--green);
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .check-option input {
+      width: 16px;
+      height: 16px;
+      min-height: 16px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .notice {
+      padding: 16px;
+      background: var(--green-soft);
+      border-radius: 10px;
+      color: var(--green-dark);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 18px;
+      background: var(--green-soft);
+      border-radius: 10px;
+      margin-bottom: 23px;
+    }
+
+    .terms input {
+      width: 17px;
+      height: 17px;
+      min-height: 17px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .terms label {
+      font-size: 12px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .terms a {
+      color: var(--green-dark);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 53px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .submit-button:hover {
+      background: var(--green-dark);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .login-link a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      main {
+        margin-top: 35px;
+      }
+
+      .form-card {
+        padding: 24px 18px;
+      }
+
+      .grid, .check-list {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .header-content {
+        padding: 17px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .back-link {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="index.html" class="brand">
+      <span class="brand-symbol">Ψ</span>
+      <span>Psi Online</span>
+    </a>
+
+    <a href="cadastro.html" class="back-link">← Voltar</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <div class="eyebrow">Cadastro profissional</div>
+    <h1>Faça parte do Psi Online</h1>
+    <p>
+      Apresente sua atuação profissional e disponibilize seus serviços
+      para pessoas e organizações que procuram profissionais da Psicologia.
+    </p>
+  </div>
+
+  <form class="form-card" id="formPsicologo">
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">01</span>
+        <h2>Dados pessoais e acesso</h2>
+      </div>
+
+      <div class="grid">
+        <div class="field full">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" name="nome"
+                 placeholder="Seu nome completo"
+                 autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email"
+                 placeholder="seu@email.com"
+                 autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefone" name="telefone"
+                 placeholder="(00) 00000-0000"
+                 autocomplete="tel" required>
+        </div>
+
+        <div class="field">
+          <label for="senha">Senha *</label>
+          <input type="password" id="senha" name="senha"
+                 minlength="8" autocomplete="new-password"
+                 placeholder="Mínimo de 8 caracteres" required>
+        </div>
+
+        <div class="field">
+          <label for="confirmarSenha">Confirmar senha *</label>
+          <input type="password" id="confirmarSenha"
+                 name="confirmarSenha"
+                 minlength="8" autocomplete="new-password"
+                 placeholder="Digite novamente" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">02</span>
+        <h2>Registro profissional</h2>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="crp">Número do CRP *</label>
+          <input type="text" id="crp" name="crp"
+                 placeholder="Ex.: 24776" required>
+          <span class="helper">Informe o número sem a sigla CRP.</span>
+        </div>
+
+        <div class="field">
+          <label for="crpUf">UF do CRP *</label>
+          <select id="crpUf" name="crpUf" required>
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option>
+            <option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option>
+            <option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option>
+            <option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option>
+            <option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option>
+            <option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option>
+            <option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option>
+            <option>TO</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="titulo">Título ou apresentação profissional</label>
+          <input type="text" id="titulo" name="titulo"
+                 placeholder="Ex.: Psicólogo clínico">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">03</span>
+        <h2>Perfil profissional</h2>
+      </div>
+
+      <div class="grid">
+        <div class="field full">
+          <label for="nomeExibicao">Nome de exibição *</label>
+          <input type="text" id="nomeExibicao"
+                 name="nomeExibicao"
+                 placeholder="Nome que aparecerá no perfil público"
+                 required>
+        </div>
+
+        <div class="field full">
+          <label for="slug">Identificador público do perfil *</label>
+          <input type="text" id="slug" name="slug"
+                 placeholder="Ex.: joao-silva"
+                 pattern="[a-z0-9-]+"
+                 title="Use apenas letras minúsculas, números e hífens."
+                 required>
+          <span class="helper">
+            Será utilizado no endereço público do seu perfil.
+            Use letras minúsculas, números e hífens.
+          </span>
+        </div>
+
+        <div class="field full">
+          <label for="bio">Apresentação profissional</label>
+          <textarea id="bio" name="bio"
+                    placeholder="Conte um pouco sobre sua trajetória, experiência e forma de atuação."></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="abordagem">Abordagem psicológica</label>
+          <input type="text" id="abordagem" name="abordagem"
+                 placeholder="Ex.: Terapia Cognitivo-Comportamental">
+        </div>
+
+        <div class="field full">
+          <label for="foto">URL da foto profissional</label>
+          <input type="url" id="foto" name="foto"
+                 placeholder="https://...">
+          <span class="helper">
+            Campo opcional. O envio de arquivo poderá ser implementado
+            posteriormente com o Supabase Storage.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">04</span>
+        <h2>Atendimento e valores</h2>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="valor">Valor da sessão (R$) *</label>
+          <input type="number" id="valor" name="valor"
+                 min="0" step="0.01"
+                 placeholder="Ex.: 150.00" required>
+        </div>
+
+        <div class="field">
+          <label for="duracao">Duração da sessão (minutos) *</label>
+          <input type="number" id="duracao" name="duracao"
+                 min="1" step="1" value="50" required>
+        </div>
+
+        <div class="field full">
+          <label>Modalidade de atendimento *</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="modalidade"
+                     value="online" checked>
+              Online
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="modalidade"
+                     value="presencial">
+              Presencial
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="modalidade"
+                     value="ambos">
+              Ambas
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="idiomas">Idiomas de atendimento</label>
+          <input type="text" id="idiomas" name="idiomas"
+                 value="pt-BR"
+                 placeholder="Ex.: pt-BR, en">
+          <span class="helper">
+            Separe os idiomas por vírgula.
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="publico">Público atendido</label>
+          <input type="text" id="publico" name="publico"
+                 placeholder="Ex.: Adultos, adolescentes">
+          <span class="helper">
+            Separe os públicos por vírgula.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="section-number">05</span>
+        <h2>Localização profissional</h2>
+      </div>
+
+      <div class="grid">
+        <div class="field full">
+          <label for="endereco">Endereço de atendimento presencial</label>
+          <input type="text" id="endereco" name="endereco"
+                 placeholder="Rua, número, complemento e bairro">
+          <span class="helper">
+            Obrigatório para quem oferece atendimento presencial
+            ou ambas as modalidades.
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" name="cidade"
+                 placeholder="Cidade">
+        </div>
+
+        <div class="field">
+          <label for="estado">Estado (UF)</label>
+          <select id="estado" name="estado">
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option>
+            <option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option>
+            <option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option>
+            <option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option>
+            <option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option>
+            <option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option>
+            <option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option>
+            <option>TO</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Verificação profissional:</strong>
+      após o envio do cadastro, seus dados de identificação profissional
+      serão submetidos à verificação administrativa do CRP.
+      Seu perfil permanecerá pendente até a conclusão da análise.
+      A aprovação é necessária para aparecer publicamente e disponibilizar
+      horários na plataforma.
+    </div>
+
+    <div class="terms">
+      <input type="checkbox" id="aceite" required>
+      <label for="aceite">
+        Declaro que as informações fornecidas são verdadeiras,
+        que possuo registro profissional válido e que li e aceito
+        os <a href="termos.html" target="_blank">Termos de Uso</a>
+        e a <a href="privacidade.html" target="_blank">
+        Política de Privacidade</a> do Psi Online.
+      </label>
+    </div>
+
+    <button type="submit" class="submit-button">
+      Enviar cadastro profissional
+    </button>
+
+    <div class="login-link">
+      Já possui uma conta?
+      <a href="login.html">Entrar</a>
+    </div>
+
+  </form>
+</main>
+
+<footer>
+  Psi Online · Conectando pessoas e profissionais da Psicologia.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  // Conexão com o projeto Supabase
+  const SUPABASE_URL = 'https://rysjconcystojvpfyncp.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1';
+
+  const VERSAO_TERMOS = '1.0';
+  const VERSAO_PRIVACIDADE = '1.0';
+
+  const { createClient } = supabase;
+  const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const form = document.getElementById('formPsicologo');
+  const botaoEnviar = form.querySelector('button[type="submit"]');
+  const textoOriginalBotao = botaoEnviar.textContent.trim();
+
+  const modalidadeInputs =
+    document.querySelectorAll('input[name="modalidade"]');
+
+  const endereco = document.getElementById('endereco');
+  const cidade = document.getElementById('cidade');
+  const estado = document.getElementById('estado');
+
+  function atualizarEndereco() {
+    const modalidadeSelecionada = document.querySelector(
+      'input[name="modalidade"]:checked'
+    );
+
+    const modalidade = modalidadeSelecionada
+      ? modalidadeSelecionada.value
+      : 'online';
+
+    const exigeEndereco =
+      modalidade === 'presencial' || modalidade === 'ambos';
+
+    endereco.required = exigeEndereco;
+    cidade.required = exigeEndereco;
+    estado.required = exigeEndereco;
+
+    endereco.placeholder = exigeEndereco
+      ? 'Informe o endereço completo de atendimento'
+      : 'Opcional para atendimento exclusivamente online';
+  }
+
+  modalidadeInputs.forEach(input => {
+    input.addEventListener('change', atualizarEndereco);
+  });
+
+  atualizarEndereco();
+
+  document.getElementById('nome').addEventListener('input', () => {
+    const nome = document.getElementById('nome').value.trim();
+    const exibicao = document.getElementById('nomeExibicao');
+
+    if (!exibicao.dataset.editado) {
+      exibicao.value = nome;
+    }
+  });
+
+  document.getElementById('nomeExibicao')
+    .addEventListener('input', function() {
+      this.dataset.editado = 'true';
+    });
+
+  document.getElementById('slug').addEventListener('input', function() {
+    this.value = this.value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  });
+
+  function obterValor(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function mostrarErro(mensagem) {
+    alert(mensagem);
+  }
+
+  form.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const senha = obterValor('senha');
+    const confirmarSenha = obterValor('confirmarSenha');
+
+    if (senha !== confirmarSenha) {
+      mostrarErro('As senhas informadas não são iguais.');
+      document.getElementById('confirmarSenha').focus();
+      return;
+    }
+
+    const crp = obterValor('crp');
+
+    if (!/^[0-9]+$/.test(crp)) {
+      mostrarErro('Informe somente números no campo CRP.');
+      document.getElementById('crp').focus();
+      return;
+    }
+
+    const slug = obterValor('slug');
+
+    if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
+      mostrarErro('Informe um identificador público válido.');
+      document.getElementById('slug').focus();
+      return;
+    }
+
+    const modalidade = document.querySelector(
+      'input[name="modalidade"]:checked'
+    ).value;
+
+    const valorSessao = Number(obterValor('valor'));
+    const duracaoMinutos = Number(obterValor('duracao'));
+
+    if (!Number.isFinite(valorSessao) || valorSessao < 0) {
+      mostrarErro('Informe um valor de sessão válido.');
+      document.getElementById('valor').focus();
+      return;
+    }
+
+    if (!Number.isInteger(duracaoMinutos) || duracaoMinutos <= 0) {
+      mostrarErro('Informe uma duração de sessão válida.');
+      document.getElementById('duracao').focus();
+      return;
+    }
+
+    const aceite = document.getElementById('aceite').checked;
+
+    if (!aceite) {
+      mostrarErro('É necessário aceitar os Termos de Uso e a Política de Privacidade.');
+      return;
+    }
+
+    const idiomas = obterValor('idiomas') || 'pt-BR';
+    const publicoAtendido = obterValor('publico');
+
+    // Nomes correspondentes aos campos lidos pela trigger do Supabase.
+    const dadosCadastro = {
+      tipo: 'psicologo',
+      nome_completo: obterValor('nome'),
+      telefone: obterValor('telefone'),
+
+      crp_numero: crp,
+      crp_uf: obterValor('crpUf'),
+      nome_exibicao: obterValor('nomeExibicao'),
+      slug: slug,
+      titulo: obterValor('titulo'),
+      bio: obterValor('bio'),
+      abordagem: obterValor('abordagem'),
+      foto_url: obterValor('foto'),
+
+      valor_sessao: String(valorSessao),
+      duracao_minutos: String(duracaoMinutos),
+      modalidade: modalidade,
+      endereco_presencial: obterValor('endereco'),
+      cidade: obterValor('cidade'),
+      estado: obterValor('estado').toUpperCase(),
+      idiomas: idiomas,
+      publico_atendido: publicoAtendido,
+
+      aceitou_termos: true,
+      versao_termos: VERSAO_TERMOS,
+      aceitou_privacidade: true,
+      versao_privacidade: VERSAO_PRIVACIDADE
+    };
+
+    botaoEnviar.disabled = true;
+    botaoEnviar.textContent = 'Enviando cadastro...';
+    botaoEnviar.style.opacity = '0.7';
+    botaoEnviar.style.cursor = 'wait';
+
+    try {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: obterValor('email'),
+        password: senha,
+        options: {
+          data: dadosCadastro
+        }
+      });
+
+      if (error) throw error;
+
+      if (!data || !data.user) {
+        throw new Error('O Supabase não retornou os dados do cadastro.');
+      }
+
+      form.reset();
+      atualizarEndereco();
+
+      alert(
+        'Cadastro enviado com sucesso!\n\n' +
+        'Enviamos uma mensagem de confirmação para o e-mail informado. ' +
+        'Acesse sua caixa de entrada e confirme o endereço para concluir ' +
+        'a ativação da conta.\n\n' +
+        'Seu cadastro profissional ficará com status PENDENTE até a ' +
+        'verificação administrativa do CRP.'
+      );
+
+    } catch (error) {
+      console.error('Erro no cadastro profissional:', error);
+
+      let mensagem = error.message ||
+        'Não foi possível concluir o cadastro.';
+
+      if (
+        mensagem.toLowerCase().includes('duplicate key') ||
+        mensagem.toLowerCase().includes('already registered') ||
+        mensagem.toLowerCase().includes('already been registered')
+      ) {
+        mensagem = 'Este e-mail já possui cadastro ou o identificador público/CRP informado já está em uso. Verifique os dados e tente novamente.';
+      } else if (mensagem.toLowerCase().includes('slug')) {
+        mensagem = 'Este identificador público já está em uso. Escolha outro.';
+      } else if (mensagem.toLowerCase().includes('crp')) {
+        mensagem = 'Não foi possível registrar esse CRP. Verifique o número e a UF informados.';
+      } else if (mensagem.toLowerCase().includes('rate limit')) {
+        mensagem = 'O limite temporário de envio de e-mails foi atingido. Aguarde antes de tentar novamente.';
+      }
+
+      mostrarErro(
+        'Não foi possível realizar o cadastro.\n\n' + mensagem
+      );
+
+    } finally {
+      botaoEnviar.disabled = false;
+      botaoEnviar.textContent = textoOriginalBotao;
+      botaoEnviar.style.opacity = '';
+      botaoEnviar.style.cursor = '';
+    }
+  });
+</script>
+
+</body>
+</html>

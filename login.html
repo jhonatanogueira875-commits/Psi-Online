@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+
+  <title>Entrar | Psi Online</title>
+  <meta name="description" content="Acesse sua conta no Psi Online.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --border: #E6E5DE;
+      --danger: #A94442;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .header {
+      width: 100%;
+      padding: 22px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(41, 72, 61, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-symbol {
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+    }
+
+    .brand-name {
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.7px;
+    }
+
+    .brand-name span {
+      color: var(--green);
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--green);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 55px 20px 65px;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .intro-symbol {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Fraunces", serif;
+      font-size: 35px;
+    }
+
+    .intro h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(31px, 5vw, 39px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px;
+      box-shadow: 0 12px 40px rgba(31, 42, 36, 0.045);
+    }
+
+    .form-group {
+      margin-bottom: 21px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 49px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FEFEFC;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(63, 102, 89, 0.10);
+    }
+
+    .form-group input::placeholder {
+      color: #A2AAA4;
+    }
+
+    .password-input {
+      padding-right: 75px !important;
+    }
+
+    .show-password {
+      position: absolute;
+      top: 50%;
+      right: 13px;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .forgot-area {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -9px;
+      margin-bottom: 20px;
+    }
+
+    .forgot-link {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .forgot-link:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+
+    .forgot-link:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 51px;
+      border: none;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 5px;
+    }
+
+    .submit-button:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 17px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #FFF6E5;
+      color: #765A20;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .form-message.visible {
+      display: block;
+    }
+
+    .form-message.error {
+      background: #FCEDEC;
+      color: var(--danger);
+    }
+
+    .form-message.success {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 25px 0;
+      color: #929A94;
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .register-area {
+      text-align: center;
+    }
+
+    .register-area p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+
+    .register-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .register-button:hover {
+      background: var(--green-soft);
+    }
+
+    .account-types {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .account-types p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .account-types strong {
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .footer {
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid rgba(41, 72, 61, 0.08);
+    }
+
+    @media (max-width: 520px) {
+      .header {
+        padding: 17px 5%;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+
+      .back-link {
+        font-size: 12px;
+      }
+
+      main {
+        padding: 40px 16px 45px;
+      }
+
+      .login-card {
+        padding: 25px 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="brand" aria-label="Psi Online - página inicial">
+      <div class="brand-symbol">Ψ</div>
+      <div class="brand-name">Psi <span>Online</span></div>
+    </a>
+
+    <a href="index.html" class="back-link">
+      Voltar ao início
+    </a>
+  </header>
+
+  <main>
+    <div class="login-wrapper">
+
+      <section class="intro">
+        <div class="intro-symbol">Ψ</div>
+        <h1>Bem-vindo de volta</h1>
+        <p>Entre na sua conta para acessar o Psi Online.</p>
+      </section>
+
+      <section class="login-card">
+
+        <form id="loginForm">
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seuemail@exemplo.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="senha">Senha</label>
+
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="senha"
+                name="senha"
+                class="password-input"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+              >
+
+              <button
+                type="button"
+                class="show-password"
+                id="togglePassword"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+              >
+                Mostrar
+              </button>
+            </div>
+          </div>
+
+          <div class="forgot-area">
+            <button
+              type="button"
+              class="forgot-link"
+              id="forgotPassword"
+            >
+              Esqueci minha senha
+            </button>
+          </div>
+
+          <button type="submit" class="submit-button" id="loginButton">
+            Entrar
+          </button>
+
+          <div
+            class="form-message"
+            id="formMessage"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+        </form>
+
+        <div class="divider">AINDA NÃO TEM UMA CONTA?</div>
+
+        <div class="register-area">
+          <p>
+            Faça seu cadastro para começar a utilizar a plataforma.
+          </p>
+
+          <a href="cadastro.html" class="register-button">
+            Criar minha conta
+          </a>
+        </div>
+
+        <div class="account-types">
+          <p>
+            O Psi Online conecta <strong>pacientes</strong>,
+            <strong>psicólogos</strong> e <strong>empresas</strong>.
+            Cada perfil possui seu próprio ambiente de acesso.
+          </p>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Psi Online — Conectando pessoas, psicólogos e empresas.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://rysjconcystojvpfyncp.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+      "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const passwordInput = document.getElementById("senha");
+    const togglePassword = document.getElementById("togglePassword");
+    const loginForm = document.getElementById("loginForm");
+    const formMessage = document.getElementById("formMessage");
+    const loginButton = document.getElementById("loginButton");
+    const forgotPassword = document.getElementById("forgotPassword");
+    const emailInput = document.getElementById("email");
+
+    function mostrarMensagem(texto, tipo = "info") {
+      formMessage.textContent = texto;
+      formMessage.className = "form-message visible";
+
+      if (tipo === "erro") {
+        formMessage.classList.add("error");
+      }
+
+      if (tipo === "sucesso") {
+        formMessage.classList.add("success");
+      }
+    }
+
+    function limparMensagem() {
+      formMessage.textContent = "";
+      formMessage.className = "form-message";
+    }
+
+    function traduzirErroLogin(mensagem) {
+      const erro = (mensagem || "").toLowerCase();
+
+      if (
+        erro.includes("invalid login credentials") ||
+        erro.includes("invalid_credentials")
+      ) {
+        return "E-mail ou senha incorretos. Confira os dados e tente novamente.";
+      }
+
+      if (
+        erro.includes("email not confirmed") ||
+        erro.includes("email_not_confirmed")
+      ) {
+        return "Seu e-mail ainda não foi confirmado. Verifique sua caixa de entrada e o lixo eletrônico.";
+      }
+
+      if (erro.includes("too many requests")) {
+        return "Muitas tentativas foram realizadas. Aguarde alguns minutos antes de tentar novamente.";
+      }
+
+      return "Não foi possível entrar na conta. Tente novamente. Se o problema persistir, entre em contato com o suporte.";
+    }
+
+    // Mostrar ou ocultar a senha.
+    togglePassword.addEventListener("click", () => {
+      const showing = passwordInput.type === "text";
+
+      passwordInput.type = showing ? "password" : "text";
+      togglePassword.textContent = showing ? "Mostrar" : "Ocultar";
+
+      togglePassword.setAttribute("aria-pressed", String(!showing));
+
+      togglePassword.setAttribute(
+        "aria-label",
+        showing ? "Mostrar senha" : "Ocultar senha"
+      );
+    });
+
+    // Login.
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      limparMensagem();
+
+      const email = emailInput.value.trim().toLowerCase();
+      const senha = passwordInput.value;
+
+      if (!email || !senha) {
+        mostrarMensagem("Informe seu e-mail e sua senha.", "erro");
+        return;
+      }
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Verificando acesso...";
+
+      try {
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+            email,
+            password: senha
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        if (!data.user) {
+          throw new Error("Não foi possível identificar a conta.");
+        }
+
+        const usuario = data.user;
+
+        if (!usuario.email_confirmed_at) {
+          await supabaseClient.auth.signOut();
+
+          mostrarMensagem(
+            "Seu e-mail ainda não foi confirmado. Verifique sua caixa de entrada e o lixo eletrônico.",
+            "erro"
+          );
+          return;
+        }
+
+        const { data: perfil, error: erroPerfil } =
+          await supabaseClient
+            .from("perfis")
+            .select("tipo, nome_completo")
+            .eq("id", usuario.id)
+            .maybeSingle();
+
+        if (erroPerfil) {
+          throw erroPerfil;
+        }
+
+        if (!perfil) {
+          mostrarMensagem(
+            "Sua conta foi autenticada, mas não encontramos o perfil correspondente. Entre em contato com o suporte.",
+            "erro"
+          );
+          return;
+        }
+
+        if (perfil.tipo === "psicologo") {
+          const { data: psicologo, error: erroPsicologo } =
+            await supabaseClient
+              .from("psicologos")
+              .select("status, ativo")
+              .eq("id", usuario.id)
+              .maybeSingle();
+
+          if (erroPsicologo) {
+            throw erroPsicologo;
+          }
+
+          if (!psicologo) {
+            mostrarMensagem(
+              "Não encontramos seu registro profissional. Entre em contato com o suporte.",
+              "erro"
+            );
+            return;
+          }
+
+          if (psicologo.status === "pendente") {
+            mostrarMensagem(
+              "Olá, " + perfil.nome_completo +
+              "! Seu e-mail foi confirmado, mas seu cadastro profissional ainda está pendente de verificação do CRP. Você será informado quando a análise for concluída.",
+              "sucesso"
+            );
+            return;
+          }
+
+          if (psicologo.status === "rejeitado") {
+            mostrarMensagem(
+              "Seu cadastro profissional não foi aprovado. Entre em contato com o suporte para obter informações.",
+              "erro"
+            );
+            return;
+          }
+
+          if (
+            psicologo.status === "aprovado" &&
+            psicologo.ativo === true
+          ) {
+            window.location.href = "agenda-psicologo.html";
+            return;
+          }
+
+          mostrarMensagem(
+            "Seu cadastro profissional está temporariamente inativo. Entre em contato com o suporte.",
+            "erro"
+          );
+          return;
+        }
+
+                if (perfil.tipo === "paciente") {
+          window.location.href = "minhas-consultas.html";
+          return;
+        }
+
+        if (perfil.tipo === "empresa") {
+        }
+
+        if (perfil.tipo === "empresa") {
+          mostrarMensagem(
+            "Olá, " + perfil.nome_completo +
+            "! Sua autenticação foi realizada com sucesso. A área empresarial ainda está em construção.",
+            "sucesso"
+          );
+          return;
+        }
+
+        if (perfil.tipo === "admin") {
+          window.location.href = "admin.html";
+          return;
+        }
+
+        mostrarMensagem(
+          "O tipo de conta não foi reconhecido. Entre em contato com o suporte.",
+          "erro"
+        );
+
+      } catch (error) {
+        console.error("Erro no login:", error);
+
+        mostrarMensagem(
+          traduzirErroLogin(error.message),
+          "erro"
+        );
+
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Entrar";
+      }
+    });
+
+    // Recuperação de senha.
+    forgotPassword.addEventListener("click", async () => {
+      limparMensagem();
+
+      const email = emailInput.value.trim().toLowerCase();
+
+      if (!email) {
+        mostrarMensagem(
+          "Digite seu e-mail no campo acima para receber o link de recuperação.",
+          "erro"
+        );
+
+        emailInput.focus();
+        return;
+      }
+
+      if (!emailInput.checkValidity()) {
+        mostrarMensagem(
+          "Informe um endereço de e-mail válido.",
+          "erro"
+        );
+
+        emailInput.focus();
+        return;
+      }
+
+      forgotPassword.disabled = true;
+      forgotPassword.textContent = "Enviando...";
+
+      try {
+        const { error } =
+          await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo:
+              window.location.origin + "/redefinir-senha.html"
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        mostrarMensagem(
+          "Se o endereço informado estiver cadastrado, você receberá um e-mail com as instruções para redefinir sua senha. Verifique também o lixo eletrônico.",
+          "sucesso"
+        );
+
+      } catch (error) {
+        console.error("Erro ao solicitar recuperação:", error);
+
+        mostrarMensagem(
+          "Não foi possível solicitar a recuperação agora. Verifique sua conexão e tente novamente mais tarde.",
+          "erro"
+        );
+
+      } finally {
+        forgotPassword.disabled = false;
+        forgotPassword.textContent = "Esqueci minha senha";
+      }
+    });
+  </script>
+
+</body>
+</html>

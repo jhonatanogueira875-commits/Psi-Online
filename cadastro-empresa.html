@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Cadastro de Empresa | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --border: #E5E8E2;
+      --danger: #A33B35;
+      --shadow: 0 18px 55px rgba(31, 42, 36, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      width: 100%;
+      padding: 20px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(41, 72, 61, 0.08);
+      background: rgba(250, 247, 242, 0.94);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .brand-symbol {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-family: serif;
+      font-size: 25px;
+    }
+
+    .back-link {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      color: var(--green-dark);
+    }
+
+    main {
+      width: 100%;
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 55px 22px 75px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: var(--green-dark);
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 590px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section:last-of-type {
+      margin-bottom: 25px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-number {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    h2 {
+      font-family: "Fraunces", serif;
+      color: var(--green-dark);
+      font-size: 21px;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px 17px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .required {
+      color: var(--gold);
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 47px;
+      padding: 12px 13px;
+      border: 1px solid #DDE2DC;
+      border-radius: 9px;
+      background: #FFFEFC;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(63, 102, 89, 0.11);
+    }
+
+    input::placeholder {
+      color: #A1AAA3;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .notice {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      margin: 25px 0;
+      background: var(--green-soft);
+      border-radius: 11px;
+      color: var(--green-dark);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .notice-symbol {
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 20px 0;
+    }
+
+    .consent input {
+      width: 17px;
+      height: 17px;
+      min-height: auto;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .submit-button:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .login-link {
+      margin-top: 23px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .login-link a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 20px 30px;
+    }
+
+    @media (max-width: 620px) {
+      .topbar {
+        padding: 17px 5%;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .form-card {
+        padding: 25px 19px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      main {
+        padding-top: 38px;
+      }
+
+      .back-link {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="Psi Online - Página inicial">
+      <span class="brand-symbol">Ψ</span>
+      <span>Psi Online</span>
+    </a>
+
+    <a href="cadastro.html" class="back-link">← Voltar</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Cadastro empresarial</div>
+      <h1>Conecte sua empresa à Psi Online</h1>
+      <p>
+        Cadastre sua organização para conhecer profissionais de Psicologia
+        e acessar serviços especializados voltados às necessidades da sua empresa.
+      </p>
+    </section>
+
+    <div class="form-card">
+
+      <form id="formCadastroEmpresa" novalidate>
+
+        <!-- DADOS DA EMPRESA -->
+        <section class="section">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <h2>Dados da empresa</h2>
+          </div>
+
+          <div class="grid">
+
+            <div class="field full">
+              <label for="razao_social">
+                Razão social <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="razao_social"
+                name="razao_social"
+                placeholder="Razão social registrada no CNPJ"
+                autocomplete="organization"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="nome_fantasia">Nome fantasia</label>
+              <input
+                type="text"
+                id="nome_fantasia"
+                name="nome_fantasia"
+                placeholder="Nome comercial da empresa"
+              >
+            </div>
+
+            <div class="field">
+              <label for="cnpj">
+                CNPJ <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="cnpj"
+                name="cnpj"
+                placeholder="Somente os 14 números"
+                inputmode="numeric"
+                maxlength="14"
+                autocomplete="off"
+                required
+              >
+              <span class="hint">Informe os 14 dígitos, sem pontos, barras ou traços.</span>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- RESPONSÁVEL -->
+        <section class="section">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <h2>Responsável pela empresa</h2>
+          </div>
+
+          <div class="grid">
+
+            <div class="field">
+              <label for="responsavel_nome">
+                Nome completo <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="responsavel_nome"
+                name="responsavel_nome"
+                placeholder="Nome do responsável"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="responsavel_cargo">Cargo ou função</label>
+              <input
+                type="text"
+                id="responsavel_cargo"
+                name="responsavel_cargo"
+                placeholder="Ex.: Diretor, RH, Sócio"
+              >
+            </div>
+
+            <div class="field">
+              <label for="telefone">
+                Telefone <span class="required">*</span>
+              </label>
+              <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                placeholder="(00) 00000-0000"
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="email_contato">E-mail de contato</label>
+              <input
+                type="email"
+                id="email_contato"
+                name="email_contato"
+                placeholder="contato@empresa.com.br"
+                autocomplete="email"
+              >
+            </div>
+
+          </div>
+        </section>
+
+        <!-- LOCALIZAÇÃO -->
+        <section class="section">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <h2>Localização</h2>
+          </div>
+
+          <div class="grid">
+
+            <div class="field full">
+              <label for="endereco">Endereço</label>
+              <input
+                type="text"
+                id="endereco"
+                name="endereco"
+                placeholder="Rua, número, complemento e bairro"
+                autocomplete="street-address"
+              >
+            </div>
+
+            <div class="field">
+              <label for="cidade">Cidade</label>
+              <input
+                type="text"
+                id="cidade"
+                name="cidade"
+                placeholder="Cidade"
+                autocomplete="address-level2"
+              >
+            </div>
+
+            <div class="field">
+              <label for="estado">Estado</label>
+              <select id="estado" name="estado">
+                <option value="">Selecione</option>
+                <option value="AC">Acre</option>
+                <option value="AL">Alagoas</option>
+                <option value="AP">Amapá</option>
+                <option value="AM">Amazonas</option>
+                <option value="BA">Bahia</option>
+                <option value="CE">Ceará</option>
+                <option value="DF">Distrito Federal</option>
+                <option value="ES">Espírito Santo</option>
+                <option value="GO">Goiás</option>
+                <option value="MA">Maranhão</option>
+                <option value="MT">Mato Grosso</option>
+                <option value="MS">Mato Grosso do Sul</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="PA">Pará</option>
+                <option value="PB">Paraíba</option>
+                <option value="PR">Paraná</option>
+                <option value="PE">Pernambuco</option>
+                <option value="PI">Piauí</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="RN">Rio Grande do Norte</option>
+                <option value="RS">Rio Grande do Sul</option>
+                <option value="RO">Rondônia</option>
+                <option value="RR">Roraima</option>
+                <option value="SC">Santa Catarina</option>
+                <option value="SP">São Paulo</option>
+                <option value="SE">Sergipe</option>
+                <option value="TO">Tocantins</option>
+              </select>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ACESSO -->
+        <section class="section">
+          <div class="section-heading">
+            <span class="section-number">04</span>
+            <h2>Dados de acesso</h2>
+          </div>
+
+          <div class="grid">
+
+            <div class="field full">
+              <label for="email_acesso">
+                E-mail de acesso <span class="required">*</span>
+              </label>
+              <input
+                type="email"
+                id="email_acesso"
+                name="email_acesso"
+                placeholder="seuemail@empresa.com.br"
+                autocomplete="username"
+                required
+              >
+              <span class="hint">
+                Este será o e-mail utilizado para entrar na plataforma.
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="senha">
+                Senha <span class="required">*</span>
+              </label>
+              <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Mínimo de 8 caracteres"
+                minlength="8"
+                autocomplete="new-password"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="confirmar_senha">
+                Confirmar senha <span class="required">*</span>
+              </label>
+              <input
+                type="password"
+                id="confirmar_senha"
+                name="confirmar_senha"
+                placeholder="Digite a senha novamente"
+                minlength="8"
+                autocomplete="new-password"
+                required
+              >
+            </div>
+
+          </div>
+        </section>
+
+        <div class="notice">
+          <span class="notice-symbol">ⓘ</span>
+          <div>
+            <strong>Sobre o cadastro empresarial</strong><br>
+            Os dados serão utilizados para identificar sua organização
+            na Psi Online. O acesso permitirá utilizar os recursos
+            empresariais disponibilizados pela plataforma.
+          </div>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="aceite" required>
+          <span>
+            Declaro que as informações fornecidas são verdadeiras
+            e que estou autorizado(a) a realizar o cadastro em nome da empresa.
+          </span>
+        </label>
+
+        <button type="submit" class="submit-button">
+          Criar cadastro empresarial
+        </button>
+
+      </form>
+
+      <div class="login-link">
+        Já possui uma conta?
+        <a href="login.html">Entrar na plataforma</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    Psi Online · Conectando pessoas, profissionais e organizações.
+  </footer>
+
+  <script>
+    const form = document.getElementById("formCadastroEmpresa");
+    const cnpjInput = document.getElementById("cnpj");
+    const senhaInput = document.getElementById("senha");
+    const confirmarSenhaInput = document.getElementById("confirmar_senha");
+
+    // Mantém o CNPJ com apenas números.
+    cnpjInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 14);
+    });
+
+    // Mantém o telefone em formato numérico para facilitar a integração.
+    document.getElementById("telefone").addEventListener("input", function () {
+      let numeros = this.value.replace(/\D/g, "").slice(0, 11);
+
+      if (numeros.length > 10) {
+        this.value = numeros.replace(
+          /^(\d{2})(\d{5})(\d{4})$/,
+          "($1) $2-$3"
+        );
+      } else if (numeros.length > 6) {
+        this.value = numeros.replace(
+          /^(\d{2})(\d{4})(\d{0,4})$/,
+          "($1) $2-$3"
+        );
+      } else if (numeros.length > 2) {
+        this.value = numeros.replace(
+          /^(\d{2})(\d{0,5})$/,
+          "($1) $2"
+        );
+      } else {
+        this.value = numeros;
+      }
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      if (cnpjInput.value.length !== 14) {
+        alert("Informe um CNPJ com exatamente 14 números.");
+        cnpjInput.focus();
+        return;
+      }
+
+      if (senhaInput.value.length < 8) {
+        alert("A senha deve ter pelo menos 8 caracteres.");
+        senhaInput.focus();
+        return;
+      }
+
+      if (senhaInput.value !== confirmarSenhaInput.value) {
+        alert("As senhas informadas não são iguais.");
+        confirmarSenhaInput.focus();
+        return;
+      }
+
+      alert(
+        "A estrutura visual do cadastro está pronta. " +
+        "A conexão com o Supabase será implementada na próxima etapa."
+      );
+    });
+  </script>
+
+</body>
+</html>
