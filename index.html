@@ -528,7 +528,11 @@
       .container { width: min(100% - 32px, 540px); }
       .nav { min-height: 70px; }
       .nav-links { display: none; }
-      .nav-actions .button-outline { display: none; }
+
+      .nav-actions .button-outline#login-link {
+        display: none;
+      }
+
       .brand-name { font-size: 22px; }
       .hero { padding: 54px 0 42px; }
       .hero-grid { grid-template-columns: 1fr; }
@@ -569,8 +573,17 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="button button-outline" href="login.html">Entrar</a>
-        <a class="button button-primary" href="#psicologos">Encontrar psicólogo</a>
+        <a class="button button-outline" href="minhas-consultas.html" id="my-area-link" style="display:none;">
+          Minha área
+        </a>
+
+        <a class="button button-outline" href="login.html" id="login-link">
+          Entrar
+        </a>
+
+        <a class="button button-primary" href="#psicologos">
+          Encontrar psicólogo
+        </a>
       </div>
     </div>
   </header>
@@ -648,7 +661,6 @@
       </div>
     </section>
 
-    <!-- Explicação dos caminhos de cada público da plataforma -->
     <section class="how-section" id="como-funciona">
       <div class="container">
         <div class="section-heading">
@@ -693,7 +705,6 @@
       </div>
     </section>
 
-    <!-- Soluções e serviços destinados às empresas -->
     <section class="business-section" id="empresas">
       <div class="container">
         <div class="section-heading">
@@ -797,23 +808,64 @@
     </div>
   </footer>
 
-  <!--
-    CONFIGURAÇÃO NECESSÁRIA:
-    Preencha SUPABASE_URL e SUPABASE_ANON_KEY com os dados públicos do projeto.
-    Use somente a chave anon/publishable. Nunca coloque a service_role nesta página.
-  -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = "https://rysjconcystojvpfyncp.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
+
+const SUPABASE_ANON_KEY =
+  "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
 
     const listElement = document.getElementById("psychologist-list");
     const countElement = document.getElementById("results-count");
     const specialtySelect = document.getElementById("search-specialty");
     const searchForm = document.getElementById("search-form");
 
-    let supabaseClient = null;
+    let supabaseClient = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     let professionals = [];
+
+    async function configureAreaNavigation() {
+      const myAreaLink = document.getElementById("my-area-link");
+      const loginLink = document.getElementById("login-link");
+
+      if (!supabaseClient) return;
+
+      try {
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
+
+        if (error || !user) return;
+
+        const { data: perfil, error: perfilError } = await supabaseClient
+          .from("perfis")
+          .select("tipo")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (perfilError || !perfil) {
+          console.error("Não foi possível identificar o perfil:", perfilError);
+          return;
+        }
+
+        let destino = "";
+
+        if (perfil.tipo === "paciente") {
+          destino = "minhas-consultas.html";
+        } else if (perfil.tipo === "psicologo") {
+          destino = "painel-psicologo.html";
+        }
+
+        if (!destino) return;
+
+        myAreaLink.href = destino;
+        myAreaLink.style.display = "inline-flex";
+        loginLink.style.display = "none";
+
+      } catch (error) {
+        console.error("Erro ao verificar sessão:", error);
+      }
+    }
 
     function normalize(value) {
       return String(value ?? "")
@@ -963,7 +1015,7 @@
 
     async function loadProfessionals() {
       if (
-        !window.supabase ||
+        !supabaseClient ||
         SUPABASE_URL.startsWith("COLE_AQUI") ||
         SUPABASE_ANON_KEY.startsWith("COLE_AQUI")
       ) {
@@ -976,15 +1028,13 @@
         return;
       }
 
-      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
       const { data, error } = await supabaseClient
         .from("psicologos_publicos")
         .select("id, slug, nome_exibicao, foto_url, titulo, bio, abordagem, valor_sessao, duracao_minutos, modalidade, cidade, estado, especialidades")
         .order("nome_exibicao", { ascending: true });
 
       if (error) {
-        console.error("Erro ao carregar psicólogos:", error);
+        console.error("Erro ao carregar psicólogos:", JSON.stringify(error, null, 2));
         listElement.innerHTML = `
           <div class="empty-state">
             Não foi possível carregar os profissionais neste momento.<br>
@@ -1008,6 +1058,7 @@
     document.getElementById("search-name").addEventListener("input", applyFilters);
     document.getElementById("search-city").addEventListener("input", applyFilters);
 
+    configureAreaNavigation();
     loadProfessionals();
   </script>
 </body>

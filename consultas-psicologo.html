@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Consultas profissionais Psi Online.">
+  <title>Consultas | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --background: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2A24;
+      --muted: #69736D;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --border: #E8E5DE;
+      --red: #A84B45;
+      --red-soft: #F8EAE8;
+      --blue-soft: #E6EDF9;
+      --shadow: 0 8px 25px rgba(31,42,36,.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      min-height: 100vh;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: white;
+      border-right: 1px solid var(--border);
+      padding: 25px 15px;
+    }
+
+    .brand {
+      font: 700 27px "Fraunces", serif;
+      color: var(--green-dark);
+      margin-bottom: 38px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .navigation {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-item {
+      display: block;
+      padding: 12px 10px;
+      margin-bottom: 7px;
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .nav-item.active {
+      background: var(--green-soft);
+      font-weight: 600;
+    }
+
+    .nav-item.disabled {
+      color: #A5AAA6;
+      cursor: default;
+    }
+
+    .logout {
+      margin-top: 35px;
+      padding: 11px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    main {
+      padding: 32px;
+      min-width: 0;
+      max-width: 1250px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Fraunces", serif;
+      color: var(--green-dark);
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    .professional-name {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .profile-status {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 20px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 21px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      margin-bottom: 17px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 17px;
+    }
+
+    .section-header .section-title {
+      margin-bottom: 0;
+    }
+
+    .appointment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .appointment {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FBFAF7;
+    }
+
+    .appointment-information {
+      min-width: 0;
+    }
+
+    .appointment-patient {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    .appointment-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .appointment-details {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .appointment-status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: var(--blue-soft);
+      color: #36547E;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .appointment-status.confirmado,
+    .appointment-status.realizado {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .appointment-status.cancelado {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .loading, .empty-state {
+      text-align: center;
+      padding: 30px 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.error {
+      display: block;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .button {
+      background: var(--green);
+      color: white;
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      padding: 10px 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--green-dark);
+    }
+
+    .button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .button.secondary {
+      color: var(--green-dark);
+      background: white;
+      border-color: var(--border);
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        padding: 13px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        margin-bottom: 12px;
+        font-size: 23px;
+      }
+
+      .navigation {
+        flex-direction: row;
+        gap: 5px;
+        overflow-x: auto;
+      }
+
+      .nav-item {
+        white-space: nowrap;
+        margin: 0;
+        padding: 9px;
+      }
+
+      .logout {
+        margin-top: 10px;
+        width: auto;
+      }
+
+      main {
+        padding: 20px 12px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .appointment {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside>
+    <div class="brand">Psi <span>Online</span></div>
+
+    <nav class="navigation">
+      <a class="nav-item" href="painel-psicologo.html">Painel</a>
+      <a class="nav-item" href="agenda-psicologo.html">Agenda</a>
+      <a class="nav-item active" href="consultas-psicologo.html">Consultas</a>
+      <a class="nav-item" href="perfil-psicologo.html">Meu perfil</a>
+      <a class="nav-item" href="financeiro-psicologo.html">Financeiro</a>
+    </nav>
+
+    <button class="logout" id="logout-button">Sair da conta</button>
+  </aside>
+
+  <main>
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Área profissional</div>
+        <h1>Consultas</h1>
+        <div class="professional-name" id="professional-name">
+          Carregando profissional...
+        </div>
+      </div>
+
+      <span class="profile-status">Perfil profissional</span>
+    </header>
+
+    <section class="welcome">
+      <h2>Suas consultas</h2>
+      <p>
+        Acompanhe suas próximas consultas e consulte o histórico de atendimentos.
+      </p>
+    </section>
+
+    <div id="page-message" class="message"></div>
+
+    <section class="panel">
+
+      <div class="section-header">
+        <h2 class="section-title">Próximas consultas</h2>
+        <button class="button secondary" id="refresh-button">
+          Atualizar
+        </button>
+      </div>
+
+      <div id="upcoming-loading" class="loading">
+        Carregando próximas consultas...
+      </div>
+
+      <div
+        id="upcoming-list"
+        class="appointment-list"
+        hidden
+      ></div>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="section-header">
+        <h2 class="section-title">Histórico</h2>
+      </div>
+
+      <div id="history-loading" class="loading">
+        Carregando histórico...
+      </div>
+
+      <div
+        id="history-list"
+        class="appointment-list"
+        hidden
+      ></div>
+
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://rysjconcystojvpfyncp.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  let currentUser = null;
+
+  const $ = id => document.getElementById(id);
+
+  function formatDate(value) {
+    return new Date(value).toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+  function formatTime(value) {
+    return new Date(value).toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function modalityLabel(modality) {
+    return modality === "presencial" ? "Presencial" : "Online";
+  }
+
+  function statusLabel(status) {
+    const labels = {
+      reservado: "Aguardando pagamento",
+      confirmado: "Consulta confirmada",
+      realizado: "Atendimento realizado",
+      cancelado: "Consulta cancelada"
+    };
+
+    return labels[status] || status;
+  }
+
+  function showError(message) {
+    const element = $("page-message");
+    element.textContent = message;
+    element.className = "message error";
+  }
+
+  function showEmpty(container, message) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = message;
+    container.appendChild(empty);
+  }
+
+  async function initialize() {
+    const {
+      data: { session },
+      error
+    } = await supabaseClient.auth.getSession();
+
+    if (error || !session) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    currentUser = session.user;
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("perfis")
+        .select("tipo")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.tipo !== "psicologo") {
+      showError("Esta área é exclusiva para profissionais cadastrados.");
+      setLoadingMessages("Acesso não autorizado.");
+      return;
+    }
+
+    const { data: professional, error: professionalError } =
+      await supabaseClient
+        .from("psicologos")
+        .select(`
+          id,
+          nome_exibicao,
+          status,
+          ativo
+        `)
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (professionalError || !professional) {
+      showError("Não foi possível localizar seu cadastro profissional.");
+      setLoadingMessages("Cadastro profissional não localizado.");
+      return;
+    }
+
+    if (professional.status !== "aprovado" || !professional.ativo) {
+      showError(
+        "Seu perfil profissional precisa estar aprovado e ativo para acessar esta área."
+      );
+      setLoadingMessages("Área profissional indisponível.");
+      return;
+    }
+
+    $("professional-name").textContent =
+      professional.nome_exibicao || "Profissional";
+
+    await loadAppointments();
+  }
+
+  function setLoadingMessages(message) {
+    $("upcoming-loading").textContent = message;
+    $("history-loading").textContent = message;
+  }
+
+  async function loadAppointments() {
+    $("refresh-button").disabled = true;
+
+    $("upcoming-loading").hidden = false;
+    $("history-loading").hidden = false;
+
+    $("upcoming-loading").textContent = "Carregando próximas consultas...";
+    $("history-loading").textContent = "Carregando histórico...";
+
+    $("upcoming-list").hidden = true;
+    $("history-list").hidden = true;
+
+    const { data: appointments, error } = await supabaseClient
+      .from("agendamentos")
+      .select(`
+        id,
+        paciente_id,
+        inicio,
+        fim,
+        status,
+        modalidade
+      `)
+      .eq("psicologo_id", currentUser.id)
+      .order("inicio", { ascending: false });
+
+    if (error) {
+      console.error("Erro ao carregar consultas:", error);
+
+      showError(
+        "Não foi possível carregar suas consultas. Verifique sua conexão e tente novamente."
+      );
+
+      $("upcoming-loading").textContent =
+        "Não foi possível carregar as próximas consultas.";
+
+      $("history-loading").textContent =
+        "Não foi possível carregar o histórico.";
+
+      $("refresh-button").disabled = false;
+      return;
+    }
+
+    const patientIds = [
+      ...new Set(
+        (appointments || [])
+          .filter(item => item.paciente_id && item.status !== "livre")
+          .map(item => item.paciente_id)
+      )
+    ];
+
+    let patientNames = {};
+
+    if (patientIds.length > 0) {
+      const { data: patients, error: patientsError } =
+        await supabaseClient
+          .from("perfis")
+          .select("id, nome_completo")
+          .in("id", patientIds);
+
+      if (patientsError) {
+        console.error("Erro ao carregar pacientes:", patientsError);
+
+        showError(
+          "Não foi possível carregar os nomes dos pacientes. Verifique as permissões de leitura dos perfis."
+        );
+
+        $("upcoming-loading").textContent =
+          "Não foi possível carregar os dados dos pacientes.";
+
+        $("history-loading").textContent =
+          "Não foi possível carregar os dados dos pacientes.";
+
+        $("refresh-button").disabled = false;
+        return;
+      }
+
+      (patients || []).forEach(patient => {
+        patientNames[patient.id] =
+          patient.nome_completo || "Paciente";
+      });
+    }
+
+    const now = new Date();
+
+    const validAppointments = (appointments || []).filter(
+      item => item.status !== "livre" && item.paciente_id
+    );
+
+    const upcoming = validAppointments.filter(item => {
+      const start = new Date(item.inicio);
+
+      return (
+        start >= now &&
+        ["reservado", "confirmado"].includes(item.status)
+      );
+    });
+
+    const history = validAppointments.filter(item => {
+      const end = new Date(item.fim);
+
+      return (
+        ["realizado", "cancelado"].includes(item.status) ||
+        (
+          end < now &&
+          ["reservado", "confirmado"].includes(item.status)
+        )
+      );
+    });
+
+    upcoming.sort(
+      (a, b) => new Date(a.inicio) - new Date(b.inicio)
+    );
+
+    history.sort(
+      (a, b) => new Date(b.inicio) - new Date(a.inicio)
+    );
+
+    renderAppointments(
+      upcoming,
+      patientNames,
+      "upcoming-list",
+      "upcoming-loading",
+      "Você não possui próximas consultas agendadas."
+    );
+
+    renderAppointments(
+      history,
+      patientNames,
+      "history-list",
+      "history-loading",
+      "Você ainda não possui consultas no histórico."
+    );
+
+    $("refresh-button").disabled = false;
+  }
+
+  function renderAppointments(
+    appointments,
+    patientNames,
+    listId,
+    loadingId,
+    emptyMessage
+  ) {
+    const loading = $(loadingId);
+    const container = $(listId);
+
+    container.replaceChildren();
+
+    loading.hidden = true;
+    container.hidden = false;
+
+    if (appointments.length === 0) {
+      showEmpty(container, emptyMessage);
+      return;
+    }
+
+    appointments.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "appointment";
+
+      const information = document.createElement("div");
+      information.className = "appointment-information";
+
+      const patient = document.createElement("div");
+      patient.className = "appointment-patient";
+      patient.textContent =
+        patientNames[item.paciente_id] || "Paciente";
+
+      const date = document.createElement("div");
+      date.className = "appointment-date";
+      date.textContent = formatDate(item.inicio);
+
+      const details = document.createElement("div");
+      details.className = "appointment-details";
+      details.textContent =
+        `${formatTime(item.inicio)} – ${formatTime(item.fim)} · ${modalityLabel(item.modalidade)}`;
+
+      information.append(patient, date, details);
+
+      const status = document.createElement("span");
+      status.className = `appointment-status ${item.status}`;
+      status.textContent = statusLabel(item.status);
+
+      card.append(information, status);
+      container.appendChild(card);
+    });
+  }
+
+  $("refresh-button").addEventListener("click", loadAppointments);
+
+  $("logout-button").addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      showError("Não foi possível sair da conta.");
+      return;
+    }
+
+    window.location.href = "login.html";
+  });
+
+  initialize();
+</script>
+
+</body>
+</html>

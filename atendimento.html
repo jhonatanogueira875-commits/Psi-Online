@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Atendimento online Psi Online.">
+
+  <title>Atendimento | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --text: #1F2A24;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --muted: #69736D;
+      --white: #FFFFFF;
+      --border: #E6E4DC;
+      --danger: #A94442;
+      --shadow: 0 8px 30px rgba(31, 42, 36, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 19px 6%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .brand-symbol {
+      width: 39px;
+      height: 39px;
+      background: var(--green-dark);
+      color: var(--gold);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 19px;
+    }
+
+    .brand-name {
+      font-family: "Fraunces", serif;
+      font-size: 23px;
+      color: var(--green-dark);
+    }
+
+    main {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 65px 22px;
+      flex: 1;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .appointment {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 22px;
+      margin-top: 28px;
+      display: none;
+    }
+
+    .appointment h2 {
+      font-family: "Fraunces", serif;
+      font-size: 21px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .appointment-info {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .appointment-info strong {
+      color: var(--text);
+    }
+
+    .status {
+      margin-top: 25px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status.error {
+      background: #F8E9E7;
+      color: var(--danger);
+    }
+
+    .status.warning {
+      background: #F7F0DE;
+      color: #795C20;
+    }
+
+    .status.loading {
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .loading-indicator {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--border);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 35px 16px;
+      }
+
+      .card {
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-symbol">P</div>
+      <div class="brand-name">Psi Online</div>
+    </div>
+  </header>
+
+  <main>
+
+    <a href="javascript:history.back()" class="back-link">
+      ← Voltar
+    </a>
+
+    <section class="card">
+
+      <div class="eyebrow">Atendimento online</div>
+
+      <h1>Sua consulta</h1>
+
+      <p class="description">
+        Estamos verificando sua identificação e as informações
+        do agendamento para liberar o acesso ao atendimento.
+      </p>
+
+      <div class="appointment" id="appointment">
+        <h2>Informações da consulta</h2>
+
+        <div class="appointment-info">
+          <div>
+            <strong>Data:</strong>
+            <span id="appointment-date">—</span>
+          </div>
+
+          <div>
+            <strong>Horário:</strong>
+            <span id="appointment-time">—</span>
+          </div>
+
+          <div>
+            <strong>Modalidade:</strong>
+            <span id="appointment-modality">—</span>
+          </div>
+
+          <div>
+            <strong>Status:</strong>
+            <span id="appointment-status">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-status" class="status loading" role="status">
+        <span class="loading-indicator"></span>
+        Verificando acesso ao atendimento...
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Psi Online · Plataforma de atendimento psicológico
+  </footer>
+
+</div>
+
+<script>
+  // CONFIGURAÇÃO SUPABASE
+
+  const SUPABASE_URL =
+    "https://rysjconcystojvpfyncp.supabase.co";
+
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVR1";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+console.log("Origem:", window.location.origin);
+console.log(
+  "Chave de armazenamento:",
+  Object.keys(localStorage).filter(
+    key => key.includes("auth-token")
+  )
+);
+
+  // ELEMENTOS DA PÁGINA
+
+  const pageStatus = document.getElementById("page-status");
+  const appointmentBox = document.getElementById("appointment");
+
+
+  // MENSAGENS
+
+  function showMessage(message, type = "loading") {
+    pageStatus.className = "status " + type;
+    pageStatus.textContent = message;
+  }
+
+
+  function formatDate(value) {
+    return new Date(value).toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+
+  function formatTime(value) {
+    return new Date(value).toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+
+  function showAppointment(appointment) {
+    document.getElementById("appointment-date").textContent =
+      formatDate(appointment.inicio);
+
+    document.getElementById("appointment-time").textContent =
+      formatTime(appointment.inicio) +
+      " às " +
+      formatTime(appointment.fim);
+
+    document.getElementById("appointment-modality").textContent =
+      "Online";
+
+    document.getElementById("appointment-status").textContent =
+      "Confirmado";
+
+    appointmentBox.style.display = "block";
+  }
+
+
+  // AUTENTICAÇÃO E AUTORIZAÇÃO
+
+  async function initialize() {
+
+    try {
+
+      // 1. IDENTIFICAR O AGENDAMENTO
+
+      const params = new URLSearchParams(window.location.search);
+
+      const appointmentId = params.get("agendamento");
+
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+      if (!appointmentId || !uuidPattern.test(appointmentId)) {
+        showMessage(
+          "Identificador do agendamento inválido ou não informado.",
+          "error"
+        );
+        return;
+      }
+
+
+      
+// 2. VERIFICAR USUÁRIO AUTENTICADO
+
+const {
+  data: sessionData,
+  error: sessionError
+} = await supabaseClient.auth.getSession();
+
+console.log("Diagnóstico da sessão:", {
+  sessionEncontrada: !!sessionData?.session,
+  erroSessao: sessionError?.message || null
+});
+
+const {
+  data: userData,
+  error: authError
+} = await supabaseClient.auth.getUser();
+
+const user = userData?.user;
+
+console.log("Diagnóstico do usuário:", {
+  usuarioEncontrado: !!user,
+  usuarioId: user?.id || null,
+  erroAutenticacao: authError?.message || null
+});
+
+if (authError || !user) {
+  showMessage(
+    "Não foi possível reconhecer sua autenticação. Sessão encontrada: " +
+    (!!sessionData?.session ? "Sim" : "Não") +
+    ". Erro: " +
+    (authError?.message || sessionError?.message || "Usuário não identificado."),
+    "error"
+  );
+  return;
+}
+
+
+
+      // 3. CONSULTAR TIPO DE PERFIL
+
+      const {
+        data: profile,
+        error: profileError
+      } = await supabaseClient
+        .from("perfis")
+        .select("tipo")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profileError) {
+        console.error("Erro ao consultar perfil:", profileError);
+
+        showMessage(
+          "Não foi possível verificar seu perfil.",
+          "error"
+        );
+        return;
+      }
+
+      if (
+        !profile ||
+        !["paciente", "psicologo"].includes(profile.tipo)
+      ) {
+        showMessage(
+          "Seu perfil não possui autorização para acessar atendimentos.",
+          "error"
+        );
+        return;
+      }
+
+
+      // 4. VALIDAR AUTORIZAÇÃO NO SUPABASE
+
+      const {
+        data: authorized,
+        error: authorizationError
+      } = await supabaseClient.rpc(
+        "validar_acesso_atendimento",
+        {
+          p_agendamento_id: appointmentId
+        }
+      );
+
+      if (authorizationError) {
+        console.error(
+          "Erro ao validar atendimento:",
+          authorizationError
+        );
+
+        showMessage(
+          "Não foi possível validar seu acesso ao atendimento.",
+          "error"
+        );
+        return;
+      }
+
+      if (authorized !== true) {
+        showMessage(
+          "Você não possui autorização para acessar esta consulta. Verifique se o agendamento está confirmado e vinculado à sua conta.",
+          "error"
+        );
+        return;
+      }
+
+
+      // 5. CONSULTAR DADOS DO AGENDAMENTO
+
+      const {
+        data: appointment,
+        error: appointmentError
+      } = await supabaseClient
+        .from("agendamentos")
+        .select(`
+          id,
+          paciente_id,
+          psicologo_id,
+          inicio,
+          fim,
+          modalidade,
+          status
+        `)
+        .eq("id", appointmentId)
+        .maybeSingle();
+
+      if (appointmentError || !appointment) {
+        console.error(
+          "Erro ao consultar agendamento:",
+          appointmentError
+        );
+
+        showMessage(
+          "Não foi possível localizar os dados da consulta.",
+          "error"
+        );
+        return;
+      }
+
+
+      // 6. CONFIRMAR VÍNCULO DO USUÁRIO
+
+      const isPatient =
+        profile.tipo === "paciente" &&
+        appointment.paciente_id === user.id;
+
+      const isPsychologist =
+        profile.tipo === "psicologo" &&
+        appointment.psicologo_id === user.id;
+
+      if (!isPatient && !isPsychologist) {
+        showMessage(
+          "Sua conta não corresponde aos participantes deste agendamento.",
+          "error"
+        );
+        return;
+      }
+
+
+      // 7. VALIDAR MODALIDADE E STATUS
+
+      if (
+        appointment.status !== "confirmado" ||
+        appointment.modalidade !== "online"
+      ) {
+        showMessage(
+          "Este agendamento não está disponível para atendimento online.",
+          "error"
+        );
+        return;
+      }
+
+
+      // 8. EXIBIR INFORMAÇÕES DA CONSULTA
+
+      showAppointment(appointment);
+
+
+      // 9. CONTROLAR JANELA DE ACESSO
+
+      const now = Date.now();
+
+      const appointmentStart =
+        new Date(appointment.inicio).getTime();
+
+      const appointmentEnd =
+        new Date(appointment.fim).getTime();
+
+      const allowedStart =
+        appointmentStart - (10 * 60 * 1000);
+
+      if (now < allowedStart) {
+        const minutesRemaining = Math.ceil(
+          (allowedStart - now) / 60000
+        );
+
+        showMessage(
+          "Seu acesso foi validado. A entrada será liberada 10 minutos antes do início da consulta. Aguarde aproximadamente " +
+          minutesRemaining +
+          " minuto(s).",
+          "warning"
+        );
+
+        return;
+      }
+
+      if (now > appointmentEnd) {
+        showMessage(
+          "O horário desta consulta já foi encerrado.",
+          "warning"
+        );
+
+        return;
+      }
+
+
+      // 10. ACESSO VALIDADO
+
+      showMessage(
+        "Sua identidade e seu vínculo com a consulta foram confirmados. A autorização está válida. A sala de vídeo será disponibilizada nesta página após a configuração da integração Jitsi.",
+        "success"
+      );
+
+    } catch (error) {
+
+      console.error("Erro ao inicializar atendimento:", error);
+
+      showMessage(
+        "Ocorreu um erro inesperado ao verificar o atendimento.",
+        "error"
+      );
+
+    }
+
+  }
+
+
+  // INICIALIZAÇÃO
+
+  initialize();
+
+</script>
+
+</body>
+</html>

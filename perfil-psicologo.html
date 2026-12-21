@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Meu perfil profissional Psi Online.">
+  <title>Meu perfil | Psi Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --background: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1F2A24;
+      --muted: #69736D;
+      --green: #3F6659;
+      --green-dark: #29483D;
+      --green-soft: #E4ECE6;
+      --gold: #C89B3C;
+      --border: #E8E5DE;
+      --red: #A84B45;
+      --red-soft: #F8EAE8;
+      --shadow: 0 8px 25px rgba(31,42,36,.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: white;
+      border-right: 1px solid var(--border);
+      padding: 25px 15px;
+    }
+
+    .brand {
+      font: 700 27px "Fraunces", serif;
+      color: var(--green-dark);
+      margin-bottom: 38px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .navigation {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-item {
+      display: block;
+      padding: 12px 10px;
+      margin-bottom: 7px;
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .nav-item.active {
+      background: var(--green-soft);
+      font-weight: 600;
+    }
+
+    .nav-item.disabled {
+      color: #A5AAA6;
+      cursor: default;
+    }
+
+    .logout {
+      margin-top: 35px;
+      padding: 11px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    main {
+      padding: 32px;
+      min-width: 0;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", serif;
+      color: var(--green-dark);
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    .professional-name {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .profile-status {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 20px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .intro {
+      margin-bottom: 23px;
+    }
+
+    .intro h2 {
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      margin-bottom: 19px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #FFFEFC;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(63,102,89,.10);
+    }
+
+    input:disabled {
+      background: #F3F2EE;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .helper {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .readonly-note {
+      padding: 14px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 9px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .message.error {
+      display: block;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .message.success {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      background: var(--green);
+      color: white;
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      padding: 12px 19px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--green-dark);
+    }
+
+    .button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .button.secondary {
+      color: var(--green-dark);
+      background: white;
+      border-color: var(--border);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .readonly-value {
+      padding: 12px 13px;
+      min-height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #F3F2EE;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        padding: 13px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        margin-bottom: 12px;
+        font-size: 23px;
+      }
+
+      .navigation {
+        flex-direction: row;
+        gap: 5px;
+        overflow-x: auto;
+      }
+
+      .nav-item {
+        white-space: nowrap;
+        margin: 0;
+        padding: 9px;
+      }
+
+      .logout {
+        margin-top: 10px;
+        width: auto;
+      }
+
+      main {
+        padding: 20px 12px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .panel {
+        padding: 17px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside>
+    <div class="brand">Psi <span>Online</span></div>
+
+    <nav class="navigation">
+      <a class="nav-item" href="painel-psicologo.html">Painel</a>
+      <a class="nav-item" href="agenda-psicologo.html">Agenda</a>
+      <a class="nav-item" href="consultas-psicologo.html">Consultas</a>
+      <a class="nav-item active" href="perfil-psicologo.html">Meu perfil</a>
+      <a class="nav-item" href="financeiro-psicologo.html">Financeiro</a>
+    </nav>
+
+    <button class="logout" id="logout-button">Sair da conta</button>
+  </aside>
+
+  <main>
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Área profissional</div>
+        <h1>Meu perfil</h1>
+        <div class="professional-name" id="professional-name">
+          Carregando profissional...
+        </div>
+      </div>
+
+      <span class="profile-status" id="profile-status">
+        Carregando...
+      </span>
+    </header>
+
+    <section class="intro">
+      <h2>Seus dados profissionais</h2>
+      <p>
+        Consulte e atualize as informações apresentadas no seu perfil
+        profissional do Psi Online.
+      </p>
+    </section>
+
+    <div id="page-message" class="message"></div>
+
+    <div id="loading" class="loading">
+      Carregando seus dados...
+    </div>
+
+    <form id="profile-form" hidden>
+
+      <section class="panel">
+        <h2 class="section-title">Dados pessoais e acesso</h2>
+
+        <div class="grid">
+          <div class="field full">
+            <label for="nome-completo">Nome completo</label>
+            <input type="text" id="nome-completo" required>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail de acesso</label>
+            <input type="email" id="email" disabled>
+            <span class="helper">
+              O e-mail de acesso não pode ser alterado nesta página.
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Registro profissional</h2>
+
+        <div class="readonly-note">
+          O número e a UF do CRP são dados sujeitos à verificação
+          administrativa. Para preservar essa validação, eles não podem
+          ser alterados diretamente pelo profissional.
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label> Número do CRP</label>
+            <div class="readonly-value" id="crp-numero">—</div>
+          </div>
+
+          <div class="field">
+            <label>UF do CRP</label>
+            <div class="readonly-value" id="crp-uf">—</div>
+          </div>
+
+          <div class="field">
+            <label>Status do cadastro</label>
+            <div class="readonly-value" id="status-cadastro">—</div>
+          </div>
+
+          <div class="field">
+            <label>Perfil ativo</label>
+            <div class="readonly-value" id="status-ativo">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Perfil profissional</h2>
+
+        <div class="grid">
+          <div class="field">
+            <label for="nome-exibicao">Nome de exibição</label>
+            <input type="text" id="nome-exibicao" required>
+          </div>
+
+          <div class="field">
+            <label for="titulo">Título ou apresentação profissional</label>
+            <input type="text" id="titulo"
+                   placeholder="Ex.: Psicólogo">
+          </div>
+
+          <div class="field full">
+            <label for="slug">Identificador público do perfil</label>
+            <input type="text" id="slug"
+                   pattern="[a-z0-9-]+"
+                   title="Use apenas letras minúsculas, números e hífens."
+                   required>
+            <span class="helper">
+              Esse identificador faz parte do endereço público do seu perfil.
+            </span>
+          </div>
+
+          <div class="field full">
+            <label for="bio">Apresentação profissional</label>
+            <textarea id="bio"
+              placeholder="Conte um pouco sobre sua trajetória e forma de atuação."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="abordagem">Abordagem psicológica</label>
+            <input type="text" id="abordagem">
+          </div>
+
+          <div class="field full">
+            <label for="foto-url">URL da foto profissional</label>
+            <input type="url" id="foto-url"
+                   placeholder="https://...">
+            <span class="helper">
+              Informe o endereço de uma imagem disponível na internet.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Atendimento e valores</h2>
+
+        <div class="grid">
+          <div class="field">
+            <label for="valor-sessao">Valor da sessão (R$)</label>
+            <input type="number" id="valor-sessao"
+                   min="0" step="0.01" required>
+          </div>
+
+          <div class="field">
+            <label for="duracao">Duração da sessão (minutos)</label>
+            <input type="number" id="duracao"
+                   min="1" step="1" required>
+          </div>
+
+          <div class="field">
+            <label for="modalidade">Modalidade de atendimento</label>
+            <select id="modalidade" required>
+              <option value="online">Online</option>
+              <option value="presencial">Presencial</option>
+              <option value="ambos">Ambas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="idiomas">Idiomas de atendimento</label>
+            <input type="text" id="idiomas"
+                   placeholder="Ex.: pt-BR, en">
+            <span class="helper">
+              Separe os idiomas por vírgula.
+            </span>
+          </div>
+
+          <div class="field full">
+            <label for="publico">Público atendido</label>
+            <input type="text" id="publico"
+                   placeholder="Ex.: Adultos, adolescentes">
+            <span class="helper">
+              Separe os públicos por vírgula.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Localização profissional</h2>
+
+        <div class="grid">
+          <div class="field full">
+            <label for="endereco">Endereço de atendimento presencial</label>
+            <input type="text" id="endereco"
+                   placeholder="Rua, número, complemento e bairro">
+            <span class="helper">
+              Necessário para atendimento presencial ou ambas as modalidades.
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade">
+          </div>
+
+          <div class="field">
+            <label for="estado">Estado (UF)</label>
+            <select id="estado">
+              <option value="">Selecione</option>
+              <option value="AC">AC</option>
+              <option value="AL">AL</option>
+              <option value="AP">AP</option>
+              <option value="AM">AM</option>
+              <option value="BA">BA</option>
+              <option value="CE">CE</option>
+              <option value="DF">DF</option>
+              <option value="ES">ES</option>
+              <option value="GO">GO</option>
+              <option value="MA">MA</option>
+              <option value="MT">MT</option>
+              <option value="MS">MS</option>
+              <option value="MG">MG</option>
+              <option value="PA">PA</option>
+              <option value="PB">PB</option>
+              <option value="PR">PR</option>
+              <option value="PE">PE</option>
+              <option value="PI">PI</option>
+              <option value="RJ">RJ</option>
+              <option value="RN">RN</option>
+              <option value="RS">RS</option>
+              <option value="RO">RO</option>
+              <option value="RR">RR</option>
+              <option value="SC">SC</option>
+              <option value="SP">SP</option>
+              <option value="SE">SE</option>
+              <option value="TO">TO</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="readonly-note">
+        As informações de aprovação, ativação, CRP e aceite dos documentos
+        legais são protegidas e não podem ser modificadas por esta página.
+      </div>
+
+      <div class="actions">
+        <button type="button" class="button secondary" id="reload-button">
+          Descartar alterações
+        </button>
+
+        <button type="submit" class="button" id="save-button">
+          Salvar alterações
+        </button>
+      </div>
+
+    </form>
+
+  </main>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://rysjconcystojvpfyncp.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  let currentUser = null;
+
+  const $ = id => document.getElementById(id);
+
+  function showMessage(message, type = "error") {
+    const element = $("page-message");
+    element.textContent = message;
+    element.className = `message ${type}`;
+    element.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function clearMessage() {
+    const element = $("page-message");
+    element.textContent = "";
+    element.className = "message";
+  }
+
+  function arrayToInput(value) {
+    if (!Array.isArray(value)) return "";
+    return value.join(", ");
+  }
+
+  function inputToArray(value) {
+    return [...new Set(
+      value.split(",")
+        .map(item => item.trim())
+        .filter(Boolean)
+    )];
+  }
+
+  function setValue(id, value) {
+    $(id).value = value ?? "";
+  }
+
+  function setReadOnlyValue(id, value) {
+    $(id).textContent = value || "Não informado";
+  }
+
+  function updateAddressRequirement() {
+    const modality = $("modalidade").value;
+    const requiresAddress =
+      modality === "presencial" || modality === "ambos";
+
+    $("endereco").required = requiresAddress;
+    $("cidade").required = requiresAddress;
+    $("estado").required = requiresAddress;
+  }
+
+  function statusLabel(status) {
+    const labels = {
+      pendente: "Pendente",
+      aprovado: "Aprovado",
+      reprovado: "Reprovado",
+      suspenso: "Suspenso"
+    };
+
+    return labels[status] || status || "Não informado";
+  }
+
+  async function loadProfile() {
+    clearMessage();
+
+    $("loading").hidden = false;
+    $("profile-form").hidden = true;
+    $("loading").textContent = "Carregando seus dados...";
+
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    currentUser = session.user;
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("perfis")
+        .select("id, tipo, nome_completo, telefone")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.tipo !== "psicologo") {
+      showMessage("Não foi possível validar seu cadastro profissional.");
+      $("loading").textContent = "Acesso não autorizado.";
+      return;
+    }
+
+    const { data: professional, error: professionalError } =
+      await supabaseClient
+        .from("psicologos")
+        .select(`
+          id,
+          slug,
+          nome_exibicao,
+          crp_numero,
+          crp_uf,
+          foto_url,
+          titulo,
+          bio,
+          abordagem,
+          valor_sessao,
+          duracao_minutos,
+          modalidade,
+          endereco_presencial,
+          cidade,
+          estado,
+          idiomas,
+          publico_atendido,
+          status,
+          ativo
+        `)
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (professionalError || !professional) {
+      console.error("Erro ao carregar cadastro profissional:", professionalError);
+      showMessage("Não foi possível localizar seus dados profissionais.");
+      $("loading").textContent = "Cadastro profissional não localizado.";
+      return;
+    }
+
+    if (professional.status !== "aprovado" || !professional.ativo) {
+      showMessage(
+        "Seu perfil precisa estar aprovado e ativo para acessar esta área."
+      );
+      $("loading").textContent = "Área profissional indisponível.";
+      return;
+    }
+
+    setValue("nome-completo", profile.nome_completo);
+    setValue("email", currentUser.email);
+    setValue("telefone", profile.telefone);
+
+    setReadOnlyValue("crp-numero", professional.crp_numero);
+    setReadOnlyValue("crp-uf", professional.crp_uf);
+    setReadOnlyValue("status-cadastro", statusLabel(professional.status));
+    setReadOnlyValue(
+      "status-ativo",
+      professional.ativo ? "Sim" : "Não"
+    );
+
+    setValue("nome-exibicao", professional.nome_exibicao);
+    setValue("titulo", professional.titulo);
+    setValue("slug", professional.slug);
+    setValue("bio", professional.bio);
+    setValue("abordagem", professional.abordagem);
+    setValue("foto-url", professional.foto_url);
+
+    setValue("valor-sessao", professional.valor_sessao);
+    setValue("duracao", professional.duracao_minutos);
+    setValue("modalidade", professional.modalidade || "online");
+
+    setValue("idiomas", arrayToInput(professional.idiomas));
+    setValue("publico", arrayToInput(professional.publico_atendido));
+
+    setValue("endereco", professional.endereco_presencial);
+    setValue("cidade", professional.cidade);
+    setValue("estado", professional.estado);
+
+    $("professional-name").textContent =
+      professional.nome_exibicao || profile.nome_completo || "Profissional";
+
+    $("profile-status").textContent = "Perfil aprovado";
+
+    updateAddressRequirement();
+
+    $("loading").hidden = true;
+    $("profile-form").hidden = false;
+  }
+
+  async function saveProfile(event) {
+    event.preventDefault();
+    clearMessage();
+
+    const form = $("profile-form");
+
+    if (!form.reportValidity()) return;
+
+    const slug = $("slug").value.trim().toLowerCase();
+
+    if (!/^[a-z0-9-]+$/.test(slug)) {
+      showMessage(
+        "O identificador público deve conter somente letras minúsculas, números e hífens."
+      );
+      $("slug").focus();
+      return;
+    }
+
+    const valorSessao = Number($("valor-sessao").value);
+    const duracao = Number($("duracao").value);
+
+    if (!Number.isFinite(valorSessao) || valorSessao < 0) {
+      showMessage("Informe um valor de sessão válido.");
+      $("valor-sessao").focus();
+      return;
+    }
+
+    if (!Number.isInteger(duracao) || duracao <= 0) {
+      showMessage("Informe uma duração de sessão válida.");
+      $("duracao").focus();
+      return;
+    }
+
+    const modalidade = $("modalidade").value;
+    const requiresAddress =
+      modalidade === "presencial" || modalidade === "ambos";
+
+    if (
+      requiresAddress &&
+      (
+        !$("endereco").value.trim() ||
+        !$("cidade").value.trim() ||
+        !$("estado").value
+      )
+    ) {
+      showMessage(
+        "Para atendimento presencial, informe o endereço, a cidade e o estado."
+      );
+      return;
+    }
+
+    const saveButton = $("save-button");
+    const originalText = saveButton.textContent;
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Salvando...";
+
+    const profileData = {
+      nome_completo: $("nome-completo").value.trim(),
+      telefone: $("telefone").value.trim()
+    };
+
+    const professionalData = {
+      slug: slug,
+      nome_exibicao: $("nome-exibicao").value.trim(),
+      foto_url: $("foto-url").value.trim() || null,
+      titulo: $("titulo").value.trim(),
+      bio: $("bio").value.trim(),
+      abordagem: $("abordagem").value.trim(),
+      valor_sessao: valorSessao,
+      duracao_minutos: duracao,
+      modalidade: modalidade,
+      endereco_presencial: $("endereco").value.trim(),
+      cidade: $("cidade").value.trim(),
+      estado: $("estado").value.toUpperCase(),
+      idiomas: inputToArray($("idiomas").value),
+      publico_atendido: inputToArray($("publico").value)
+    };
+
+    try {
+      const { data: updatedProfile, error: profileError } =
+        await supabaseClient
+          .from("perfis")
+          .update(profileData)
+          .eq("id", currentUser.id)
+          .select("id")
+          .maybeSingle();
+
+      if (profileError) throw profileError;
+
+      if (!updatedProfile) {
+        throw new Error(
+          "Os dados pessoais não foram atualizados. Verifique as permissões da sua conta."
+        );
+      }
+
+      const { data: updatedProfessional, error: professionalError } =
+        await supabaseClient
+          .from("psicologos")
+          .update(professionalData)
+          .eq("id", currentUser.id)
+          .select("id")
+          .maybeSingle();
+
+      if (professionalError) {
+        console.error("Erro ao atualizar dados profissionais:", professionalError);
+
+        showMessage(
+          "Os dados pessoais foram salvos, mas houve um problema ao salvar os dados profissionais.\n\n" +
+          professionalError.message
+        );
+
+        return;
+      }
+
+      if (!updatedProfessional) {
+        showMessage(
+          "Os dados pessoais foram salvos, mas os dados profissionais não foram atualizados. Verifique as permissões da sua conta."
+        );
+        return;
+      }
+
+      $("professional-name").textContent =
+        professionalData.nome_exibicao || profileData.nome_completo;
+
+      showMessage("Seu perfil foi atualizado com sucesso.", "success");
+
+    } catch (error) {
+      console.error("Erro ao salvar perfil:", error);
+
+      showMessage(
+        "Não foi possível salvar as alterações.\n\n" +
+        (error.message || "Verifique sua conexão e tente novamente.")
+      );
+
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = originalText;
+    }
+  }
+
+  $("modalidade").addEventListener("change", updateAddressRequirement);
+
+  $("profile-form").addEventListener("submit", saveProfile);
+
+  $("reload-button").addEventListener("click", async () => {
+    await loadProfile();
+  });
+
+  $("logout-button").addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      showMessage("Não foi possível sair da conta.");
+      return;
+    }
+
+    window.location.href = "login.html";
+  });
+
+  loadProfile();
+</script>
+
+</body>
+</html>
