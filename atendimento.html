@@ -194,6 +194,47 @@
       color: var(--muted);
     }
 
+    .room-access {
+      margin-top: 18px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--green-soft);
+      text-align: center;
+    }
+
+    .room-access h2 {
+      font-family: "Fraunces", serif;
+      color: var(--green-dark);
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .room-access p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 17px;
+    }
+
+    .room-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: #FFFFFF;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .room-button:hover {
+      background: var(--green-dark);
+    }
+
     .loading-indicator {
       display: inline-block;
       width: 15px;
@@ -230,6 +271,10 @@
 
       h1 {
         font-size: 28px;
+      }
+
+      .room-button {
+        width: 100%;
       }
     }
   </style>
@@ -294,6 +339,25 @@
         Verificando acesso ao atendimento...
       </div>
 
+      <div id="room-access" class="room-access" hidden>
+        <h2>Sua sala está disponível</h2>
+
+        <p>
+          Clique no botão abaixo para entrar na sala de atendimento
+          com seu psicólogo.
+        </p>
+
+        <a
+          id="room-button"
+          class="room-button"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Entrar na sala
+        </a>
+      </div>
+
     </section>
 
   </main>
@@ -311,24 +375,29 @@
     "https://rysjconcystojvpfyncp.supabase.co";
 
   const SUPABASE_ANON_KEY =
-    "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVR1";
+    "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
 
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
   );
-console.log("Origem:", window.location.origin);
-console.log(
-  "Chave de armazenamento:",
-  Object.keys(localStorage).filter(
-    key => key.includes("auth-token")
-  )
-);
+
+  console.log("Origem:", window.location.origin);
+
+  console.log(
+    "Chave de armazenamento:",
+    Object.keys(localStorage).filter(
+      key => key.includes("auth-token")
+    )
+  );
+
 
   // ELEMENTOS DA PÁGINA
 
   const pageStatus = document.getElementById("page-status");
   const appointmentBox = document.getElementById("appointment");
+  const roomAccess = document.getElementById("room-access");
+  const roomButton = document.getElementById("room-button");
 
 
   // MENSAGENS
@@ -338,6 +407,8 @@ console.log(
     pageStatus.textContent = message;
   }
 
+
+  // FORMATAÇÃO
 
   function formatDate(value) {
     return new Date(value).toLocaleDateString("pt-BR", {
@@ -356,7 +427,10 @@ console.log(
   }
 
 
+  // EXIBIR DADOS DO AGENDAMENTO
+
   function showAppointment(appointment) {
+
     document.getElementById("appointment-date").textContent =
       formatDate(appointment.inicio);
 
@@ -372,6 +446,56 @@ console.log(
       "Confirmado";
 
     appointmentBox.style.display = "block";
+  }
+
+
+  // VALIDAR ENDEREÇO DA SALA
+
+  function validarLinkSala(link) {
+
+    if (!link || typeof link !== "string") {
+      return null;
+    }
+
+    try {
+      const url = new URL(link);
+
+      if (
+        url.protocol !== "https:" ||
+        url.hostname !== "meet.jit.si" ||
+        url.username ||
+        url.password
+      ) {
+        return null;
+      }
+
+      return url.href;
+
+    } catch (error) {
+      return null;
+    }
+  }
+
+
+  // DISPONIBILIZAR SALA
+
+  function mostrarSala(link) {
+
+    const linkValidado = validarLinkSala(link);
+
+    if (!linkValidado) {
+      showMessage(
+        "O endereço da sala não está disponível ou não é válido. Entre em contato com o suporte da plataforma.",
+        "error"
+      );
+
+      return false;
+    }
+
+    roomButton.href = linkValidado;
+    roomAccess.hidden = false;
+
+    return true;
   }
 
 
@@ -399,43 +523,42 @@ console.log(
       }
 
 
-      
-// 2. VERIFICAR USUÁRIO AUTENTICADO
+      // 2. VERIFICAR USUÁRIO AUTENTICADO
 
-const {
-  data: sessionData,
-  error: sessionError
-} = await supabaseClient.auth.getSession();
+      const {
+        data: sessionData,
+        error: sessionError
+      } = await supabaseClient.auth.getSession();
 
-console.log("Diagnóstico da sessão:", {
-  sessionEncontrada: !!sessionData?.session,
-  erroSessao: sessionError?.message || null
-});
+      console.log("Diagnóstico da sessão:", {
+        sessionEncontrada: !!sessionData?.session,
+        erroSessao: sessionError?.message || null
+      });
 
-const {
-  data: userData,
-  error: authError
-} = await supabaseClient.auth.getUser();
+      const {
+        data: userData,
+        error: authError
+      } = await supabaseClient.auth.getUser();
 
-const user = userData?.user;
+      const user = userData?.user;
 
-console.log("Diagnóstico do usuário:", {
-  usuarioEncontrado: !!user,
-  usuarioId: user?.id || null,
-  erroAutenticacao: authError?.message || null
-});
+      console.log("Diagnóstico do usuário:", {
+        usuarioEncontrado: !!user,
+        usuarioId: user?.id || null,
+        erroAutenticacao: authError?.message || null
+      });
 
-if (authError || !user) {
-  showMessage(
-    "Não foi possível reconhecer sua autenticação. Sessão encontrada: " +
-    (!!sessionData?.session ? "Sim" : "Não") +
-    ". Erro: " +
-    (authError?.message || sessionError?.message || "Usuário não identificado."),
-    "error"
-  );
-  return;
-}
+      if (authError || !user) {
+        showMessage(
+          "Não foi possível reconhecer sua autenticação. Sessão encontrada: " +
+          (!!sessionData?.session ? "Sim" : "Não") +
+          ". Erro: " +
+          (authError?.message || sessionError?.message || "Usuário não identificado."),
+          "error"
+        );
 
+        return;
+      }
 
 
       // 3. CONSULTAR TIPO DE PERFIL
@@ -456,6 +579,7 @@ if (authError || !user) {
           "Não foi possível verificar seu perfil.",
           "error"
         );
+
         return;
       }
 
@@ -467,6 +591,7 @@ if (authError || !user) {
           "Seu perfil não possui autorização para acessar atendimentos.",
           "error"
         );
+
         return;
       }
 
@@ -493,19 +618,22 @@ if (authError || !user) {
           "Não foi possível validar seu acesso ao atendimento.",
           "error"
         );
+
         return;
       }
 
       if (authorized !== true) {
         showMessage(
-          "Você não possui autorização para acessar esta consulta. Verifique se o agendamento está confirmado e vinculado à sua conta.",
+          "Você não possui autorização para acessar esta consulta. Verifique se o agendamento está confirmado, se o psicólogo já liberou a sala e se a consulta está vinculada à sua conta.",
           "error"
         );
+
         return;
       }
 
 
       // 5. CONSULTAR DADOS DO AGENDAMENTO
+      // O link só é consultado depois da autorização da RPC.
 
       const {
         data: appointment,
@@ -519,7 +647,9 @@ if (authError || !user) {
           inicio,
           fim,
           modalidade,
-          status
+          status,
+          atendimento_liberado,
+          link_video
         `)
         .eq("id", appointmentId)
         .maybeSingle();
@@ -534,6 +664,7 @@ if (authError || !user) {
           "Não foi possível localizar os dados da consulta.",
           "error"
         );
+
         return;
       }
 
@@ -553,11 +684,12 @@ if (authError || !user) {
           "Sua conta não corresponde aos participantes deste agendamento.",
           "error"
         );
+
         return;
       }
 
 
-      // 7. VALIDAR MODALIDADE E STATUS
+      // 7. VALIDAR MODALIDADE, STATUS E LIBERAÇÃO
 
       if (
         appointment.status !== "confirmado" ||
@@ -567,6 +699,16 @@ if (authError || !user) {
           "Este agendamento não está disponível para atendimento online.",
           "error"
         );
+
+        return;
+      }
+
+      if (appointment.atendimento_liberado !== true) {
+        showMessage(
+          "O psicólogo ainda não liberou a sala de atendimento.",
+          "warning"
+        );
+
         return;
       }
 
@@ -595,7 +737,7 @@ if (authError || !user) {
         );
 
         showMessage(
-          "Seu acesso foi validado. A entrada será liberada 10 minutos antes do início da consulta. Aguarde aproximadamente " +
+          "Sua autorização foi validada e a sala já foi liberada pelo psicólogo. A entrada será permitida 10 minutos antes do início da consulta. Aguarde aproximadamente " +
           minutesRemaining +
           " minuto(s).",
           "warning"
@@ -614,10 +756,18 @@ if (authError || !user) {
       }
 
 
-      // 10. ACESSO VALIDADO
+      // 10. DISPONIBILIZAR O LINK DA SALA
+
+      const salaDisponivel = mostrarSala(
+        appointment.link_video
+      );
+
+      if (!salaDisponivel) {
+        return;
+      }
 
       showMessage(
-        "Sua identidade e seu vínculo com a consulta foram confirmados. A autorização está válida. A sala de vídeo será disponibilizada nesta página após a configuração da integração Jitsi.",
+        "Sua identidade e seu vínculo com a consulta foram confirmados. O acesso ao atendimento está autorizado.",
         "success"
       );
 

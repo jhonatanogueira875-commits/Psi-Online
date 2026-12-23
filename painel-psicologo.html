@@ -123,6 +123,45 @@
       margin-bottom: 30px;
     }
 
+    .professional-heading {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .professional-avatar {
+      width: 68px;
+      height: 68px;
+      flex: 0 0 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--green-soft);
+      border: 2px solid white;
+      box-shadow: 0 0 0 1px var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-dark);
+      font: 600 22px "Fraunces", serif;
+    }
+
+    .professional-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .professional-avatar img[hidden],
+    .professional-avatar .avatar-fallback[hidden] {
+      display: none;
+    }
+
+    .professional-identity {
+      min-width: 0;
+    }
+
     .eyebrow {
       font-size: 13px;
       color: var(--muted);
@@ -344,6 +383,12 @@
         font-size: 27px;
       }
 
+      .professional-avatar {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+      }
+
       .summary-grid {
         gap: 10px;
       }
@@ -390,12 +435,28 @@
   <main>
 
     <header class="topbar">
-      <div>
-        <div class="eyebrow">Área profissional</div>
-        <h1>Painel</h1>
-        <div class="professional-name" id="professional-name">
-          Carregando profissional...
+      <div class="professional-heading">
+
+        <div class="professional-avatar">
+          <img
+            id="professional-photo"
+            src=""
+            alt="Foto do profissional"
+            hidden
+          >
+          <span id="professional-avatar-fallback" class="avatar-fallback">
+            —
+          </span>
         </div>
+
+        <div class="professional-identity">
+          <div class="eyebrow">Área profissional</div>
+          <h1>Painel</h1>
+          <div class="professional-name" id="professional-name">
+            Carregando profissional...
+          </div>
+        </div>
+
       </div>
 
       <span class="profile-status">Perfil profissional</span>
@@ -500,6 +561,48 @@
     element.className = "message error";
   }
 
+  function getInitials(name) {
+    const parts = (name || "Profissional")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    if (parts.length === 1) {
+      return parts[0].substring(0, 2).toUpperCase();
+    }
+
+    return (
+      parts[0][0] +
+      parts[parts.length - 1][0]
+    ).toUpperCase();
+  }
+
+  function setProfessionalPhoto(photoUrl, name) {
+    const photo = $("professional-photo");
+    const fallback = $("professional-avatar-fallback");
+
+    fallback.textContent = getInitials(name);
+
+    if (!photoUrl) {
+      photo.removeAttribute("src");
+      photo.hidden = true;
+      fallback.hidden = false;
+      return;
+    }
+
+    photo.onerror = () => {
+      photo.hidden = true;
+      fallback.hidden = false;
+    };
+
+    photo.onload = () => {
+      photo.hidden = false;
+      fallback.hidden = true;
+    };
+
+    photo.src = photoUrl;
+  }
+
   async function initialize() {
     const {
       data: { session },
@@ -532,6 +635,7 @@
         .select(`
           id,
           nome_exibicao,
+          foto_url,
           status,
           ativo
         `)
@@ -559,6 +663,8 @@
 
     $("professional-name").textContent = name;
     $("welcome-title").textContent = `Bem-vindo(a), ${name}!`;
+
+    setProfessionalPhoto(professional.foto_url, name);
 
     await loadDashboard();
   }

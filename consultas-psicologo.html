@@ -307,6 +307,35 @@
       border-color: var(--border);
     }
 
+    .appointment-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .appointment-action {
+      padding: 9px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .room-link {
+      display: inline-block;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .room-link:hover {
+      background: #D5E4D9;
+    }
+
     @media (max-width: 650px) {
       .layout {
         grid-template-columns: 1fr;
@@ -355,6 +384,10 @@
       .appointment {
         align-items: flex-start;
         flex-direction: column;
+      }
+
+      .appointment-actions {
+        width: 100%;
       }
     }
   </style>
@@ -583,7 +616,9 @@
         inicio,
         fim,
         status,
-        modalidade
+        modalidade,
+        atendimento_liberado,
+        link_video
       `)
       .eq("psicologo_id", currentUser.id)
       .order("inicio", { ascending: false });
@@ -699,6 +734,74 @@
     $("refresh-button").disabled = false;
   }
 
+  function createRoomLink(link) {
+    if (!link) return null;
+
+    try {
+      const url = new URL(link);
+
+      if (
+        url.protocol !== "https:" ||
+        url.hostname !== "meet.jit.si"
+      ) {
+        return null;
+      }
+
+      const anchor = document.createElement("a");
+      anchor.className = "room-link";
+      anchor.href = url.href;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      anchor.textContent = "Entrar na sala";
+
+      return anchor;
+    } catch {
+      return null;
+    }
+  }
+
+  async function releaseAppointment(item, button, actions) {
+    button.disabled = true;
+    button.textContent = "Liberando...";
+
+    const { data, error } = await supabaseClient.rpc(
+      "liberar_atendimento",
+      {
+        p_agendamento_id: item.id
+      }
+    );
+
+    if (error) {
+      console.error("Erro ao liberar atendimento:", error);
+
+      showError(
+        error.message ||
+        "Não foi possível liberar o atendimento. Atualize a página e tente novamente."
+      );
+
+      button.disabled = false;
+      button.textContent = "Liberar atendimento";
+      return;
+    }
+
+    const roomLink = createRoomLink(data);
+
+    if (!roomLink) {
+      showError(
+        "A liberação foi processada, mas o endereço retornado não é um link Jitsi válido."
+      );
+
+      button.disabled = false;
+      button.textContent = "Verificar liberação";
+      return;
+    }
+
+    item.atendimento_liberado = true;
+    item.link_video = data;
+
+    actions.replaceChildren(roomLink);
+  }
+
   function renderAppointments(
     appointments,
     patientNames,
@@ -708,6 +811,7 @@
   ) {
     const loading = $(loadingId);
     const container = $(listId);
+    const isUpcoming = listId === "upcoming-list";
 
     container.replaceChildren();
 
@@ -747,6 +851,45 @@
       status.textContent = statusLabel(item.status);
 
       card.append(information, status);
+
+      if (
+        isUpcoming &&
+        item.status === "confirmado" &&
+        item.modalidade === "online" &&
+        new Date(item.fim) > new Date()
+      ) {
+        const actions = document.createElement("div");
+        actions.className = "appointment-actions";
+
+        if (item.atendimento_liberado && item.link_video) {
+          const roomLink = createRoomLink(item.link_video);
+
+          if (roomLink) {
+            actions.appendChild(roomLink);
+          } else {
+            const info = document.createElement("span");
+            info.className = "appointment-details";
+            info.textContent = "Link da sala indisponível.";
+            actions.appendChild(info);
+          }
+        } else if (!item.atendimento_liberado) {
+          const releaseButton = document.createElement("button");
+          releaseButton.type = "button";
+          releaseButton.className = "button appointment-action";
+          releaseButton.textContent = "Liberar atendimento";
+
+          releaseButton.addEventListener("click", () => {
+            releaseAppointment(item, releaseButton, actions);
+          });
+
+          actions.appendChild(releaseButton);
+        }
+
+        if (actions.children.length > 0) {
+          card.appendChild(actions);
+        }
+      }
+
       container.appendChild(card);
     });
   }

@@ -472,7 +472,7 @@
 
         <div class="grid">
           <div class="field">
-            <label> Número do CRP</label>
+            <label>Número do CRP</label>
             <div class="readonly-value" id="crp-numero">—</div>
           </div>
 
@@ -504,8 +504,7 @@
 
           <div class="field">
             <label for="titulo">Título ou apresentação profissional</label>
-            <input type="text" id="titulo"
-                   placeholder="Ex.: Psicólogo">
+            <input type="text" id="titulo" placeholder="Ex.: Psicólogo">
           </div>
 
           <div class="field full">
@@ -531,12 +530,33 @@
           </div>
 
           <div class="field full">
-            <label for="foto-url">URL da foto profissional</label>
-            <input type="url" id="foto-url"
-                   placeholder="https://...">
+            <label for="foto-arquivo">Foto profissional</label>
+
+            <input
+              type="file"
+              id="foto-arquivo"
+              accept="image/jpeg,image/png,image/webp"
+            >
+
             <span class="helper">
-              Informe o endereço de uma imagem disponível na internet.
+              Selecione uma foto JPG, PNG ou WEBP. Tamanho máximo: 2 MB.
             </span>
+
+            <div id="foto-preview-container" hidden style="margin-top: 12px;">
+              <img
+                id="foto-preview"
+                alt="Prévia da foto profissional"
+                style="
+                  width: 120px;
+                  height: 120px;
+                  object-fit: cover;
+                  border-radius: 50%;
+                  border: 1px solid #ddd;
+                "
+              >
+            </div>
+
+            <p id="foto-status" class="helper" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -670,6 +690,8 @@
   );
 
   let currentUser = null;
+  let fotoUrlAtual = null;
+  let previewObjectUrl = null;
 
   const $ = id => document.getElementById(id);
 
@@ -727,6 +749,61 @@
 
     return labels[status] || status || "Não informado";
   }
+
+  function showPhotoPreview(url) {
+    const container = $("foto-preview-container");
+    const image = $("foto-preview");
+
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+
+    if (url) {
+      image.src = url;
+      container.hidden = false;
+    } else {
+      image.removeAttribute("src");
+      container.hidden = true;
+    }
+  }
+
+  $("foto-arquivo").addEventListener("change", () => {
+    const file = $("foto-arquivo").files[0] || null;
+
+    if (!file) {
+      showPhotoPreview(fotoUrlAtual);
+      $("foto-status").textContent = "";
+      return;
+    }
+
+    const tiposPermitidos = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!tiposPermitidos.includes(file.type)) {
+      $("foto-arquivo").value = "";
+      showPhotoPreview(fotoUrlAtual);
+      $("foto-status").textContent = "";
+      showMessage("Selecione uma imagem JPG, PNG ou WEBP.");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      $("foto-arquivo").value = "";
+      showPhotoPreview(fotoUrlAtual);
+      $("foto-status").textContent = "";
+      showMessage("A foto deve ter no máximo 2 MB.");
+      return;
+    }
+
+    previewObjectUrl = URL.createObjectURL(file);
+    $("foto-preview").src = previewObjectUrl;
+    $("foto-preview-container").hidden = false;
+    $("foto-status").textContent = "Nova foto selecionada. Salve o perfil para enviá-la.";
+  });
 
   async function loadProfile() {
     clearMessage();
@@ -819,7 +896,6 @@
     setValue("slug", professional.slug);
     setValue("bio", professional.bio);
     setValue("abordagem", professional.abordagem);
-    setValue("foto-url", professional.foto_url);
 
     setValue("valor-sessao", professional.valor_sessao);
     setValue("duracao", professional.duracao_minutos);
@@ -831,6 +907,13 @@
     setValue("endereco", professional.endereco_presencial);
     setValue("cidade", professional.cidade);
     setValue("estado", professional.estado);
+
+    fotoUrlAtual = professional.foto_url || null;
+    showPhotoPreview(fotoUrlAtual);
+    $("foto-arquivo").value = "";
+    $("foto-status").textContent = fotoUrlAtual
+      ? "Foto profissional cadastrada."
+      : "Nenhuma foto cadastrada.";
 
     $("professional-name").textContent =
       professional.nome_exibicao || profile.nome_completo || "Profissional";
@@ -894,6 +977,26 @@
       return;
     }
 
+    const fotoFile = $("foto-arquivo").files[0] || null;
+
+    if (fotoFile) {
+      const tiposPermitidos = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (!tiposPermitidos.includes(fotoFile.type)) {
+        showMessage("Selecione uma imagem JPG, PNG ou WEBP.");
+        return;
+      }
+
+      if (fotoFile.size > 2 * 1024 * 1024) {
+        showMessage("A foto deve ter no máximo 2 MB.");
+        return;
+      }
+    }
+
     const saveButton = $("save-button");
     const originalText = saveButton.textContent;
 
@@ -908,7 +1011,6 @@
     const professionalData = {
       slug: slug,
       nome_exibicao: $("nome-exibicao").value.trim(),
-      foto_url: $("foto-url").value.trim() || null,
       titulo: $("titulo").value.trim(),
       bio: $("bio").value.trim(),
       abordagem: $("abordagem").value.trim(),
@@ -923,6 +1025,34 @@
     };
 
     try {
+      // Enviar foto somente se uma nova imagem foi selecionada.
+      if (fotoFile) {
+        const caminhoFoto = `${currentUser.id}/perfil.jpg`;
+
+        const { error: uploadError } = await supabaseClient
+          .storage
+          .from("fotos-psicologos")
+          .upload(caminhoFoto, fotoFile, {
+            upsert: true,
+            contentType: fotoFile.type,
+            cacheControl: "3600"
+          });
+
+        if (uploadError) {
+          throw new Error(
+            "Não foi possível enviar a foto: " + uploadError.message
+          );
+        }
+
+        const { data: fotoPublica } = supabaseClient
+          .storage
+          .from("fotos-psicologos")
+          .getPublicUrl(caminhoFoto);
+
+        professionalData.foto_url = fotoPublica.publicUrl;
+      }
+
+      // Atualizar dados pessoais.
       const { data: updatedProfile, error: profileError } =
         await supabaseClient
           .from("perfis")
@@ -939,6 +1069,7 @@
         );
       }
 
+      // Atualizar dados profissionais, incluindo foto_url quando houver nova foto.
       const { data: updatedProfessional, error: professionalError } =
         await supabaseClient
           .from("psicologos")
@@ -948,7 +1079,10 @@
           .maybeSingle();
 
       if (professionalError) {
-        console.error("Erro ao atualizar dados profissionais:", professionalError);
+        console.error(
+          "Erro ao atualizar dados profissionais:",
+          professionalError
+        );
 
         showMessage(
           "Os dados pessoais foram salvos, mas houve um problema ao salvar os dados profissionais.\n\n" +
@@ -963,6 +1097,13 @@
           "Os dados pessoais foram salvos, mas os dados profissionais não foram atualizados. Verifique as permissões da sua conta."
         );
         return;
+      }
+
+      if (fotoFile) {
+        fotoUrlAtual = professionalData.foto_url;
+        $("foto-arquivo").value = "";
+        $("foto-status").textContent = "Foto profissional atualizada.";
+        showPhotoPreview(fotoUrlAtual);
       }
 
       $("professional-name").textContent =

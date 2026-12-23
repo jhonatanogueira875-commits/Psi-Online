@@ -332,16 +332,17 @@
     }
 
     .appointment-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 19px 21px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: var(--shadow);
-    }
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
 
     .appointment-info {
       display: flex;
@@ -397,6 +398,43 @@
     .status.realizado {
       background: #E8EDEF;
       color: #52636C;
+    }
+
+    .appointment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+    .waiting-release {
+      color: #89631B;
+      font-size: 11px;
+      line-height: 1.5;
+      max-width: 240px;
+      text-align: right;
+    }
+
+    .room-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: var(--green);
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    .room-button:hover {
+      background: var(--green-dark);
     }
 
     .cancel-reservation {
@@ -602,6 +640,16 @@
         flex-direction: column;
       }
 
+      .appointment-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .waiting-release {
+        text-align: left;
+        max-width: none;
+      }
+
       .find-card {
         flex-direction: column;
         align-items: flex-start;
@@ -758,7 +806,7 @@
   const SUPABASE_URL = "https://rysjconcystojvpfyncp.supabase.co";
 
   const SUPABASE_ANON_KEY =
-  "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
+    "sb_publishable_MoiH1eO8SO32HerNawYKjQ_bKLRVrR1";
 
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -784,6 +832,9 @@
 
   const historyAppointments =
     document.getElementById("historyAppointments");
+
+  let pacienteIdAtual = null;
+  let atualizacaoAutomaticaEmAndamento = false;
 
 
   // DATA ATUAL
@@ -848,69 +899,114 @@
     return descricoes[status] || status;
   }
 
+
+  // CARTÃO DE CONSULTA
+
   function criarCartao(consulta, profissional) {
-  const nomeProfissional =
-    profissional?.nome_exibicao || "Psicólogo";
 
-  const modalidade =
-    consulta.modalidade === "online"
-      ? "Online"
-      : "Presencial";
+    const nomeProfissional =
+      profissional?.nome_exibicao || "Psicólogo";
 
-  const status = consulta.status || "";
+    const modalidade =
+      consulta.modalidade === "online"
+        ? "Online"
+        : "Presencial";
 
-  const valor = Number(consulta.valor || 0).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
+    const status = consulta.status || "";
 
-  // O botão só aparece para reservas aguardando pagamento.
-  const botaoCancelar = status === "reservado"
-    ? `
-        <button
-          type="button"
-          class="cancel-reservation"
-          data-agendamento-id="${escaparHTML(consulta.id)}"
-        >
-          Cancelar reserva
-        </button>
-      `
-    : "";
+    const valor = Number(consulta.valor || 0).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
 
-  return `
-    <article class="appointment-card">
+    // O botão de cancelamento permanece exclusivo
+    // para reservas que ainda aguardam pagamento.
 
-      <div class="appointment-info">
+    const botaoCancelar = status === "reservado"
+      ? `
+          <button
+            type="button"
+            class="cancel-reservation"
+            data-agendamento-id="${escaparHTML(consulta.id)}"
+          >
+            Cancelar reserva
+          </button>
+        `
+      : "";
 
-        <div class="calendar-icon">▣</div>
+    // A sala só fica disponível quando:
+    // 1. A consulta está confirmada.
+    // 2. A modalidade é online.
+    // 3. O psicólogo liberou o atendimento.
 
-        <div>
-          <h3>${escaparHTML(nomeProfissional)}</h3>
+    const atendimentoOnlineConfirmado =
+      status === "confirmado" &&
+      consulta.modalidade === "online";
 
-          <p>
-            ${escaparHTML(formatarData(consulta.inicio))}
-            às ${escaparHTML(formatarHorario(consulta.inicio))}
-            <br>
-            ${escaparHTML(modalidade)}
-            · ${escaparHTML(valor)}
-          </p>
+    const atendimentoLiberado =
+      atendimentoOnlineConfirmado &&
+      consulta.atendimento_liberado === true;
+
+    const botaoSala = atendimentoLiberado
+      ? `
+          <a
+            href="atendimento.html?agendamento=${encodeURIComponent(consulta.id)}"
+            class="room-button"
+          >
+            Entrar na sala
+          </a>
+        `
+      : "";
+
+    const mensagemAguardando = (
+      atendimentoOnlineConfirmado &&
+      !atendimentoLiberado
+    )
+      ? `
+          <span class="waiting-release">
+            Pagamento confirmado. Aguardando liberação do psicólogo.
+          </span>
+        `
+      : "";
+
+    return `
+      <article class="appointment-card">
+
+        <div class="appointment-info">
+
+          <div class="calendar-icon">▣</div>
+
+          <div>
+            <h3>${escaparHTML(nomeProfissional)}</h3>
+
+            <p>
+              ${escaparHTML(formatarData(consulta.inicio))}
+              às ${escaparHTML(formatarHorario(consulta.inicio))}
+              <br>
+              ${escaparHTML(modalidade)}
+              · ${escaparHTML(valor)}
+            </p>
+          </div>
+
         </div>
 
-      </div>
+        <div class="appointment-actions">
 
-      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span class="status ${escaparHTML(status)}">
+            ${escaparHTML(statusDescricao(status))}
+          </span>
 
-        <span class="status ${escaparHTML(status)}">
-          ${escaparHTML(statusDescricao(status))}
-        </span>
+          ${mensagemAguardando}
 
-        ${botaoCancelar}
+          ${botaoSala}
 
-      </div>
+          ${botaoCancelar}
 
-    </article>
-  `;
-}
+        </div>
+
+      </article>
+    `;
+  }
 
 
   // CARREGAMENTO DOS AGENDAMENTOS
@@ -927,7 +1023,8 @@
         fim,
         status,
         modalidade,
-        valor
+        valor,
+        atendimento_liberado
       `)
       .eq("paciente_id", pacienteId)
       .order("inicio", { ascending: true });
@@ -938,6 +1035,14 @@
     }
 
     const lista = consultas || [];
+
+console.table(lista.map(consulta => ({
+  id: consulta.id,
+  status: consulta.status,
+  modalidade: consulta.modalidade,
+  atendimento_liberado: consulta.atendimento_liberado,
+  tipo_do_campo: typeof consulta.atendimento_liberado
+})));
 
     if (lista.length === 0) {
       nextTitle.textContent = "Nenhuma consulta agendada";
@@ -964,6 +1069,12 @@
           <p>Seus atendimentos anteriores aparecerão aqui.</p>
         </div>
       `;
+
+      document.getElementById("upcomingCount").textContent =
+        "0 consultas";
+
+      document.getElementById("historyCount").textContent =
+        "0 consultas";
 
       return;
     }
@@ -999,6 +1110,7 @@
       mapaProfissionais[profissional.id] = profissional;
     });
 
+
     // SEPARAÇÃO DAS CONSULTAS
 
     const agora = new Date();
@@ -1022,6 +1134,7 @@
     document.getElementById("historyCount").textContent =
       `${historico.length} ${historico.length === 1 ? "consulta" : "consultas"}`;
 
+
     // DESTAQUE DA PRÓXIMA CONSULTA
 
     if (futuras.length > 0) {
@@ -1032,10 +1145,21 @@
       nextTitle.textContent =
         profissional?.nome_exibicao || "Consulta agendada";
 
-      nextDescription.textContent =
+      let descricaoProxima =
         `${formatarData(proxima.inicio)} às ${formatarHorario(proxima.inicio)} · ` +
         `${proxima.modalidade === "online" ? "Online" : "Presencial"} · ` +
         `${statusDescricao(proxima.status)}`;
+
+      if (
+        proxima.status === "confirmado" &&
+        proxima.modalidade === "online"
+      ) {
+        descricaoProxima += proxima.atendimento_liberado === true
+          ? " · Sala liberada"
+          : " · Aguardando liberação do psicólogo";
+      }
+
+      nextDescription.textContent = descricaoProxima;
 
       nextDay.textContent =
         new Intl.DateTimeFormat("pt-BR", {
@@ -1052,6 +1176,7 @@
       nextDay.textContent = "--";
       nextMonth.textContent = "Sem consultas";
     }
+
 
     // LISTA DE PRÓXIMAS CONSULTAS
 
@@ -1074,6 +1199,7 @@
       `;
     }
 
+
     // LISTA DO HISTÓRICO
 
     if (historico.length > 0) {
@@ -1094,6 +1220,8 @@
       `;
     }
   }
+
+
   // CANCELAMENTO DE RESERVA TEMPORÁRIA
 
   async function cancelarReserva(agendamentoId, botao) {
@@ -1129,9 +1257,7 @@
 
       ocultarErro();
 
-      await carregarConsultas(
-        (await supabaseClient.auth.getUser()).data.user.id
-      );
+      await carregarConsultas(pacienteIdAtual);
 
     } catch (erro) {
       console.error("Erro ao cancelar reserva:", erro);
@@ -1165,6 +1291,38 @@
 
     cancelarReserva(agendamentoId, botao);
   });
+
+
+  // ATUALIZAÇÃO AUTOMÁTICA DA LIBERAÇÃO
+
+  function iniciarAtualizacaoAutomatica() {
+
+    window.setInterval(async () => {
+
+      if (
+        document.visibilityState !== "visible" ||
+        atualizacaoAutomaticaEmAndamento ||
+        !pacienteIdAtual
+      ) {
+        return;
+      }
+
+      atualizacaoAutomaticaEmAndamento = true;
+
+      try {
+        await carregarConsultas(pacienteIdAtual);
+      } catch (erro) {
+        console.error(
+          "Erro na atualização automática das consultas:",
+          erro
+        );
+      } finally {
+        atualizacaoAutomaticaEmAndamento = false;
+      }
+
+    }, 20000);
+  }
+
 
   // AUTENTICAÇÃO E INICIALIZAÇÃO
 
@@ -1210,7 +1368,12 @@
       userAvatar.textContent =
         nome.trim().charAt(0).toUpperCase();
 
-      await carregarConsultas(usuario.id);
+      pacienteIdAtual = usuario.id;
+
+      await carregarConsultas(pacienteIdAtual);
+
+      // Verifica periodicamente se o psicólogo liberou a sala.
+      iniciarAtualizacaoAutomatica();
 
     } catch (erro) {
       console.error("Erro ao iniciar área do paciente:", erro);
